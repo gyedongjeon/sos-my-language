@@ -92,6 +92,12 @@ def russian():
 
 
 @pytest.fixture
+def spanish():
+    """Spanish is the language being practised."""
+    choose_language("es")
+
+
+@pytest.fixture
 def client():
     with TestClient(app) as test_client:
         yield test_client
