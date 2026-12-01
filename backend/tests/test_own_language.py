@@ -134,3 +134,20 @@ def test_a_pattern_verdict_explained_in_the_language_practised_is_explained_agai
     checked = client.post("/api/patterns/weil/check", json=attempt).json()
     assert checked["explanation"] == IN_KOREAN
     assert client.get("/api/corrections").json()[0]["explanation"] == IN_KOREAN
+
+
+ABOUT_RUSSIAN_IN_RUSSIAN = "Здесь нужен совершенный вид: «я уже прочитал книгу»."
+
+
+@pytest.mark.parametrize(
+    ("text", "language", "expected"),
+    [
+        (ABOUT_RUSSIAN_IN_RUSSIAN, "English", False),
+        ("Use the perfective here: «я уже прочитал книгу».", "English", True),
+        (ABOUT_RUSSIAN_IN_RUSSIAN, "Russian", True),
+        # Ukrainian is written in the same letters, so it cannot be told apart.
+        (ABOUT_RUSSIAN_IN_RUSSIAN, "Ukrainian", True),
+    ],
+)
+def test_an_explanation_in_russian_is_known_when_practising_russian(russian, text, language, expected):
+    assert own_language.looks_written_in(text, language) is expected
