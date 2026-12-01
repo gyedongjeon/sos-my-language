@@ -64,8 +64,9 @@ Reply with a single JSON object matching this schema, and nothing else:
 
 
 def _spoken(text: str) -> list[str]:
-    """The words of a sentence as they are heard: no punctuation at their edges, no capitals."""
-    words = (word.strip(string.punctuation + "“”‘’…") for word in text.lower().replace("’", "'").split())
+    """The words of a sentence as they are heard: no punctuation at their edges (Spanish "¿" and
+    "¡" and the quotation marks of other languages too), no capitals."""
+    words = (word.strip(string.punctuation + "“”‘’…¿¡«»„") for word in text.lower().replace("’", "'").split())
     return [word for word in words if word]
 
 

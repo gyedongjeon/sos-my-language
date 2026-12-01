@@ -65,6 +65,7 @@ def test_no_language_is_chosen_on_the_first_start(client):
         ("de", "German", "Deutsch"),
         ("ko", "Korean", "한국어"),
         ("ru", "Russian", "Русский"),
+        ("es", "Spanish", "Español"),
     ]
     assert not any(language["chosen"] for language in listed)
     assert all(language["locale"] and language["sample"] for language in listed)
@@ -601,6 +602,64 @@ def test_russian_lines_are_read_by_a_russian_piper_voice(client, piper, russian)
     response = client.post("/api/speech", json={"text": "Как прошли выходные?"})
     assert response.status_code == 200 and response.content.startswith(b"RIFF")
     assert piper.calls == ["ru_RU-irina-medium: Как прошли выходные?"]
+
+
+# --- Spanish --------------------------------------------------------------------------------
+
+
+def test_the_spanish_partner_is_told_when_to_say_tu_or_usted(client, tutor, spanish):
+    talk(client, "Ayer yo voy a la playa.")
+    assert "friendly Spanish conversation partner" in tutor.systems[-1]
+    assert '"tú"' in tutor.systems[-1] and '"usted"' in tutor.systems[-1]
+
+
+def test_the_built_in_topics_open_in_spanish(client, spanish):
+    assert client.get("/api/topics").json()[0]["opener"].startswith("¡Hola")
+
+
+def test_spanish_accents_and_opening_marks_are_not_heard_and_numbers_are_figures(client, tutor, spanish):
+    # Speech recognition often leaves out "¿", "¡", and the accent that only tells apart two words
+    # that sound the same: "tú" and "tu", "sí" and "si".
+    assert practise(client, tutor, "¿Tú también vienes?", "Tu también vienes")["matched"] is True
+    assert practise(client, tutor, "Sí, lo sé.", "Si, lo se")["matched"] is True
+    # In NFD, as some subtitles and pasted text are, the accent is a mark of its own.
+    assert practise(client, tutor, "Tu también vienes.", "Tu también vienes")["matched"] is True
+    assert practise(client, tutor, "Tengo tres gatos.", "Tengo 3 gatos")["matched"] is True
+    assert practise(client, tutor, "Tengo tres gatos.", "Tengo dos gatos")["matched"] is False
+    # "ñ" is a letter of its own: "año" is not "ano".
+    assert practise(client, tutor, "Hace un año.", "Hace un ano")["matched"] is False
+
+
+def test_a_spanish_accent_that_is_heard_counts(client, tutor, spanish):
+    # The stress tells the present from the past: "hablo" is not "habló".
+    assert practise(client, tutor, "Ayer habló con su jefe.", "Ayer hablo con su jefe")["matched"] is False
+    assert practise(client, tutor, "Está bien.", "Esta bien")["matched"] is False
+
+
+def test_a_spanish_article_of_the_wrong_gender_counts(client, tutor, spanish):
+    # "Un" and "una" are articles far more often than numbers.
+    assert practise(client, tutor, "Tengo una bicicleta.", "Tengo un bicicleta")["matched"] is False
+
+
+def test_a_spanish_abbreviation_does_not_end_a_sentence(spanish):
+    said = [
+        Snippet(0.0, 6.0, "La Sra. García vive en la Avda. de la Paz. Hay pan, leche, etc. y más. Gracias."),
+        Snippet(6.0, 4.0, "Hay frutas, p. ej. manzanas. ¿Vd. viene?"),
+    ]
+    assert [line.text for line in sentences(said)] == [
+        "La Sra. García vive en la Avda. de la Paz.",
+        "Hay pan, leche, etc. y más.",
+        "Gracias.",
+        "Hay frutas, p. ej. manzanas.",
+        "¿Vd. viene?",
+    ]
+
+
+def test_spanish_lines_are_read_by_a_spanish_piper_voice(client, piper, spanish):
+    put_voice("es_MX-claude-high")
+    response = client.post("/api/speech", json={"text": "¿Qué tal el fin de semana?"})
+    assert response.status_code == 200 and response.content.startswith(b"RIFF")
+    assert piper.calls == ["es_MX-claude-high: ¿Qué tal el fin de semana?"]
 
 
 def test_every_row_that_is_learned_says_which_language_it_is_in():

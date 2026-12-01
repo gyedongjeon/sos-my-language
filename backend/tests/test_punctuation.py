@@ -83,6 +83,12 @@ def test_without_a_model_the_subtitles_are_kept_line_by_line(client, youtube, mo
     assert [line["text"] for line in add(client)] == [snippet.text for snippet in AUTOMATIC]
 
 
+def test_the_marks_a_spanish_question_opens_with_are_kept(client, youtube, model, spanish):
+    youtube.speech = [Snippet(0.0, 4.0, "qué tal estás hoy"), Snippet(4.0, 4.0, "muy bien gracias")]
+    model.punctuated = lambda text: "¿Qué tal estás hoy? ¡Muy bien, gracias!"
+    assert [line["text"] for line in add(client)] == ["¿Qué tal estás hoy?", "¡Muy bien, gracias!"]
+
+
 def test_subtitles_with_punctuation_are_not_sent(client, youtube, model):
     youtube.speech = [Snippet(0.0, 3.0, "Stop, no entry."), Snippet(3.0, 3.0, "I stood still.")]
     assert [line["text"] for line in add(client)] == ["Stop, no entry.", "I stood still."]
