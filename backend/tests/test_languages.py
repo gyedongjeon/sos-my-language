@@ -64,6 +64,7 @@ def test_no_language_is_chosen_on_the_first_start(client):
         ("en", "English", "English"),
         ("de", "German", "Deutsch"),
         ("ko", "Korean", "한국어"),
+        ("ru", "Russian", "Русский"),
     ]
     assert not any(language["chosen"] for language in listed)
     assert all(language["locale"] and language["sample"] for language in listed)
@@ -568,6 +569,38 @@ def test_a_supertonic_voice_is_downloaded_from_the_archive_of_the_model(korean, 
     assert requested == [f"{speech.SUPERTONIC_URL}/{name}" for name in (*speech.SUPERTONIC_FILES, "voice_styles/F1.json")]
     assert speech.is_downloaded("F1")
     assert not list(speech.TTS_DIR.rglob("*.part"))
+
+
+# --- Russian --------------------------------------------------------------------------------
+
+
+def test_the_russian_partner_is_told_when_to_say_ty_or_vy(client, tutor, russian):
+    talk(client, "Вчера я иду на пляж.")
+    assert "friendly Russian conversation partner" in tutor.systems[-1]
+    assert '"ты"' in tutor.systems[-1] and '"вы"' in tutor.systems[-1]
+
+
+def test_the_built_in_topics_open_in_russian(client, russian):
+    assert client.get("/api/topics").json()[0]["opener"].startswith("Привет")
+
+
+def test_russian_yo_is_heard_as_ye_and_numbers_as_figures(client, tutor, russian):
+    # Speech recognition, like most Russian print, often writes "е" for "ё".
+    assert practise(client, tutor, "Я ещё не всё сделал.", "Я еще не все сделал")["matched"] is True
+    assert practise(client, tutor, "У меня три кошки.", "У меня 3 кошки")["matched"] is True
+    assert practise(client, tutor, "У меня три кошки.", "У меня две кошки")["matched"] is False
+
+
+def test_a_russian_abbreviation_does_not_end_a_sentence(russian):
+    said = [Snippet(0.0, 6.0, "Мы обсудили всё, т.е. планы и бюджет. Ул. Ленина рядом. Спасибо.")]
+    assert [line.text for line in sentences(said)] == ["Мы обсудили всё, т.е. планы и бюджет.", "Ул. Ленина рядом.", "Спасибо."]
+
+
+def test_russian_lines_are_read_by_a_russian_piper_voice(client, piper, russian):
+    put_voice("ru_RU-irina-medium")
+    response = client.post("/api/speech", json={"text": "Как прошли выходные?"})
+    assert response.status_code == 200 and response.content.startswith(b"RIFF")
+    assert piper.calls == ["ru_RU-irina-medium: Как прошли выходные?"]
 
 
 def test_every_row_that_is_learned_says_which_language_it_is_in():
