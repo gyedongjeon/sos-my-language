@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Stuck for words? An app for practising **speaking a language you are learning**, running on your
-own machine. Choose the language (**English**, **German**, **Korean**, or **Russian** so far), pick a topic, talk it
+own machine. Choose the language (**English**, **German**, **Korean**, **Russian**, or **Spanish** so far), pick a topic, talk it
 through out loud with an AI partner that answers by voice, and get what you said fixed as you go.
 
 ![A conversation in SOS My Language: what you said, its correction, and your partner's next line](docs/images/conversation.png)
@@ -51,7 +51,7 @@ Installers for **Apple Silicon Macs** and **64-bit Windows** are attached to eac
 3. The first launch downloads Python and the Python packages (~450 MB), so it needs an internet
    connection and can take a few minutes. Allow microphone access when asked.
 4. Once you have chosen a language, its speech models (~830 MB for English, ~600 MB for German, ~880 MB for Korean,
-   ~550 MB for Russian) are downloaded once in the background, with their progress shown at the top of the page. You
+   ~550 MB for Russian or Spanish) are downloaded once in the background, with their progress shown at the top of the page. You
    can use the app meanwhile. The models of another language are downloaded the first time you
    go over to it.
 
@@ -122,7 +122,7 @@ UI, and is sent only to the chosen provider.
 ![The home page of SOS My Language, with the list of topics and the language being practised](docs/images/home.png)
 
 ### Languages
-The app teaches English, German, Korean, and Russian. The language being practised decides what your partner
+The app teaches English, German, Korean, Russian, and Spanish. The language being practised decides what your partner
 speaks and corrects, which voice reads the lines, how your speech is recognized, which
 subtitles a video is saved with, and which sentence patterns are listed. Choose it on the first
 start; change it with the selector next to the app's name, or under Settings.
@@ -139,7 +139,8 @@ start; change it with the selector next to the app's name, or under Settings.
   adjective, N a noun).
 - Russian marks whether a man or a woman is spoken of in the past tense and in short adjectives
   ("ты пришёл", "ты пришла"). The built-in topics open in words that need neither, and the
-  partner is told to keep to such words until you show which you are.
+  partner is told to keep to such words until you show which you are. Spanish does the same for
+  adjectives said of you ("¿Estás cansado?", "¿Estás cansada?").
 
 To add a language, see [Adding a language](#adding-a-language).
 
@@ -234,7 +235,7 @@ heard. The recording is transcribed locally and compared with the sentence word 
 LLM): the page shows the share of words that came through and marks the ones that did not.
 Punctuation and capitals are ignored, and spellings that sound the same are equal: in English
 "I've" equals "I have" and "three" equals "3"; in German "geht's" equals "geht es", "ß" equals
-"ss", and "drei" equals "3"; in Korean "셋" equals "3"; in Russian "ё" equals "е" and "три" equals "3". Speech recognition often leaves out or adds
+"ss", and "drei" equals "3"; in Korean "셋" equals "3"; in Russian "ё" equals "е" and "три" equals "3"; in Spanish a written accent is not heard ("tú" equals "tu", "está" equals "esta", but "año" is not "ano"), "¿" and "¡" are ignored like other punctuation, and "tres" equals "3". Speech recognition often leaves out or adds
 the spaces of Korean ("할수 있어요" for "할 수 있어요"), so Korean is compared by its letters,
 wherever the spaces fall; this holds for the corrections and the pattern answers too, and the LLM's
 correction of spaces alone is dropped. Each
@@ -317,10 +318,11 @@ clearly they were pronounced. Allow microphone access when asked.
 
 ### Text-to-speech
 Your partner's lines are read aloud with a local voice of the language you practise: English by
-[Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (~350 MB for all its voices); German
-and Russian, for which Kokoro has no voice, by [Piper](https://github.com/OHF-Voice/piper1-gpl) with a voice
+[Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (~350 MB for all its voices); German,
+Russian, and Spanish by [Piper](https://github.com/OHF-Voice/piper1-gpl) with a voice
 from [Piper's voices](https://huggingface.co/rhasspy/piper-voices) (`de_DE-thorsten-high`,
-~114 MB; `ru_RU-irina-medium`, ~63 MB); and Korean, for which neither has one, by
+~114 MB; `ru_RU-irina-medium`, ~63 MB; `es_MX-claude-high`, ~63 MB), since Kokoro has no German
+or Russian voice and reads Spanish less well; and Korean, for which neither has one, by
 [Supertonic 3](https://huggingface.co/supertone-oss-archive/supertonic-3) (~400 MB for all its
 voices). Supertonic's makers stopped working on it in 2026 and keep it in an archive, from which
 the app downloads a fixed version. The files are downloaded in the background the first time the language is practised,
@@ -341,9 +343,14 @@ practise, and each language keeps its own choice. "Hear it" plays a sample.
   They share one model, so choosing another downloads only its style file (~290 KB).
 - Russian: Piper's four Russian voices, all in medium quality: Irina (female, the default), and
   Denis, Dmitri, and Ruslan (male). Each is downloaded the first time it is chosen (~63 MB).
+- Spanish: Piper's Spanish voices with one speaker: Claude (from Mexico, female, the default) and
+  Daniela (from Argentina, female), both in high quality; Davefx (from Spain, male) and Ald (from
+  Mexico, male), in medium quality; and Carlfm (from Spain, male, in the lowest quality). Each
+  speaks with the accent of its country, and is downloaded the first time it is chosen (28 to
+  114 MB).
 
 Downloaded voices stay in `tts/`. Without a choice, the `TTS_VOICE` environment variable names
-the voice, which may be any voice of the same kind (Kokoro for English, Piper for German and Russian, Supertonic for Korean); a
+the voice, which may be any voice of the same kind (Kokoro for English, Piper for German, Russian, and Spanish, Supertonic for Korean); a
 choice made under Settings comes first. While a download is running, or if the backend cannot
 produce audio, the browser's built-in voice for the language is used instead.
 
@@ -407,7 +414,7 @@ desktop type check (`.github/workflows/ci.yml`).
 
 ## Adding a language
 Everything that differs from one language to the next is in one place,
-`backend/app/languages/`: a package for each language (`english/`, `german/`, `korean/`, `russian/`) that defines a
+`backend/app/languages/`: a package for each language (`english/`, `german/`, `korean/`, `russian/`, `spanish/`) that defines a
 `Language` (see `base.py` for what each field means).
 
 1. Copy one of the packages and fill it in: the language's code and names, its Whisper model and
