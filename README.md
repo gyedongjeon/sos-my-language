@@ -235,7 +235,7 @@ heard. The recording is transcribed locally and compared with the sentence word 
 LLM): the page shows the share of words that came through and marks the ones that did not.
 Punctuation and capitals are ignored, and spellings that sound the same are equal: in English
 "I've" equals "I have" and "three" equals "3"; in German "geht's" equals "geht es", "ß" equals
-"ss", and "drei" equals "3"; in Korean "셋" equals "3"; in Russian "ё" equals "е" and "три" equals "3"; in Spanish a written accent is not heard ("tú" equals "tu", "está" equals "esta", but "año" is not "ano"), "¿" and "¡" are ignored like other punctuation, and "tres" equals "3". Speech recognition often leaves out or adds
+"ss", and "drei" equals "3"; in Korean "셋" equals "3"; in Russian "ё" equals "е" and "три" equals "3"; in Spanish an accent that only tells apart words that sound the same is not heard ("tú" equals "tu", "sí" equals "si"), while one that marks a stress is ("hablo" is not "habló"), as are "ñ" and "ü" ("año" is not "ano"); "¿" and "¡" are ignored like other punctuation, and "tres" equals "3". Speech recognition often leaves out or adds
 the spaces of Korean ("할수 있어요" for "할 수 있어요"), so Korean is compared by its letters,
 wherever the spaces fall; this holds for the corrections and the pattern answers too, and the LLM's
 correction of spaces alone is dropped. Each

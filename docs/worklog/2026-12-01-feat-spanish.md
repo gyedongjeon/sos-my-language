@@ -22,13 +22,19 @@ Add Spanish as a new language that can be practised, next to English, German, Ko
   - **Gender**: Spanish marks a man or a woman in adjectives said of the learner ("¿Estás
     cansado/cansada?"). The openers need no such word, and the partner is told to keep to such
     words until the learner shows which they are, as for Russian.
-  - A written accent is not heard ("tú" as "tu", "está" as "esta"), since it marks stress or tells
-    apart words that sound the same, and speech recognition often gets it wrong. "ñ" and "ü" are
-    kept. Small numbers said as words are heard as figures ("tres" as "3"; "un" and "una" too).
-  - Common abbreviations ("Sra.", "Avda.", "etc.", ...) do not end a sentence of a video.
-- **"¿" and "¡"** (and «», „) are now stripped from the edges of a word like other punctuation,
-  in `conversation._spoken`, so "¿Tú también vienes?" equals "Tu tambien vienes", and a
-  correction that only adds them is dropped.
+  - An accent that only tells apart words that sound the same is not heard ("tú" as "tu", "sí"
+    as "si", "qué" as "que"), since speech recognition often gets it wrong. Every other accent
+    marks a stress that is heard and can change the meaning ("hablo" and "habló", "esta" and
+    "está"), so it counts, and so do "ñ" and "ü". Accents written as two characters (NFD) are
+    read as one. Small numbers said as words are heard as figures ("tres" as "3"); "un" and
+    "una" are not, so an article of the wrong gender counts.
+  - Common abbreviations ("Sra.", "Avda.", "p. ej.", "Vd.", "etc.", ...) do not end a sentence of
+    a video, also when they open a question ("¿Vd. viene?").
+- **"¿" and "¡"** (and «», „, ‹›) are now stripped from the edges of a word like other
+  punctuation: in `conversation._spoken`, so "¿Tú también vienes?" equals "Tu también vienes"
+  and a correction that only adds them is dropped; and in `videos.MARKS`, so that when automatic
+  subtitles are punctuated, a word that opens a question still matches the word said, and keeps
+  the "¿" the model put before it.
 - **Voices**: five of Piper's Spanish voices with one speaker: Claude (from Mexico, female, high,
   the default), Daniela (from Argentina, female, high), Davefx (from Spain, male, medium), Ald
   (from Mexico, male, medium), and Carlfm (from Spain, male, x_low). Kokoro has Spanish voices
@@ -44,12 +50,15 @@ Add Spanish as a new language that can be practised, next to English, German, Ko
 
 ## Verification
 
-- `cd backend && uv run pytest`: 373 passed. New tests in `tests/test_languages.py`:
+- `cd backend && uv run pytest`: 376 passed. New tests in `tests/test_languages.py`:
   - `test_the_spanish_partner_is_told_when_to_say_tu_or_usted`
   - `test_the_built_in_topics_open_in_spanish`
   - `test_spanish_accents_and_opening_marks_are_not_heard_and_numbers_are_figures`
+  - `test_a_spanish_accent_that_is_heard_counts`
+  - `test_a_spanish_article_of_the_wrong_gender_counts`
   - `test_a_spanish_abbreviation_does_not_end_a_sentence`
   - `test_spanish_lines_are_read_by_a_spanish_piper_voice`
+  - and in `tests/test_punctuation.py`: `test_the_marks_a_spanish_question_opens_with_are_kept`
   - The checks that apply to every language now also cover Spanish: openers for every topic,
     patterns at every level, voices, and page texts in every content file.
   - Each new test was run before the package existed and failed for the expected reason
