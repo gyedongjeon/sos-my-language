@@ -1,10 +1,13 @@
 """Spanish, as the app teaches it."""
 
+import unicodedata
+
 from ..base import Language, piper
 from .openers import OPENERS
 from .patterns import PATTERNS
 
-# Small numbers as words, with their figures. "Un" and "una" are "uno" before a noun.
+# Small numbers as words, with their figures. "Un" and "una" are left out: they are articles far
+# more often than numbers, and the gender of an article is worth hearing.
 NUMBERS = dict(
     zip(
         "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis "
@@ -13,19 +16,23 @@ NUMBERS = dict(
         strict=True,
     )
 )
-NUMBERS |= {"un": "1", "una": "1"}
-# Words are compared without their written accents, so "dieciséis" is listed as "dieciseis".
-NUMBERS = {word.replace("é", "e"): figure for word, figure in NUMBERS.items()}
 
-# A written accent marks stress, or tells apart words that sound the same ("tú" and "tu", "sí" and
-# "si"); speech recognition often leaves it out or puts it on the wrong one. "ñ" and "ü" are kept:
-# they change the sound.
-WITHOUT_ACCENTS = str.maketrans("áéíóú", "aeiou")
+# Words whose written accent only tells them apart from a word that sounds the same ("tú" and
+# "tu", "sí" and "si"), which speech recognition often gets wrong. Every other accent marks a
+# stress that is heard and can change the meaning ("hablo" and "habló"), so it is kept.
+SAME_SOUND = {
+    accented: accented.translate(str.maketrans("áéíóú", "aeiou"))
+    for accented in (
+        "tú él mí sí sé té dé más aún sólo qué quién quiénes cuál cuáles cómo dónde adónde cuándo cuánto "
+        "cuánta cuántos cuántas éste ésta éstos éstas ése ésa ésos ésas aquél aquélla aquéllos aquéllas"
+    ).split()
+}
 
 
 def spell_out(word: str) -> str:
-    """A word without its written accent, so "tú" equals "tu" and "está" equals "esta"."""
-    return word.translate(WITHOUT_ACCENTS)
+    """A word as it is heard: "tú" as "tu", whether its accent is one letter or two (NFD)."""
+    word = unicodedata.normalize("NFC", word)
+    return SAME_SOUND.get(word, word)
 
 
 SPANISH = Language(
@@ -37,8 +44,9 @@ SPANISH = Language(
     subtitles=("es", "es-ES", "es-419", "es-MX", "es-US"),
     abbreviations=frozenset(
         {
-            "sr.", "sra.", "srta.", "dr.", "dra.", "ud.", "uds.", "etc.", "p.ej.", "pág.", "núm.", "aprox.", "av.",
-            "avda.", "dto.", "tel.", "admón.", "lic.", "ing.", "prof.", "profa.", "ee.uu.",
+            "sr.", "sra.", "srta.", "dr.", "dra.", "ud.", "uds.", "vd.", "vds.", "etc.", "p.ej.", "p.", "ej.",
+            "pág.", "núm.", "aprox.", "av.", "avda.", "dto.", "tel.", "admón.", "lic.", "ing.", "prof.", "profa.",
+            "ee.uu.",
         }
     ),
     spell_out=spell_out,

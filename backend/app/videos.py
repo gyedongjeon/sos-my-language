@@ -254,7 +254,7 @@ Reply with a single JSON object matching this schema, and nothing else:
 {schema}"""
 
 # What may stand around a word besides its letters: compared without it, words are the same.
-MARKS = string.punctuation + "„“”‚‘’…–—«»"
+MARKS = string.punctuation + "„“”‚‘’…–—«»‹›¿¡"
 # The model's reply is used for a part when at least this share of the part's words are found in
 # it unchanged. The model tends to correct recognition errors ("there" to "their") however it is
 # told not to; those words keep their own spelling and take the model's marks.
@@ -270,12 +270,17 @@ def _trailing(written: str) -> str:
     return written[len(written.rstrip(MARKS)) :]
 
 
+def _leading(written: str) -> str:
+    """The marks before a word: "¿Qué" gives "¿"."""
+    return written[: len(written) - len(written.lstrip(MARKS))]
+
+
 def _marked(word: str, written: str) -> str:
-    """A word as it was said, with the capital and the marks after it that the model gave it."""
-    bare = word.rstrip(MARKS) or word
-    if written[:1].isupper():
+    """A word as it was said, with the capital and the marks around it that the model gave it."""
+    bare = word.strip(MARKS) or word
+    if written.lstrip(MARKS)[:1].isupper():
         bare = bare[:1].upper() + bare[1:]
-    return bare + _trailing(written)
+    return _leading(written) + bare + _trailing(written)
 
 
 def _carry(words: list[str], written: list[str]) -> list[str] | None:
@@ -397,7 +402,8 @@ def sentences(snippets: list[Snippet]) -> list[Line]:
             current = []
         current.append(word)
         text = word[0]
-        full = bool(SENTENCE_END.search(text)) and text.lower() not in abbreviations
+        # An abbreviation may open a question: "¿Vd. viene?"
+        full = bool(SENTENCE_END.search(text)) and text.lower().lstrip(MARKS) not in abbreviations
         if full or at in line_ends or len(current) >= TOO_LONG or (len(current) >= LONG and text.endswith(",")):
             lines.append(Line(start=current[0][1], end=current[-1][2], text=" ".join(w for w, _, _ in current)))
             current = []
