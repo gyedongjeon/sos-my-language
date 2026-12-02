@@ -25,3 +25,4 @@ Considered and rejected: a list fixed in the app, which would need a release for
 - `cd backend && uv run pytest`, `cd frontend && npm test` and `npm run build`: all pass.
 - All 19 lists answer 200. The backend's function was run against the live site in Korean, English, and Traditional Chinese: both other apps came, with icons.
 - The section was looked at in Electron with the live list in Korean and a mocked API: the link opens outside the app, and without a model the section is not there.
+- The desktop app, run from the checkout on macOS with the live list, was tried by hand by the requester, who approved it.
