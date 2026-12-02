@@ -24,4 +24,5 @@ Considered and rejected: a PDF library (needs fonts for every script shipped wit
 
 - `cd frontend && npm test` and `npm run build`; `cd desktop && npm test` and `npx tsc --noEmit`; `cd backend && uv run pytest`: all pass.
 - In Electron with the built frontend, the real preload script and `savePdf`, a mocked API, and a stand-in for the save dialog: a 60-sentence video in the dark theme, with Latin, Cyrillic, and Korean text and one missing translation. The Markdown and the 4-page PDF were looked at; the choice for the translation is off with its hint until "Translation" is turned on.
-- Not checked: the system's own save and print dialogs, and Windows.
+- The desktop app, run from the checkout on macOS, was tried by hand by the requester, who reported that it works.
+- Not checked: Windows.
