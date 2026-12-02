@@ -1,5 +1,5 @@
 ---
-title: Add a link to recommend the app to Settings
+title: "feat: add a link to recommend the app"
 date: 2026-12-02
 branch: feat/share-app
 request-source: Claude Code, 2026-12-02
