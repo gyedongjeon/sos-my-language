@@ -1,13 +1,14 @@
 // Desktop shell: starts the FastAPI backend, which also serves the built frontend, and shows
 // it in a window. The backend is stopped when the app quits.
-import { app, BrowserWindow, dialog, Menu, session, shell, systemPreferences } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, Menu, session, shell, systemPreferences } from 'electron'
 import { type ChildProcess, spawn } from 'node:child_process'
 import { accessSync, constants, createWriteStream, existsSync, mkdirSync } from 'node:fs'
-import { mkdir, rm } from 'node:fs/promises'
+import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:net'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { backendLaunch, microphoneSettings, startupProgress, stopCommand } from './backend'
+import { savePdf } from './pdf'
 import { isAllowed } from './permissions'
 import {
   bundlePath,
@@ -287,7 +288,28 @@ function setMenu() {
   )
 }
 
+/** The page asks for itself as a PDF; a page embedded in it (YouTube's player) may not. */
+function offerPdf() {
+  ipcMain.handle('save-pdf', async (event, name: unknown) => {
+    const owner = window
+    if (!owner || event.senderFrame !== owner.webContents.mainFrame || typeof name !== 'string') return false
+    return savePdf(name, {
+      folder: app.getPath('downloads'),
+      choose: async (suggested) => {
+        const { canceled, filePath } = await dialog.showSaveDialog(owner, {
+          defaultPath: suggested,
+          filters: [{ name: 'PDF', extensions: ['pdf'] }],
+        })
+        return canceled || !filePath ? null : filePath
+      },
+      print: () => owner.webContents.printToPDF({ preferCSSPageSize: true }),
+      write: (path, data) => writeFile(path, data),
+    })
+  })
+}
+
 async function main() {
+  offerPdf()
   setMenu()
   // Left over from the update that installed this version.
   void rm(join(app.getPath('userData'), 'updates'), { recursive: true, force: true })
@@ -317,7 +339,14 @@ async function main() {
     void systemPreferences.askForMediaAccess('microphone')
   }
 
-  window = new BrowserWindow({ width: 1280, height: 860, minWidth: 800, minHeight: 600, title: 'SOS My Language' })
+  window = new BrowserWindow({
+    width: 1280,
+    height: 860,
+    minWidth: 800,
+    minHeight: 600,
+    title: 'SOS My Language',
+    webPreferences: { preload: join(__dirname, 'preload.js') },
+  })
   window.on('closed', () => (window = null))
   // External links open in the regular browser, not inside the app.
   window.webContents.setWindowOpenHandler(({ url }) => {

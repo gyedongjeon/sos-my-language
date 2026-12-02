@@ -25,7 +25,7 @@ It brings together [SOS My English](https://github.com/gyedongjeon/sos-my-englis
 - **A summary at the end**: wrap a conversation up to see how it went: what you did well, what to work on next, and a few expressions worth trying next time.
 - **40 topics in 9 categories**: everyday chat, work, school, shopping, food, travel, services, home, and giving your opinion.
 - **Sentence patterns by level**: 100 patterns from A1 to C2. You see a sentence in your own language and say it in the language you practise, five sentences a round, and each one is checked.
-- **Study with YouTube videos**: paste a link and listen to the video one sentence at a time or straight through, with repeat, slower speeds, the text hidden or shown, and a translation into your language turned on or off. Say a sentence after the speaker to see which words came through, and search all your videos for a phrase to hear how it is used. Mark an expression in a sentence to turn it into a pattern of your own and practise it. Videos are tagged with a level from A1 to C2 and can be listed level by level, and a video can suggest others like it at a similar level.
+- **Study with YouTube videos**: paste a link and listen to the video one sentence at a time or straight through, with repeat, slower speeds, the text hidden or shown, and a translation into your language turned on or off. Save its text as Markdown or PDF, or print it. Say a sentence after the speaker to see which words came through, and search all your videos for a phrase to hear how it is used. Mark an expression in a sentence to turn it into a pattern of your own and practise it. Videos are tagged with a level from A1 to C2 and can be listed level by level, and a video can suggest others like it at a similar level.
 - **Your own topics**: add the situations you need (a job interview, renting a car, a call with a client) next to the built-in ones.
 - **Practise your corrections**: every fix is collected on the Corrections page, where you say the better sentence aloud until it comes out right.
 - **Tap a word, keep it**: tap a word in a correction or in your partner's lines to see what it means in that sentence, explained in your language. Save it, and it is kept on the Words page with its sentence.
@@ -259,6 +259,12 @@ any still without a translation are counted on the page, with "Try again" to ask
 Each language of yours is translated on its own. When your own language is the language you practise there is
 nothing to translate into. A translation follows the sentences as they are cut, so a sentence
 cut short by subtitles is translated as it stands.
+
+**Export.** "Export the text" on a video's page saves its sentences as Markdown or prints them,
+with the title, the link, the channel, and the level on top; the times and the translation can be
+left out. The desktop app also saves them as a PDF (A4); in a browser, choose PDF in the print
+dialog. The translation can be included once it is on the page: exporting never sends anything
+to the LLM.
 
 **Search.** The search box on the Videos page looks for a word or phrase in the subtitles of
 all videos saved for the language you practise, ignoring capitals (of umlauts too); a result opens its video at that sentence, so you can hear how the phrase is

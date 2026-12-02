@@ -177,6 +177,13 @@ const id: Record<keyof typeof en, string> = {
   'video.estimating': 'Memperkirakan…',
   'video.similar': 'Cari video serupa',
   'video.similarList': 'Video serupa',
+  'video.export': 'Ekspor teks',
+  'video.exportTimes': 'Waktu',
+  'video.exportNeedsTranslation': 'Untuk menyertakan terjemahan, nyalakan “Terjemahan” dulu.',
+  'video.exportMarkdown': 'Simpan sebagai Markdown',
+  'video.exportPdf': 'Simpan sebagai PDF',
+  'video.exportPrint': 'Cetak',
+  'video.exportFailed': 'Teks tidak bisa diekspor.',
   'video.looking': 'Mencari video seperti ini di YouTube…',
   'video.noSimilar':
     'Tidak ditemukan video dengan subtitel {language} di level yang setara. Coba lagi untuk pencarian yang berbeda.',

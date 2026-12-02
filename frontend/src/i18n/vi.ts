@@ -175,6 +175,13 @@ const vi: Record<keyof typeof en, string> = {
   'video.estimating': 'Đang ước lượng…',
   'video.similar': 'Tìm video tương tự',
   'video.similarList': 'Video tương tự',
+  'video.export': 'Xuất phụ đề',
+  'video.exportTimes': 'Thời gian',
+  'video.exportNeedsTranslation': 'Để kèm bản dịch, hãy bật “Bản dịch” trước.',
+  'video.exportMarkdown': 'Lưu dạng Markdown',
+  'video.exportPdf': 'Lưu dạng PDF',
+  'video.exportPrint': 'In',
+  'video.exportFailed': 'Không thể xuất phụ đề.',
   'video.looking': 'Đang tìm trên YouTube các video giống video này…',
   'video.noSimilar':
     'Không tìm thấy video nào có phụ đề {language} ở trình độ tương tự. Hãy thử lại để tìm theo cách khác.',

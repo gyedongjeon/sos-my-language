@@ -177,6 +177,13 @@ const es: Record<keyof typeof en, string> = {
   'video.estimating': 'Estimando…',
   'video.similar': 'Buscar videos parecidos',
   'video.similarList': 'Videos parecidos',
+  'video.export': 'Exportar el texto',
+  'video.exportTimes': 'Tiempos',
+  'video.exportNeedsTranslation': 'Para incluir la traducción, activa primero «Traducción».',
+  'video.exportMarkdown': 'Guardar como Markdown',
+  'video.exportPdf': 'Guardar como PDF',
+  'video.exportPrint': 'Imprimir',
+  'video.exportFailed': 'No se pudo exportar el texto.',
   'video.looking': 'Buscando en YouTube videos como este…',
   'video.noSimilar':
     'No se encontraron videos con subtítulos en {language} de un nivel parecido. Inténtalo de nuevo para probar otras búsquedas.',

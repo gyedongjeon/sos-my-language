@@ -175,6 +175,13 @@ const ja: Record<keyof typeof en, string> = {
   'video.estimating': '推定中…',
   'video.similar': '似た動画を探す',
   'video.similarList': '似た動画',
+  'video.export': '字幕を書き出す',
+  'video.exportTimes': '時間',
+  'video.exportNeedsTranslation': '翻訳を入れるには、先に「翻訳」をオンにしてください。',
+  'video.exportMarkdown': 'Markdownで保存',
+  'video.exportPdf': 'PDFで保存',
+  'video.exportPrint': '印刷',
+  'video.exportFailed': '字幕を書き出せませんでした。',
   'video.looking': 'YouTube でこの動画に似た動画を探しています…',
   'video.noSimilar':
     '同じくらいのレベルで{language}の字幕がある動画は見つかりませんでした。もう一度試すと、別の検索で探します。',

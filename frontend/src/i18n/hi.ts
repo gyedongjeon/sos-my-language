@@ -177,6 +177,13 @@ const hi: Record<keyof typeof en, string> = {
   'video.estimating': 'अनुमान लगाया जा रहा है…',
   'video.similar': 'मिलते-जुलते वीडियो खोजें',
   'video.similarList': 'मिलते-जुलते वीडियो',
+  'video.export': 'टेक्स्ट एक्सपोर्ट करें',
+  'video.exportTimes': 'समय',
+  'video.exportNeedsTranslation': 'अनुवाद शामिल करने के लिए पहले “अनुवाद” चालू करें।',
+  'video.exportMarkdown': 'Markdown में सहेजें',
+  'video.exportPdf': 'PDF में सहेजें',
+  'video.exportPrint': 'प्रिंट करें',
+  'video.exportFailed': 'टेक्स्ट एक्सपोर्ट नहीं हो सका।',
   'video.looking': 'YouTube पर ऐसे ही वीडियो खोजे जा रहे हैं…',
   'video.noSimilar':
     'इसी लेवल के आस-पास के, {language} के सबटाइटल वाले वीडियो नहीं मिले। फिर कोशिश करें, तो दूसरी तरह से खोजा जाएगा।',

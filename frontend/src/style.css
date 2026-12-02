@@ -91,3 +91,63 @@
     font-family: var(--font-display);
   }
 }
+
+/* A transcript (TranscriptExport.vue) is put next to the app only to be printed: alone, and in
+   black on white whatever the theme is. */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+
+  :root:has(.print-sheet),
+  :root:has(.print-sheet) body {
+    background: white;
+    color: black;
+    color-scheme: light;
+  }
+
+  body:has(.print-sheet) > #app {
+    display: none;
+  }
+
+  .print-sheet {
+    display: block;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .print-sheet h1 {
+    font-size: 18pt;
+    font-weight: 600;
+  }
+
+  .print-sheet header {
+    margin-bottom: 6mm;
+  }
+
+  .print-sheet li {
+    display: flex;
+    gap: 4mm;
+    margin-bottom: 3mm;
+    break-inside: avoid;
+  }
+
+  .print-sheet time {
+    flex: none;
+    width: 14mm;
+    font-size: 9pt;
+    line-height: 16.5pt;
+    color: #555;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .print-sheet .translation {
+    color: #444;
+    font-size: 10pt;
+  }
+}

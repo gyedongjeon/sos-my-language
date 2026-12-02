@@ -300,3 +300,10 @@ export interface SavedWord {
   in_translation: string
   saved_at: string
 }
+
+declare global {
+  interface Window {
+    /** What the desktop app does for the page (see desktop/src/preload.ts); missing in a browser. */
+    desktop?: { savePdf(name: string): Promise<boolean> }
+  }
+}

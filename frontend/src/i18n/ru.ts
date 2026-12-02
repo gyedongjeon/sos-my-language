@@ -177,6 +177,13 @@ const ru: Record<keyof typeof en, string> = {
   'video.estimating': 'Оцениваем…',
   'video.similar': 'Найти похожие видео',
   'video.similarList': 'Похожие видео',
+  'video.export': 'Экспортировать текст',
+  'video.exportTimes': 'Время',
+  'video.exportNeedsTranslation': 'Чтобы добавить перевод, сначала включите «Перевод».',
+  'video.exportMarkdown': 'Сохранить как Markdown',
+  'video.exportPdf': 'Сохранить как PDF',
+  'video.exportPrint': 'Печать',
+  'video.exportFailed': 'Не удалось экспортировать текст.',
   'video.looking': 'Ищем на YouTube похожие видео…',
   'video.noSimilar':
     'Видео похожего уровня с субтитрами (язык — {language}) не нашлось. Попробуйте ещё раз: запросы будут другими.',

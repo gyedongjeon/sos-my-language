@@ -179,6 +179,13 @@ const pl: Record<keyof typeof en, string> = {
   'video.estimating': 'Szacowanie…',
   'video.similar': 'Znajdź podobne filmy',
   'video.similarList': 'Podobne filmy',
+  'video.export': 'Eksportuj tekst',
+  'video.exportTimes': 'Czasy',
+  'video.exportNeedsTranslation': 'Aby dołączyć tłumaczenie, najpierw włącz „Tłumaczenie”.',
+  'video.exportMarkdown': 'Zapisz jako Markdown',
+  'video.exportPdf': 'Zapisz jako PDF',
+  'video.exportPrint': 'Drukuj',
+  'video.exportFailed': 'Nie udało się wyeksportować tekstu.',
   'video.looking': 'Szukanie podobnych filmów na YouTube…',
   'video.noSimilar':
     'Nie znaleziono filmów na podobnym poziomie, które mają napisy w języku: {language}. Spróbuj ponownie, a wyszukiwanie użyje innych haseł.',
