@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { api } from '../api'
 import { useSpeech } from '../composables/useSpeech'
+import { shareAddress, shareLink } from '../share'
 import { megabytes, useModelsStore } from '../stores/models'
 import { LANGUAGES, useSettingsStore } from '../stores/settings'
 import type { LLMSettings, Theme } from '../types'
@@ -148,6 +149,23 @@ async function chooseVoice(voice: string) {
 async function chooseLanguage(code: string) {
   speech.stop()
   await store.chooseLanguage(code)
+}
+
+// The link to recommend the app with; it leads to the site in the learner's language.
+const copied = ref<'' | 'done' | 'failed'>('')
+watch(
+  () => store.feedbackLanguage,
+  () => (copied.value = ''),
+)
+
+async function copyLink() {
+  copied.value = ''
+  try {
+    await navigator.clipboard.writeText(shareLink(store.feedbackLanguage))
+    copied.value = 'done'
+  } catch {
+    copied.value = 'failed'
+  }
 }
 
 onMounted(async () => {
@@ -342,6 +360,21 @@ onMounted(async () => {
           </button>
         </div>
       </form>
+    </section>
+
+    <section class="card mt-4 bg-base-100 shadow-sm">
+      <div class="card-body gap-4">
+        <div>
+          <h2 class="card-title">{{ t('settings.share') }}</h2>
+          <p class="text-sm text-base-content/70">{{ t('settings.shareBody') }}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="min-w-64 flex-1 font-mono text-sm break-all select-all">{{ shareAddress(store.feedbackLanguage) }}</span>
+          <button type="button" class="btn" @click="copyLink">{{ t('settings.shareCopy') }}</button>
+        </div>
+        <div v-if="copied === 'done'" role="status" class="alert alert-success alert-soft">{{ t('settings.shareCopied') }}</div>
+        <div v-if="copied === 'failed'" role="alert" class="alert alert-error alert-soft">{{ t('settings.shareFailed') }}</div>
+      </div>
     </section>
 
     <section class="card mt-4 bg-base-100 shadow-sm">

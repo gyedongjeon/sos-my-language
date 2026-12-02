@@ -299,6 +299,11 @@ const es: Record<keyof typeof en, string> = {
   'settings.saved': 'Guardado. El modelo respondió a una solicitud de prueba, así que todo está listo.',
   'settings.testFailed': 'Guardado, pero la solicitud de prueba falló. {error}',
   'settings.removeFailed': 'No se pudo quitar: {error}',
+  'settings.share': 'Recomendar esta app',
+  'settings.shareBody': '¿Te gusta SOS My Language? Copia el enlace y envíaselo a alguien que también esté aprendiendo un idioma.',
+  'settings.shareCopy': 'Copiar enlace',
+  'settings.shareCopied': 'Enlace copiado',
+  'settings.shareFailed': 'No se pudo copiar el enlace. Selecciona la dirección de arriba y cópiala.',
   'settings.openSource': 'Código abierto',
   'settings.openSourceBody':
     'SOS My Language es de código abierto, con licencia MIT. Está hecho con los proyectos que figuran abajo.',

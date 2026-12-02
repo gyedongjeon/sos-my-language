@@ -299,6 +299,11 @@ const id: Record<keyof typeof en, string> = {
   'settings.saved': 'Tersimpan. Model sudah menjawab permintaan uji, jadi semuanya siap.',
   'settings.testFailed': 'Tersimpan, tetapi permintaan uji gagal. {error}',
   'settings.removeFailed': 'Gagal menghapus: {error}',
+  'settings.share': 'Rekomendasikan aplikasi ini',
+  'settings.shareBody': 'Suka SOS My Language? Salin tautannya dan kirim ke orang lain yang juga sedang belajar bahasa.',
+  'settings.shareCopy': 'Salin tautan',
+  'settings.shareCopied': 'Tautan disalin',
+  'settings.shareFailed': 'Gagal menyalin tautan. Pilih alamat di atas lalu salin.',
   'settings.openSource': 'Open source',
   'settings.openSourceBody':
     'SOS My Language adalah perangkat lunak open source berlisensi MIT, dan dibuat dengan karya-karya di bawah ini.',

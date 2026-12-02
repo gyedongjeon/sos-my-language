@@ -297,6 +297,11 @@ const ja: Record<keyof typeof en, string> = {
   'settings.saved': '保存しました。モデルがテストのリクエストに応答したので、準備は完了です。',
   'settings.testFailed': '保存しましたが、テストのリクエストは失敗しました。{error}',
   'settings.removeFailed': '削除できませんでした: {error}',
+  'settings.share': 'このアプリをすすめる',
+  'settings.shareBody': 'SOS My Language を気に入っていただけましたか？リンクをコピーして、言語を学んでいる人に送ってください。',
+  'settings.shareCopy': 'リンクをコピー',
+  'settings.shareCopied': 'リンクをコピーしました',
+  'settings.shareFailed': 'リンクをコピーできませんでした。上のアドレスを選択してコピーしてください。',
   'settings.openSource': 'オープンソース',
   'settings.openSourceBody':
     'SOS My Language は MIT ライセンスのオープンソースです。以下のソフトウェアを利用して作られています。',

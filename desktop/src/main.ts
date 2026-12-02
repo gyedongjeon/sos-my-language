@@ -8,6 +8,7 @@ import { createServer } from 'node:net'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { backendLaunch, microphoneSettings, startupProgress, stopCommand } from './backend'
+import { isAllowed } from './permissions'
 import {
   bundlePath,
   download,
@@ -306,10 +307,10 @@ async function main() {
   // The packaged app gets its icon from the bundle; from a checkout the Dock would show Electron's.
   if (!app.isPackaged) app.dock?.setIcon(join(__dirname, '..', 'assets', 'icon.png'))
 
-  // The page records what the learner says with the microphone, and a video can be made full screen.
+  // The page records what the learner says with the microphone; see permissions.ts for the rest.
   session.defaultSession.setPermissionRequestHandler((_contents, permission, allow) => {
     if (permission === 'media') void offerMicrophoneSettings()
-    allow(permission === 'media' || permission === 'fullscreen')
+    allow(isAllowed(permission))
   })
   if (process.platform === 'darwin') {
     // macOS asks once; startup does not wait for the answer.
