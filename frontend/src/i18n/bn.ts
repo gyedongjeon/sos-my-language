@@ -177,6 +177,13 @@ const bn: Record<keyof typeof en, string> = {
   'video.estimating': 'অনুমান করা হচ্ছে…',
   'video.similar': 'একই রকম ভিডিও খুঁজুন',
   'video.similarList': 'একই রকম ভিডিও',
+  'video.export': 'লেখা এক্সপোর্ট করুন',
+  'video.exportTimes': 'সময়',
+  'video.exportNeedsTranslation': 'অনুবাদ যোগ করতে আগে “অনুবাদ” চালু করুন।',
+  'video.exportMarkdown': 'Markdown হিসেবে সংরক্ষণ করুন',
+  'video.exportPdf': 'PDF হিসেবে সংরক্ষণ করুন',
+  'video.exportPrint': 'প্রিন্ট করুন',
+  'video.exportFailed': 'লেখা এক্সপোর্ট করা যায়নি।',
   'video.looking': 'YouTube-এ এ রকম ভিডিও খোঁজা হচ্ছে…',
   'video.noSimilar':
     'কাছাকাছি লেভেলের, {language} ভাষার সাবটাইটেলসহ কোনো ভিডিও পাওয়া যায়নি। আবার চেষ্টা করলে অন্যভাবে খোঁজা হবে।',

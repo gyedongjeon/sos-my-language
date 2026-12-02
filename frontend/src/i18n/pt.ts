@@ -176,6 +176,13 @@ const pt: Record<keyof typeof en, string> = {
   'video.estimating': 'Estimando…',
   'video.similar': 'Procurar vídeos parecidos',
   'video.similarList': 'Vídeos parecidos',
+  'video.export': 'Exportar o texto',
+  'video.exportTimes': 'Tempos',
+  'video.exportNeedsTranslation': 'Para incluir a tradução, ative primeiro “Tradução”.',
+  'video.exportMarkdown': 'Salvar como Markdown',
+  'video.exportPdf': 'Salvar como PDF',
+  'video.exportPrint': 'Imprimir',
+  'video.exportFailed': 'Não foi possível exportar o texto.',
   'video.looking': 'Procurando no YouTube vídeos parecidos com este…',
   'video.noSimilar':
     'Nenhum vídeo de nível parecido com legendas em {language} foi encontrado. Tente de novo para pesquisar com outros termos.',

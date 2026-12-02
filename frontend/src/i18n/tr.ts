@@ -177,6 +177,13 @@ const tr: Record<keyof typeof en, string> = {
   'video.estimating': 'Tahmin ediliyor…',
   'video.similar': 'Benzer videolar bul',
   'video.similarList': 'Benzer videolar',
+  'video.export': 'Metni dışa aktar',
+  'video.exportTimes': 'Zamanlar',
+  'video.exportNeedsTranslation': 'Çeviriyi eklemek için önce “Çeviri”yi aç.',
+  'video.exportMarkdown': 'Markdown olarak kaydet',
+  'video.exportPdf': 'PDF olarak kaydet',
+  'video.exportPrint': 'Yazdır',
+  'video.exportFailed': 'Metin dışa aktarılamadı.',
   'video.looking': 'YouTube’da buna benzer videolar aranıyor…',
   'video.noSimilar':
     'Benzer seviyede, altyazısı {language} olan bir video bulunamadı. Tekrar denersen başka aramalar yapılır.',

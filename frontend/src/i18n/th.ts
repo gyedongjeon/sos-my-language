@@ -175,6 +175,13 @@ const th: Record<keyof typeof en, string> = {
   'video.estimating': 'กำลังประเมิน…',
   'video.similar': 'หาวิดีโอที่คล้ายกัน',
   'video.similarList': 'วิดีโอที่คล้ายกัน',
+  'video.export': 'ส่งออกข้อความ',
+  'video.exportTimes': 'เวลา',
+  'video.exportNeedsTranslation': 'หากต้องการใส่คำแปล ให้เปิด “คำแปล” ก่อน',
+  'video.exportMarkdown': 'บันทึกเป็น Markdown',
+  'video.exportPdf': 'บันทึกเป็น PDF',
+  'video.exportPrint': 'พิมพ์',
+  'video.exportFailed': 'ส่งออกข้อความไม่ได้',
   'video.looking': 'กำลังหาวิดีโอแบบเดียวกันนี้ใน YouTube…',
   'video.noSimilar':
     'ไม่พบวิดีโอที่มีคำบรรยาย{language}ในระดับใกล้เคียงกัน ลองอีกครั้งเพื่อค้นด้วยคำค้นอื่น',

@@ -173,6 +173,13 @@ export default {
   'video.estimating': 'Estimating…',
   'video.similar': 'Find similar videos',
   'video.similarList': 'Similar videos',
+  'video.export': 'Export the text',
+  'video.exportTimes': 'Times',
+  'video.exportNeedsTranslation': 'To include the translation, turn on “Translation” first.',
+  'video.exportMarkdown': 'Save as Markdown',
+  'video.exportPdf': 'Save as PDF',
+  'video.exportPrint': 'Print',
+  'video.exportFailed': 'The text could not be exported.',
   'video.looking': 'Looking on YouTube for videos like this one…',
   'video.noSimilar':
     'No videos with {language} subtitles at a similar level were found. Try again for other searches.',

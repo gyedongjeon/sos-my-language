@@ -178,6 +178,13 @@ const uk: Record<keyof typeof en, string> = {
   'video.estimating': 'Оцінюємо…',
   'video.similar': 'Знайти схожі відео',
   'video.similarList': 'Схожі відео',
+  'video.export': 'Експортувати текст',
+  'video.exportTimes': 'Час',
+  'video.exportNeedsTranslation': 'Щоб додати переклад, спершу увімкніть «Переклад».',
+  'video.exportMarkdown': 'Зберегти як Markdown',
+  'video.exportPdf': 'Зберегти як PDF',
+  'video.exportPrint': 'Друк',
+  'video.exportFailed': 'Не вдалося експортувати текст.',
   'video.looking': 'Шукаємо на YouTube схожі відео…',
   'video.noSimilar':
     'Не вдалося знайти відео схожого рівня із субтитрами (мова — {language}). Спробуйте ще раз: пошукові запити будуть інші.',

@@ -180,6 +180,13 @@ const de: Record<keyof typeof en, string> = {
   'video.estimating': 'Wird eingeschätzt…',
   'video.similar': 'Ähnliche Videos suchen',
   'video.similarList': 'Ähnliche Videos',
+  'video.export': 'Text exportieren',
+  'video.exportTimes': 'Zeiten',
+  'video.exportNeedsTranslation': 'Für die Übersetzung schalte zuerst „Übersetzung“ ein.',
+  'video.exportMarkdown': 'Als Markdown speichern',
+  'video.exportPdf': 'Als PDF speichern',
+  'video.exportPrint': 'Drucken',
+  'video.exportFailed': 'Der Text konnte nicht exportiert werden.',
   'video.looking': 'Auf YouTube wird nach ähnlichen Videos gesucht…',
   'video.noSimilar':
     'Es wurden keine Videos auf ähnlichem Niveau gefunden, die Untertitel auf {language} haben. Versuch es noch einmal, dann wird anders gesucht.',

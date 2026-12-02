@@ -177,6 +177,13 @@ const fr: Record<keyof typeof en, string> = {
   'video.estimating': 'Estimation…',
   'video.similar': 'Trouver des vidéos similaires',
   'video.similarList': 'Vidéos similaires',
+  'video.export': 'Exporter le texte',
+  'video.exportTimes': 'Temps',
+  'video.exportNeedsTranslation': 'Pour inclure la traduction, activez d’abord « Traduction ».',
+  'video.exportMarkdown': 'Enregistrer en Markdown',
+  'video.exportPdf': 'Enregistrer en PDF',
+  'video.exportPrint': 'Imprimer',
+  'video.exportFailed': 'Le texte n’a pas pu être exporté.',
   'video.looking': 'Recherche sur YouTube de vidéos comme celle-ci…',
   'video.noSimilar':
     'Aucune vidéo sous-titrée en {language} et d’un niveau proche n’a été trouvée. Réessayez pour lancer d’autres recherches.',

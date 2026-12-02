@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { api } from '../api'
 import LookupText from '../components/LookupText.vue'
 import MorseSignal from '../components/MorseSignal.vue'
+import TranscriptExport from '../components/TranscriptExport.vue'
 import { micProblem, useRecorder } from '../composables/useRecorder'
 import { useYouTubePlayer } from '../composables/useYouTubePlayer'
 import { useLookupStore } from '../stores/lookup'
@@ -40,6 +41,8 @@ const micError = ref('')
 // The video's level: set by hand, or estimated again from its subtitles.
 const videos = useVideosStore()
 const estimating = ref(false)
+// Whether the choices for saving or printing the sentences are shown.
+const exporting = ref(false)
 
 async function setLevel(level: string) {
   if (!video.value) return
@@ -174,6 +177,7 @@ async function load() {
   video.value = null
   videos.error = ''
   chosen.value = -1
+  exporting.value = false
   shadow.clear()
   stopMarking()
   recorder.release()
@@ -280,7 +284,12 @@ onBeforeUnmount(() => recorder.release())
           <button class="btn btn-ghost btn-sm" :disabled="videos.suggesting" @click="videos.suggest(video.id)">
             {{ t('video.similar') }}
           </button>
+          <button class="btn btn-ghost btn-sm" :aria-expanded="exporting" @click="exporting = !exporting">
+            {{ t('video.export') }}
+          </button>
         </div>
+
+        <TranscriptExport v-if="exporting" :video="video" />
 
         <section v-if="suggested" class="mt-2 rounded-box bg-base-100 p-3 text-sm" :aria-label="t('video.similarList')">
           <p v-if="videos.suggesting" class="flex items-center gap-2 text-base-content/60">
