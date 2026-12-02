@@ -301,6 +301,18 @@ export interface SavedWord {
   saved_at: string
 }
 
+/** Another app of the SOS series, as the site describes it. */
+export interface OtherApp {
+  slug: string
+  name: string
+  tagline: string
+  summary: string
+  url: string
+  /** The image itself (a data address); null when it could not be loaded. */
+  icon: string | null
+  platforms: string[]
+}
+
 declare global {
   interface Window {
     /** What the desktop app does for the page (see desktop/src/preload.ts); missing in a browser. */

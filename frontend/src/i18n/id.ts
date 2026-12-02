@@ -311,6 +311,9 @@ const id: Record<keyof typeof en, string> = {
   'settings.shareCopy': 'Salin tautan',
   'settings.shareCopied': 'Tautan disalin',
   'settings.shareFailed': 'Gagal menyalin tautan. Pilih alamat di atas lalu salin.',
+  'settings.otherApps': 'Aplikasi SOS lainnya',
+  'settings.otherAppsBody': 'Aplikasi lain dalam seri ini, yang juga berjalan di komputermu sendiri.',
+  'settings.otherAppsOpen': 'Selengkapnya',
   'settings.openSource': 'Open source',
   'settings.openSourceBody':
     'SOS My Language adalah perangkat lunak open source berlisensi MIT, dan dibuat dengan karya-karya di bawah ini.',

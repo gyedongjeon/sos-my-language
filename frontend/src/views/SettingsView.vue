@@ -2,8 +2,9 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { api } from '../api'
 import { useSpeech } from '../composables/useSpeech'
-import { shareAddress, shareLink } from '../share'
+import { shareAddress, shareLink, tagged } from '../share'
 import { megabytes, useModelsStore } from '../stores/models'
+import { useOtherAppsStore } from '../stores/otherApps'
 import { LANGUAGES, useSettingsStore } from '../stores/settings'
 import type { LLMSettings, Theme } from '../types'
 import { languageName, t, voiceLabel } from '../i18n'
@@ -167,6 +168,15 @@ async function copyLink() {
     copied.value = 'failed'
   }
 }
+
+// The other apps of the series. The site is asked only once the app is set up: the first start
+// has enough to do.
+const others = useOtherAppsStore()
+watch(
+  () => (store.llm?.model ? store.feedbackLanguage : null),
+  (language) => language && void others.load(language),
+  { immediate: true },
+)
 
 onMounted(async () => {
   void store.loadVoices()
@@ -374,6 +384,35 @@ onMounted(async () => {
         </div>
         <div v-if="copied === 'done'" role="status" class="alert alert-success alert-soft">{{ t('settings.shareCopied') }}</div>
         <div v-if="copied === 'failed'" role="alert" class="alert alert-error alert-soft">{{ t('settings.shareFailed') }}</div>
+      </div>
+    </section>
+
+    <section v-if="saved?.model && others.apps.length" class="card mt-4 bg-base-100 shadow-sm">
+      <div class="card-body gap-4">
+        <div>
+          <h2 class="card-title">{{ t('settings.otherApps') }}</h2>
+          <p class="text-sm text-base-content/70">{{ t('settings.otherAppsBody') }}</p>
+        </div>
+        <ul class="list">
+          <li v-for="app in others.apps" :key="app.slug" class="list-row px-0">
+            <img v-if="app.icon" class="size-12" :src="app.icon" alt="" />
+            <div class="list-col-grow">
+              <p class="font-medium">{{ app.name }}</p>
+              <p class="text-sm">{{ app.tagline }}</p>
+              <p class="mt-1 text-sm text-base-content/70">{{ app.summary }}</p>
+              <p v-if="app.platforms.length" class="mt-1 text-xs text-base-content/60">{{ app.platforms.join(' · ') }}</p>
+            </div>
+            <a
+              class="btn btn-sm self-center"
+              :href="tagged(app.url, 'app_list')"
+              target="_blank"
+              rel="noreferrer"
+              :aria-label="`${t('settings.otherAppsOpen')}: ${app.name}`"
+            >
+              {{ t('settings.otherAppsOpen') }}
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
