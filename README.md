@@ -144,6 +144,12 @@ start; change it with the selector next to the app's name, or under Settings.
 
 To add a language, see [Adding a language](#adding-a-language).
 
+### Recommending the app
+"Recommend this app" under Settings copies a link to the app's page on
+[sosmy.app](https://sosmy.app/language/) in your language. The link carries `utm_` parameters that
+tell the site's analytics the visit came from the app; nothing in it says who shared it, and the
+app itself sends nothing.
+
 ### Your language
 "Your language" under Settings is the language you read: corrections, reviews, pattern notes,
 and translations of a video are written in it by the LLM, and the pages are shown in it. It
