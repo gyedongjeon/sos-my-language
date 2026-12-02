@@ -14,6 +14,7 @@ from .db import init_db
 from .history import router as history_router
 from .models import router as models_router
 from .paths import FRONTEND_DIST
+from .other_apps import router as other_apps_router
 from .patterns import router as patterns_router
 from .settings import router as settings_router
 from .similar_videos import router as similar_videos_router
@@ -37,6 +38,7 @@ app = FastAPI(title="sos-my-language", lifespan=lifespan)
 app.include_router(corrections_router)
 app.include_router(history_router)
 app.include_router(models_router)
+app.include_router(other_apps_router)
 app.include_router(patterns_router)
 app.include_router(settings_router)
 app.include_router(topics_router)
