@@ -312,6 +312,9 @@ const uk: Record<keyof typeof en, string> = {
   'settings.shareCopy': 'Скопіювати посилання',
   'settings.shareCopied': 'Посилання скопійовано',
   'settings.shareFailed': 'Не вдалося скопіювати посилання. Виділіть адресу вище та скопіюйте її.',
+  'settings.otherApps': 'Інші застосунки SOS',
+  'settings.otherAppsBody': 'Інші застосунки серії, які теж працюють на вашому комп’ютері.',
+  'settings.otherAppsOpen': 'Докладніше',
   'settings.openSource': 'Відкритий код',
   'settings.openSourceBody':
     'SOS My Language — програма з відкритим кодом за ліцензією MIT. Її створено з використанням перелічених нижче розробок.',

@@ -313,6 +313,9 @@ const pl: Record<keyof typeof en, string> = {
   'settings.shareCopy': 'Kopiuj link',
   'settings.shareCopied': 'Link skopiowany',
   'settings.shareFailed': 'Nie udało się skopiować linku. Zaznacz powyższy adres i skopiuj go.',
+  'settings.otherApps': 'Więcej aplikacji SOS',
+  'settings.otherAppsBody': 'Inne aplikacje z serii, które też działają na Twoim komputerze.',
+  'settings.otherAppsOpen': 'Dowiedz się więcej',
   'settings.openSource': 'Otwarte oprogramowanie',
   'settings.openSourceBody':
     'SOS My Language to otwarte oprogramowanie na licencji MIT. Powstało dzięki projektom wymienionym poniżej.',

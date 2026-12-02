@@ -311,6 +311,9 @@ const es: Record<keyof typeof en, string> = {
   'settings.shareCopy': 'Copiar enlace',
   'settings.shareCopied': 'Enlace copiado',
   'settings.shareFailed': 'No se pudo copiar el enlace. Selecciona la dirección de arriba y cópiala.',
+  'settings.otherApps': 'Más apps SOS',
+  'settings.otherAppsBody': 'Otras apps de la serie, que también funcionan en tu propio ordenador.',
+  'settings.otherAppsOpen': 'Más información',
   'settings.openSource': 'Código abierto',
   'settings.openSourceBody':
     'SOS My Language es de código abierto, con licencia MIT. Está hecho con los proyectos que figuran abajo.',

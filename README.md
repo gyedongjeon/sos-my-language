@@ -32,7 +32,7 @@ It brings together [SOS My English](https://github.com/gyedongjeon/sos-my-englis
 - **History**: every conversation is saved as you have it, with its corrections, so you can read it and hear it again.
 - **In your language**: corrections are explained in Korean, Japanese, Chinese, Spanish, and more, while the conversation stays in the language you practise. The pages themselves (menus, buttons, the built-in topics, what each pattern is for) are shown in your language too. Outside English and Korean they were translated by AI and have not been checked by a native speaker.
 - **Topics from what you read**: paste a link to an article or a speech, or its text, and get a topic to discuss it, with a short summary to talk from.
-- **Private by default**: speech-to-text and your partner's voice run locally, and your data stays on your computer. Only the text of the conversation, and a text or page you make a topic from, goes to the LLM provider you choose, with your own API key. Videos are streamed from YouTube; a part of a video's subtitles is sent to estimate its level and to find videos like it, all of them when they have no punctuation, and a sentence you make a pattern from. Turning on a video's translation sends all its subtitles.
+- **Private by default**: speech-to-text and your partner's voice run locally, and your data stays on your computer. Only the text of the conversation, and a text or page you make a topic from, goes to the LLM provider you choose, with your own API key. Videos are streamed from YouTube; a part of a video's subtitles is sent to estimate its level and to find videos like it, all of them when they have no punctuation, and a sentence you make a pattern from. Turning on a video's translation sends all its subtitles. Opening Settings loads the list of the other SOS apps from sosmy.app, which says nothing about you but, like any request, shows it your IP address.
 
 The app runs locally for a single user; there is no account, server, or deployment.
 
@@ -149,6 +149,14 @@ To add a language, see [Adding a language](#adding-a-language).
 [sosmy.app](https://sosmy.app/language/) in your language. The link carries `utm_` parameters that
 tell the site's analytics the visit came from the app; nothing in it says who shared it, and the
 app itself sends nothing.
+
+### Other SOS apps
+Settings also shows the other apps of the series, in your language. The backend reads the list
+and the icons from `https://sosmy.app/api/v1/apps/<locale>.json`, once per language until the app
+is closed, so a new app appears without an update of this one. The request carries no cookies and
+no identifier, only the app's name. Nothing is asked before a model is set up, and without a
+connection the section is left out. The links carry the same kind of `utm_` parameters, with
+`utm_campaign=app_list`.
 
 ### Your language
 "Your language" under Settings is the language you read: corrections, reviews, pattern notes,

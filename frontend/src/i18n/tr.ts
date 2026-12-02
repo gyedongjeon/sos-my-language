@@ -311,6 +311,9 @@ const tr: Record<keyof typeof en, string> = {
   'settings.shareCopy': 'Bağlantıyı kopyala',
   'settings.shareCopied': 'Bağlantı kopyalandı',
   'settings.shareFailed': 'Bağlantı kopyalanamadı. Yukarıdaki adresi seçip kopyala.',
+  'settings.otherApps': 'Diğer SOS uygulamaları',
+  'settings.otherAppsBody': 'Serinin yine kendi bilgisayarında çalışan diğer uygulamaları.',
+  'settings.otherAppsOpen': 'Daha fazla bilgi',
   'settings.openSource': 'Açık kaynak',
   'settings.openSourceBody':
     'SOS My Language, MIT Lisansı altında açık kaynaklı bir uygulamadır. Aşağıdaki çalışmalar kullanılarak geliştirilmiştir.',
