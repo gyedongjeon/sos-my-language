@@ -2,7 +2,7 @@
 
 [English](README.md) | **한국어**
 
-[![Release](https://img.shields.io/github/v/release/gyedongjeon/sos-my-language)](https://github.com/gyedongjeon/sos-my-language/releases/latest)
+[![Release](https://img.shields.io/github/v/release/sosmyapp/sos-my-language)](https://github.com/sosmyapp/sos-my-language/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 말문이 막히나요? **배우는 언어로 말하기**를 내 컴퓨터에서 연습하는 앱입니다. 연습할 언어(지금은
@@ -11,9 +11,9 @@
 
 ![SOS My Language에서 독일어로 나눈 대화: 내가 한 말, 한국어로 된 교정 설명, 상대의 다음 말](docs/images/conversation.ko.png)
 
-[SOS My Interview](https://github.com/gyedongjeon/sos-my-interview)와 같은 SOS 시리즈이고,
-언어 하나씩을 다루던 [SOS My English](https://github.com/gyedongjeon/sos-my-english)와
-[SOS My German](https://github.com/gyedongjeon/sos-my-german)을 하나로 합친 앱입니다.
+[SOS My Interview](https://github.com/sosmyapp/sos-my-interview)와 같은 SOS 시리즈이고,
+언어 하나씩을 다루던 [SOS My English](https://github.com/sosmyapp/sos-my-english)와
+[SOS My German](https://github.com/sosmyapp/sos-my-german)을 하나로 합친 앱입니다.
 
 ## 주요 기능
 - **여러 언어를 한 앱에서**: 처음 열 때 연습할 언어를 고르고, 화면 위쪽에서 언제든 다른 언어로 바꿀 수 있습니다. 주제, 영상, 패턴, 교정, 기록, 목소리, 음성 인식은 언어마다 따로이고, 한 언어에서 한 것은 다른 언어를 연습하는 동안에도 그대로 남습니다.
@@ -36,7 +36,7 @@
 계정 가입이나 서버가 없는 1인용 앱입니다.
 
 ## 설치
-**Apple Silicon Mac**, **64비트 Windows**, **Android**용 설치 파일을 [최신 릴리스](https://github.com/gyedongjeon/sos-my-language/releases/latest)에서 받을 수 있습니다.
+**Apple Silicon Mac**, **64비트 Windows**, **Android**용 설치 파일을 [최신 릴리스](https://github.com/sosmyapp/sos-my-language/releases/latest)에서 받을 수 있습니다.
 
 ### macOS
 
