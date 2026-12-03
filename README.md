@@ -2,8 +2,8 @@
 
 **English** | [한국어](README.ko.md)
 
-[![Release](https://img.shields.io/github/v/release/gyedongjeon/sos-my-language)](https://github.com/gyedongjeon/sos-my-language/releases/latest)
-[![CI](https://github.com/gyedongjeon/sos-my-language/actions/workflows/ci.yml/badge.svg)](https://github.com/gyedongjeon/sos-my-language/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/sosmyapp/sos-my-language)](https://github.com/sosmyapp/sos-my-language/releases/latest)
+[![CI](https://github.com/sosmyapp/sos-my-language/actions/workflows/ci.yml/badge.svg)](https://github.com/sosmyapp/sos-my-language/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Stuck for words? An app for practising **speaking a language you are learning**, running on your
@@ -12,9 +12,9 @@ through out loud with an AI partner that answers by voice, and get what you said
 
 ![A conversation in SOS My Language: what you said, its correction, and your partner's next line](docs/images/conversation.png)
 
-Part of the SOS series, next to [SOS My Interview](https://github.com/gyedongjeon/sos-my-interview).
-It brings together [SOS My English](https://github.com/gyedongjeon/sos-my-english) and
-[SOS My German](https://github.com/gyedongjeon/sos-my-german), which each taught one language.
+Part of the SOS series, next to [SOS My Interview](https://github.com/sosmyapp/sos-my-interview).
+It brings together [SOS My English](https://github.com/sosmyapp/sos-my-english) and
+[SOS My German](https://github.com/sosmyapp/sos-my-german), which each taught one language.
 
 ## Features
 - **Several languages in one app**: choose the language to practise on the first start, and go over to another at any time from the navigation bar. Each language has its own topics, videos, patterns, corrections, history, voices, and speech recognition, and what you did in one is kept while you practise another.
@@ -38,7 +38,7 @@ The app runs locally for a single user; there is no account, server, or deployme
 
 ## Install
 Installers for **Apple Silicon Macs**, **64-bit Windows**, and **Android** are attached to each
-[release](https://github.com/gyedongjeon/sos-my-language/releases/latest).
+[release](https://github.com/sosmyapp/sos-my-language/releases/latest).
 
 ### macOS
 
