@@ -13,10 +13,7 @@ import java.util.Locale
  * has none for the language, of another one on the phone. Used on the main thread only. */
 class Voice(private val context: Context) {
     private class Said(val id: String, val text: String, val locale: String, val done: (Int) -> Unit) {
-        // The programs that were not tried yet.
-        var left = emptyList<Program>()
-        // What to say when none of them can: 503 when one had the language, but failed.
-        var problem = 501
+        var attempts: Attempts<Program>? = null
     }
 
     private val main = Handler(Looper.getMainLooper())
@@ -34,7 +31,7 @@ class Voice(private val context: Context) {
         preferred.whenStarted {
             if (current !== said) return@whenStarted
             val others = preferred.others().map { name -> byName.getOrPut(name) { Program(name) } }
-            said.left = listOf(preferred) + others
+            said.attempts = Attempts(preferred, others)
             next(said)
         }
     }
@@ -52,8 +49,8 @@ class Voice(private val context: Context) {
 
     private fun next(said: Said) {
         if (current !== said) return
-        val program = said.left.firstOrNull() ?: return finish(said.problem)
-        said.left = said.left.drop(1)
+        val attempts = said.attempts ?: return
+        val program = attempts.next() ?: return finish(attempts.problem)
         program.whenStarted {
             if (current !== said) return@whenStarted
             speaking = program
@@ -111,7 +108,7 @@ class Voice(private val context: Context) {
             speech.setSpeechRate(0.95f)
             val text = said.text.take(TextToSpeech.getMaxSpeechInputLength())
             if (speech.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), said.id) == TextToSpeech.SUCCESS) return true
-            said.problem = 503
+            said.attempts?.failed()
             return false
         }
 
@@ -129,7 +126,7 @@ class Voice(private val context: Context) {
             Log.w(TAG, "Speaking failed with $code")
             main.post {
                 val said = current?.takeIf { it.id == id } ?: return@post
-                said.problem = 503
+                said.attempts?.failed()
                 next(said)
             }
         }
