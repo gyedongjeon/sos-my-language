@@ -32,6 +32,8 @@ const loading = ref(true)
 const error = ref('')
 const frame = ref<HTMLElement | null>(null)
 const list = ref<HTMLElement | null>(null)
+// The video and its buttons, which stay at the top while the sentences are scrolled.
+const panel = ref<HTMLElement | null>(null)
 const player = useYouTubePlayer(frame)
 const route = useRoute()
 const recorder = useRecorder()
@@ -172,6 +174,12 @@ async function stopShadowing() {
   else if (line) await shadow.attempt(line, audio)
 }
 
+// Scrolls a sentence to just below the video, with the ones after it in sight.
+function showUnderVideo(index: number) {
+  const top = list.value?.querySelector(`[data-line="${index}"]`)?.getBoundingClientRect().top
+  if (top !== undefined && panel.value) window.scrollBy(0, top - panel.value.offsetHeight - 8)
+}
+
 async function load() {
   loading.value = true
   error.value = ''
@@ -190,11 +198,17 @@ async function load() {
     loading.value = false
   }
   if (!video.value) return
-  // A sentence found by the search is opened ready to be played.
+  // A sentence found by the search, or a word was saved from, is opened ready to be played.
   const wanted = Number(route.query.line)
   if (Number.isInteger(wanted) && lines.value[wanted]) chosen.value = wanted
   await nextTick()
+  if (chosen.value >= 0) showUnderVideo(chosen.value)
   await player.open(video.value.video_id)
+  // Without YouTube, the note that says so is in the way of it.
+  if (player.error.value && chosen.value >= 0) {
+    await nextTick()
+    showUnderVideo(chosen.value)
+  }
 }
 
 // The translation is asked for when it is turned on, and for each video opened while it is on.
@@ -321,7 +335,7 @@ onBeforeUnmount(() => recorder.release())
         </section>
       </header>
 
-      <div class="sticky top-0 z-10 -mx-4 mt-3 bg-base-200 px-4 pb-3 sm:-mx-6 sm:px-6">
+      <div ref="panel" class="sticky top-0 z-10 -mx-4 mt-3 bg-base-200 px-4 pb-3 sm:-mx-6 sm:px-6">
         <div ref="frame" class="video-frame aspect-video w-full overflow-hidden rounded-box bg-neutral"></div>
         <div v-if="player.error.value" role="alert" class="alert alert-error alert-soft mt-2">{{ player.error.value }}</div>
 
@@ -469,7 +483,7 @@ onBeforeUnmount(() => recorder.release())
               {{ clock(line.start) }}
             </button>
             <span class="flex flex-col">
-              <LookupText v-if="showText" :text="line.text" />
+              <LookupText v-if="showText" :text="line.text" :line="line.id" />
               <span v-else class="italic text-base-content/40">{{ t('video.sentenceN', { n: i + 1 }) }}</span>
               <span
                 v-if="videos.showTranslation && videos.translatedFor === video.id && videos.translations[line.id]"

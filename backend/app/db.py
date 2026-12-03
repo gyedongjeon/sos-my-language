@@ -419,7 +419,8 @@ CREATE TABLE IF NOT EXISTS word_lookups (
 -- there, in the language it was explained in, with the sentence translated into it and the
 -- words of that translation that stand for the word. `headword` is the phrase it belongs to, or else its
 -- dictionary form, as shown. One row for each word in each sentence, as for `word_lookups`: the
--- same word in another sentence may mean something else.
+-- same word in another sentence may mean something else. `line` is the sentence of a video it
+-- was saved from; the word outlives the video.
 CREATE TABLE IF NOT EXISTS saved_words (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     target TEXT NOT NULL,
@@ -435,6 +436,7 @@ CREATE TABLE IF NOT EXISTS saved_words (
     translation TEXT NOT NULL,
     in_translation TEXT NOT NULL,
     saved_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    line INTEGER REFERENCES video_lines(id) ON DELETE SET NULL,
     UNIQUE (target, word, sentence)
 );
 
@@ -499,6 +501,22 @@ CREATE TABLE IF NOT EXISTS shadowing_attempts (
 """
 
 
+def _add_lines_to_saved_words(conn: sqlite3.Connection) -> None:
+    """For a database from before saved words knew the sentence of a video they were saved from:
+    it is found by its text, where that is said once in all the videos."""
+    if "line" in [column["name"] for column in conn.execute("PRAGMA table_info(saved_words)")]:
+        return
+    # Both or neither: the words are looked for only while the column is missing.
+    conn.execute("BEGIN")
+    conn.execute("ALTER TABLE saved_words ADD COLUMN line INTEGER REFERENCES video_lines(id) ON DELETE SET NULL")
+    conn.execute(
+        """UPDATE saved_words SET line = (
+               SELECT CASE WHEN COUNT(*) = 1 THEN MIN(l.id) END
+               FROM video_lines l JOIN videos v ON v.id = l.video
+               WHERE v.target = saved_words.target AND l.text = saved_words.sentence)"""
+    )
+
+
 def init_db() -> None:
     global _chosen
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -506,6 +524,7 @@ def init_db() -> None:
     _chosen = False
     with get_connection() as conn:
         conn.executescript(SCHEMA)
+        _add_lines_to_saved_words(conn)
         # Every language has the built-in topics, each with its own opening lines. Only the
         # missing ones are inserted: an insert that is ignored still uses up an id. A title the
         # learner already used for a topic of their own is left to them.

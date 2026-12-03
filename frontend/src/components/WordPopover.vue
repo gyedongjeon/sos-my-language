@@ -81,15 +81,15 @@ watch(() => route.fullPath, close)
     <div class="card-body min-h-0 gap-1 overflow-y-auto overscroll-contain p-4 text-sm">
       <div class="flex items-start gap-2">
         <p class="text-lg font-semibold leading-snug">{{ headword }}</p>
-        <button v-if="lookup.found" class="btn btn-ghost btn-xs" @click="speech.speak(headword)">{{ t('common.hearIt') }}</button>
-        <button class="btn btn-ghost btn-xs btn-square" :aria-label="t('common.close')" @click="close">✕</button>
+        <button v-if="lookup.found" class="btn btn-ghost btn-xs pointer-coarse:btn-sm" @click="speech.speak(headword)">{{ t('common.hearIt') }}</button>
+        <button class="btn btn-ghost btn-xs btn-square pointer-coarse:btn-sm" :aria-label="t('common.close')" @click="close">✕</button>
       </div>
       <p v-if="lookup.loading" class="flex items-center gap-2 text-base-content/60">
         <MorseSignal animated /> {{ t('lookup.looking') }}
       </p>
       <div v-else-if="lookup.error" role="alert" class="explained alert alert-error alert-soft p-2">
         {{ lookup.error }}
-        <button class="btn btn-xs" @click="lookup.lookUp(lookup.tapped.word, lookup.tapped.sentence, lookup.tapped.at, lookup.tapped.piece)">
+        <button class="btn btn-xs pointer-coarse:btn-sm" @click="lookup.lookUp(lookup.tapped.word, lookup.tapped.sentence, lookup.tapped.at, lookup.tapped.piece, lookup.tapped.line)">
           {{ t('common.tryAgain') }}
         </button>
       </div>
@@ -116,7 +116,7 @@ watch(() => route.fullPath, close)
         <div class="card-actions mt-1">
           <!-- Pressed again, a saved word is taken off the list. -->
           <button
-            class="btn btn-xs pointer-coarse:btn-sm"
+            class="btn btn-xs pointer-coarse:btn-md pointer-coarse:btn-block"
             :class="lookup.found.saved === null ? 'btn-primary' : 'btn-soft btn-primary'"
             :aria-pressed="lookup.found.saved !== null"
             :disabled="lookup.saving"
