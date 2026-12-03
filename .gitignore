@@ -58,3 +58,24 @@ desktop/release/
 
 # uv downloaded for bundling into the desktop app
 desktop/vendor/
+
+# Android app: builds, Gradle and Kotlin caches, and the local SDK path
+android/.gradle/
+android/.kotlin/
+android/**/build/
+android/local.properties
+android/captures/
+android/**/.cxx/
+android/**/.externalNativeBuild/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.hprof
+*.iml
+
+# Android signing keys; never commit these
+*.jks
+*.keystore
+*.p12
+keystore.properties
