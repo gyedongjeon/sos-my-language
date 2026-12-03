@@ -1,14 +1,8 @@
 import { defineStore } from 'pinia'
 import { api } from '../api'
 import { t } from '../i18n'
+import { transcribe, type Transcript } from '../transcribe'
 import type { Correction, Message, Phase, Review, Topic } from '../types'
-
-interface Transcript {
-  text: string
-  clarity: number | null
-  unclear_words: string[]
-  words_per_minute: number | null
-}
 
 /** The conversation in progress with the tutor. */
 export const usePracticeStore = defineStore('practice', {
@@ -53,9 +47,7 @@ export const usePracticeStore = defineStore('practice', {
       this.phase = 'transcribing'
       let heard: Transcript
       try {
-        const form = new FormData()
-        form.append('file', audio, 'speech.webm')
-        heard = await api<Transcript>('/transcribe', { method: 'POST', body: form })
+        heard = await transcribe(audio)
       } catch (e) {
         if (session === this.session) {
           this.error = (e as Error).message

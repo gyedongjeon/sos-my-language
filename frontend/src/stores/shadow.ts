@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { api } from '../api'
 import { t } from '../i18n'
+import { transcribe } from '../transcribe'
 import type { SavedVideoLine, Shadowed } from '../types'
 
 /** Shadowing: saying a sentence of a video after hearing it, and seeing which words came through. */
@@ -18,9 +19,7 @@ export const useShadowStore = defineStore('shadow', {
       this.result = null
       this.checking = true
       try {
-        const form = new FormData()
-        form.append('file', audio, 'speech.webm')
-        const { text } = await api<{ text: string }>('/transcribe', { method: 'POST', body: form })
+        const { text } = await transcribe(audio)
         if (!text) {
           this.error = t('common.noSpeech')
           return
