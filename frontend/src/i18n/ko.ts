@@ -51,6 +51,9 @@ const ko: Record<keyof typeof en, string> = {
   'downloads.of': '{name} 내려받기',
   'downloads.failed': '음성 모델을 내려받지 못했습니다',
 
+  'mic.noRecognition':
+    "이 휴대폰의 음성 인식이 {language}에서 작동하지 않았습니다. 인터넷 연결과, 휴대폰의 음성 인식에 {language}가 설정되어 있는지 확인하세요.",
+  'speech.noVoice': "이 휴대폰에는 {language} 음성이 없습니다. 휴대폰의 텍스트 음성 변환 설정에서 추가하세요.",
   'mic.notFound': '마이크를 찾지 못했습니다. 마이크를 연결하고 다시 시도해 주세요.',
   'mic.notAllowed': '마이크 사용이 꺼져 있습니다. 시스템의 개인 정보 설정에서 이 앱의 마이크 사용을 허용한 뒤 다시 시도해 주세요.',
   'mic.notReadable': '마이크를 시작하지 못했습니다. 마이크를 쓰는 다른 앱을 닫고 다시 시도해 주세요.',
@@ -244,7 +247,7 @@ const ko: Record<keyof typeof en, string> = {
   'corrections.countIt': '맞게 말했어요 — 인정하기',
 
   'history.intro':
-    '대화는 하는 대로 이 컴퓨터에 저장됩니다.',
+    '대화는 하는 대로 이 기기에 저장됩니다.',
   'history.none': '아직 대화가 없습니다. 대화에서 한마디라도 하면 여기에 나타납니다.',
   'history.turns': '{n}번 말함',
   'history.corrections': '교정 {n}개',
@@ -271,12 +274,14 @@ const ko: Record<keyof typeof en, string> = {
   'settings.themeDark': '다크',
   'settings.voiceBody':
     '상대가 {language}로 말할 때 쓰는 목소리입니다. 모든 목소리는 이 컴퓨터에서 실행되며, 아직 없는 목소리는 처음 고를 때 내려받습니다.',
+  'settings.voiceDevice':
+    "대화 상대는 이 휴대폰의 {language} 음성으로 말합니다. 하시는 말은 가능하면 휴대폰 안에서 인식하고, 그렇지 않으면 음성이 휴대폰에 설정된 음성 인식 서비스(예: Google)로 전송됩니다.",
   'settings.voice': '목소리',
   'settings.toDownload': ' ({n}MB 내려받기)',
   'settings.voiceFallback': '다 받을 때까지 상대는 컴퓨터의 기본 음성으로 말합니다.',
   'settings.ai': 'AI 모델',
   'settings.aiBody':
-    '대화 상대의 답과 교정은 AI 모델이 씁니다. 사용할 서비스의 API 키는 직접 준비해야 합니다. 키는 이 컴퓨터에만 저장되고, 고른 서비스로만 전송됩니다.',
+    '대화 상대의 답과 교정은 AI 모델이 씁니다. 사용할 서비스의 API 키는 직접 준비해야 합니다. 키는 이 기기에만 저장되고, 고른 서비스로만 전송됩니다.',
   'settings.current': '현재:',
   'settings.keyEnding': ' · 키 끝자리 {hint}',
   'settings.fromEnv': ' · LLM_MODEL 환경 변수에서 가져왔습니다. 여기서 저장하면 이 설정이 우선합니다.',

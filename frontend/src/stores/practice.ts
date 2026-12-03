@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { api } from '../api'
 import { t } from '../i18n'
-import { transcribe, type Transcript } from '../transcribe'
+import { transcribe, type Spoken, type Transcript } from '../transcribe'
 import type { Correction, Message, Phase, Review, Topic } from '../types'
 
 /** The conversation in progress with the tutor. */
@@ -41,7 +41,7 @@ export const usePracticeStore = defineStore('practice', {
     },
 
     /** Transcribes what the learner said and gets the tutor's reply; resolves with the reply to read aloud. */
-    async say(audio: Blob): Promise<string | null> {
+    async say(audio: Spoken): Promise<string | null> {
       const session = this.session
       this.error = ''
       this.phase = 'transcribing'

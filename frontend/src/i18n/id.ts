@@ -53,6 +53,9 @@ const id: Record<keyof typeof en, string> = {
   'downloads.of': 'Mengunduh: {name}',
   'downloads.failed': 'Model suara gagal diunduh',
 
+  'mic.noRecognition':
+    "Pengenalan ucapan ponsel ini tidak berfungsi untuk {language}. Periksa koneksimu dan apakah {language} sudah diatur di pengenalan ucapan.",
+  'speech.noVoice': "Ponsel ini tidak punya suara untuk {language}. Tambahkan di setelan text-to-speech.",
   'mic.notFound': 'Mikrofon tidak ditemukan. Sambungkan mikrofon, lalu coba lagi.',
   'mic.notAllowed':
     'Akses mikrofon dimatikan. Izinkan aplikasi ini memakainya di pengaturan privasi sistem, lalu coba lagi.',
@@ -252,7 +255,7 @@ const id: Record<keyof typeof en, string> = {
   'corrections.countIt': 'Ucapanku sudah benar — hitung saja',
 
   'history.intro':
-    'Percakapanmu, tersimpan di komputer ini selagi kamu mengobrol.',
+    'Percakapanmu, tersimpan di perangkat ini selagi kamu mengobrol.',
   'history.none': 'Belum ada percakapan. Percakapan muncul di sini setelah kamu mengucapkan sesuatu di dalamnya.',
   'history.turns': '{n} giliran bicara',
   'history.corrections': '{n} koreksi',
@@ -281,12 +284,14 @@ const id: Record<keyof typeof en, string> = {
   'settings.themeDark': 'Gelap',
   'settings.voiceBody':
     'Suara yang dipakai lawan bicaramu saat berbicara dalam {language}. Semua suara dijalankan di komputer ini; suara yang belum ada diunduh saat pertama kali kamu pilih.',
+  'settings.voiceDevice':
+    "Lawan bicaramu berbicara dengan suara {language} di ponsel ini. Ucapanmu dikenali di ponsel jika memungkinkan; jika tidak, suaramu dikirim ke layanan pengenalan ucapan yang diatur di ponsel, misalnya Google.",
   'settings.voice': 'Suara',
   'settings.toDownload': ' (unduh {n} MB)',
   'settings.voiceFallback': 'Sampai unduhan selesai, lawan bicaramu memakai suara bawaan komputermu.',
   'settings.ai': 'Model AI',
   'settings.aiBody':
-    'Balasan dan koreksi dari lawan bicaramu ditulis oleh model AI yang kamu pakai dengan kunci API-mu sendiri. Kunci hanya disimpan di komputer ini dan hanya dikirim ke penyedia yang kamu pilih.',
+    'Balasan dan koreksi dari lawan bicaramu ditulis oleh model AI yang kamu pakai dengan kunci API-mu sendiri. Kunci hanya disimpan di perangkat ini dan hanya dikirim ke penyedia yang kamu pilih.',
   'settings.current': 'Saat ini:',
   'settings.keyEnding': ' · kunci berakhiran {hint}',
   'settings.fromEnv': ' · dari variabel lingkungan LLM_MODEL. Jika kamu menyimpan di sini, pengaturan ini yang dipakai.',

@@ -49,6 +49,9 @@ export default {
   'downloads.of': '{name} download',
   'downloads.failed': 'A speech model could not be downloaded',
 
+  'mic.noRecognition':
+    "This phone's speech recognition did not work for {language}. Check your connection, and that {language} is set up in the phone's speech recognition.",
+  'speech.noVoice': "This phone has no voice for {language}. Add one in its text-to-speech settings.",
   'mic.notFound': 'No microphone was found. Connect one and try again.',
   'mic.notAllowed':
     "Microphone access is turned off. Allow it for this app in your system's privacy settings and try again.",
@@ -248,7 +251,7 @@ export default {
   'corrections.countIt': 'I said it right — count it',
 
   'history.intro':
-    'Your conversations, saved on this computer as you have them.',
+    'Your conversations, saved on this device as you have them.',
   'history.none': 'No conversations yet. They appear here once you have said something in one.',
   'history.turns': '{n} turn | {n} turns',
   'history.corrections': '{n} correction | {n} corrections',
@@ -277,12 +280,14 @@ export default {
   'settings.themeDark': 'Dark',
   'settings.voiceBody':
     'The voice your partner speaks {language} with. Every voice runs on this computer; one that is not there yet is downloaded the first time you choose it.',
+  'settings.voiceDevice':
+    "Your partner speaks {language} with this phone's own voice. What you say is recognized on the phone itself where it can; otherwise your voice is sent to the speech recognition set up on the phone, such as Google's.",
   'settings.voice': 'Voice',
   'settings.toDownload': ' ({n} MB to download)',
   'settings.voiceFallback': "Until it is downloaded, your partner speaks with your computer's own voice.",
   'settings.ai': 'AI model',
   'settings.aiBody':
-    "Your conversation partner's replies and corrections are written by an AI model you bring your own API key for. The key is stored only on this computer and is sent only to the provider you choose.",
+    "Your conversation partner's replies and corrections are written by an AI model you bring your own API key for. The key is stored only on this device and is sent only to the provider you choose.",
   'settings.current': 'Current:',
   'settings.keyEnding': ' · key ending in {hint}',
   'settings.fromEnv': ' · from the LLM_MODEL environment variable. Saving here takes over from it.',

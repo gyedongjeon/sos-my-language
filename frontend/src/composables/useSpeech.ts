@@ -1,8 +1,11 @@
 import { ref } from 'vue'
+import { isNative, NativeProblem, speakNative, stopSpeakingNative } from '../native'
+import { t } from '../i18n'
 import { useSettingsStore } from '../stores/settings'
 
 // Reads text aloud with the backend's local voice of the language being practised, falling back
-// to the browser's built-in voice (Web Speech API) when the backend cannot produce audio.
+// to the browser's built-in voice (Web Speech API) when the backend cannot produce audio. In the
+// Android app the phone reads.
 export function useSpeech() {
   const settings = useSettingsStore()
   const browserVoice = 'speechSynthesis' in window
@@ -21,6 +24,7 @@ export function useSpeech() {
 
   function stop() {
     request++
+    if (isNative() && speaking.value) stopSpeakingNative()
     release()
     if (browserVoice) window.speechSynthesis.cancel()
     speaking.value = false
@@ -38,11 +42,24 @@ export function useSpeech() {
     window.speechSynthesis.speak(utter)
   }
 
+  async function speakWithPhone(text: string) {
+    const mine = request
+    try {
+      await speakNative(text, settings.learning?.locale ?? 'en-US')
+    } catch (e) {
+      if (mine === request && e instanceof NativeProblem) {
+        settings.error = t('speech.noVoice', { language: settings.learningName })
+      }
+    }
+    if (mine === request) speaking.value = false
+  }
+
   async function speak(text: string) {
     if (!text) return
     stop()
     const mine = request
     speaking.value = true
+    if (isNative()) return speakWithPhone(text)
     try {
       const res = await fetch('/api/speech', {
         method: 'POST',

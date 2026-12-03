@@ -51,6 +51,9 @@ const zhHans: Record<keyof typeof en, string> = {
   'downloads.of': '{name}下载进度',
   'downloads.failed': '有语音模型下载失败',
 
+  'mic.noRecognition':
+    "这部手机的语音识别无法用于{language}。请检查网络连接，以及手机的语音识别是否已设置{language}。",
+  'speech.noVoice': "这部手机没有{language}语音。请在文字转语音设置中添加。",
   'mic.notFound': '没有找到麦克风。请连接麦克风后重试。',
   'mic.notAllowed': '麦克风权限已关闭。请在系统的隐私设置中允许本应用使用麦克风，然后重试。',
   'mic.notReadable': '无法启动麦克风。请关闭其他正在使用麦克风的应用，然后重试。',
@@ -244,7 +247,7 @@ const zhHans: Record<keyof typeof en, string> = {
   'corrections.countIt': '我说对了——记为已说对',
 
   'history.intro':
-    '你的对话会边聊边保存在这台电脑上。',
+    '你的对话会边聊边保存在这台设备上。',
   'history.none': '还没有对话。在对话里开口说过话之后，它就会出现在这里。',
   'history.turns': '{n} 轮对话',
   'history.corrections': '{n} 处纠错',
@@ -271,12 +274,14 @@ const zhHans: Record<keyof typeof en, string> = {
   'settings.themeDark': '深色',
   'settings.voiceBody':
     '对方说{language}时使用的声音。所有声音都在这台电脑上运行；还没有下载的声音会在第一次选用时下载。',
+  'settings.voiceDevice':
+    "对话伙伴用这部手机自带的{language}语音说话。你说的话会尽可能在手机上识别；否则你的语音会发送到手机上设置的语音识别服务（例如 Google）。",
   'settings.voice': '声音',
   'settings.toDownload': '（需下载 {n} MB）',
   'settings.voiceFallback': '下载完成之前，对方会用电脑自带的语音说话。',
   'settings.ai': 'AI 模型',
   'settings.aiBody':
-    '对话伙伴的回复和纠错由 AI 模型生成，你需要自备它的 API 密钥。密钥只保存在这台电脑上，也只会发送给你选择的服务商。',
+    '对话伙伴的回复和纠错由 AI 模型生成，你需要自备它的 API 密钥。密钥只保存在这台设备上，也只会发送给你选择的服务商。',
   'settings.current': '当前：',
   'settings.keyEnding': ' · 密钥尾号 {hint}',
   'settings.fromEnv': ' · 来自环境变量 LLM_MODEL。在这里保存后，将以这里的设置为准。',

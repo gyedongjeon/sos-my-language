@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { transcribe } from '../transcribe'
+import { transcribe, type Spoken } from '../transcribe'
 import type { RouteLocationRaw } from 'vue-router'
 import { api } from '../api'
 import { t } from '../i18n'
@@ -79,7 +79,7 @@ export const useCorrectionsStore = defineStore('corrections', {
     },
 
     /** Transcribes a try at the better sentence and checks it. */
-    async attempt(id: string, audio: Blob) {
+    async attempt(id: string, audio: Spoken) {
       this.error = ''
       this.checking = id
       try {

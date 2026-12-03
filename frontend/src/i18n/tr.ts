@@ -53,6 +53,9 @@ const tr: Record<keyof typeof en, string> = {
   'downloads.of': 'İndirme: {name}',
   'downloads.failed': 'Bir konuşma modeli indirilemedi',
 
+  'mic.noRecognition':
+    "Bu telefonun konuşma tanıması bu dilde çalışmadı: {language}. Bağlantını ve dilin konuşma tanımada ayarlı olduğunu kontrol et.",
+  'speech.noVoice': "Bu telefonda bu dil için ses yok: {language}. Metin okuma ayarlarından ekle.",
   'mic.notFound': 'Mikrofon bulunamadı. Bir mikrofon bağlayıp tekrar dene.',
   'mic.notAllowed':
     'Mikrofon erişimi kapalı. Sisteminin gizlilik ayarlarından bu uygulamaya izin verip tekrar dene.',
@@ -252,7 +255,7 @@ const tr: Record<keyof typeof en, string> = {
   'corrections.countIt': 'Doğru söyledim — say',
 
   'history.intro':
-    'Sohbetlerin, sen konuştukça bu bilgisayara kaydedilir.',
+    'Sohbetlerin, sen konuştukça bu cihaza kaydedilir.',
   'history.none': 'Henüz sohbet yok. Bir sohbette bir şey söylediğinde burada görünür.',
   'history.turns': '{n} kez konuştun',
   'history.corrections': '{n} düzeltme',
@@ -281,12 +284,14 @@ const tr: Record<keyof typeof en, string> = {
   'settings.themeDark': 'Koyu',
   'settings.voiceBody':
     'Partnerinin {language} konuşurken kullandığı ses. Bütün sesler bu bilgisayarda çalışır; henüz yüklü olmayan bir ses, onu ilk seçtiğinde indirilir.',
+  'settings.voiceDevice':
+    "Partnerin bu telefonun kendi sesiyle konuşur (dil: {language}). Söylediklerin mümkünse telefonda tanınır; değilse sesin, telefonda ayarlı konuşma tanıma hizmetine (örneğin Google) gönderilir.",
   'settings.voice': 'Ses',
   'settings.toDownload': ' ({n} MB indirilecek)',
   'settings.voiceFallback': 'İndirme bitene kadar partnerin bilgisayarının kendi sesiyle konuşur.',
   'settings.ai': 'Yapay zekâ modeli',
   'settings.aiBody':
-    'Sohbet partnerinin yanıtlarını ve düzeltmelerini, API anahtarını kendin sağladığın bir yapay zekâ modeli yazar. Anahtar yalnızca bu bilgisayarda saklanır ve yalnızca seçtiğin sağlayıcıya gönderilir.',
+    'Sohbet partnerinin yanıtlarını ve düzeltmelerini, API anahtarını kendin sağladığın bir yapay zekâ modeli yazar. Anahtar yalnızca bu cihazda saklanır ve yalnızca seçtiğin sağlayıcıya gönderilir.',
   'settings.current': 'Şu anki:',
   'settings.keyEnding': ' · anahtarın sonu: {hint}',
   'settings.fromEnv': ' · LLM_MODEL ortam değişkeninden alındı. Buraya kaydedersen bu ayar geçerli olur.',
