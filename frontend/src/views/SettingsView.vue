@@ -221,7 +221,7 @@ onMounted(async () => {
               {{ l.native === languageName(l.code, l.name) ? l.native : `${l.native} (${languageName(l.code, l.name)})` }}
             </option>
           </select>
-          <span class="text-xs text-base-content/60">
+          <span v-if="!isNative()" class="text-xs text-base-content/60">
             {{ t('settings.practiseNote') }}
           </span>
         </label>

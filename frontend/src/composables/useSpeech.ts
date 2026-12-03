@@ -44,6 +44,8 @@ export function useSpeech() {
 
   async function speakWithPhone(text: string) {
     const mine = request
+    // What an earlier try said may no longer hold.
+    if (settings.error === t('speech.noVoice', { language: settings.learningName })) settings.error = null
     try {
       await speakNative(text, settings.learning?.locale ?? 'en-US')
     } catch (e) {
