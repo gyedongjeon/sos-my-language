@@ -2,11 +2,9 @@
 
 import base64
 import json
-import ssl
 import urllib.request
 
-import certifi
-
+from . import tls
 from .web import APIRouter, BaseModel, HTTPException, Query, ValidationError
 
 router = APIRouter(prefix="/api")
@@ -33,11 +31,9 @@ class OtherApp(BaseModel):
 
 
 def _get(address: str) -> bytes:
-    # certifi's CA bundle: some Python installs ship without root certificates.
-    tls = ssl.create_default_context(cafile=certifi.where())
     # The site refuses Python's own name; the app's says nothing about who uses it.
     request = urllib.request.Request(address, headers={"User-Agent": "SOS-My-Language"})
-    with urllib.request.urlopen(request, timeout=_TIMEOUT, context=tls) as reply:
+    with urllib.request.urlopen(request, timeout=_TIMEOUT, context=tls.context()) as reply:
         return reply.read(_LIMIT)
 
 

@@ -2,11 +2,9 @@
 
 import http.client
 import json
-import ssl
 from time import sleep
 
-import certifi
-
+from . import tls
 from .llm import SETUP_HINT, LLMError
 
 # Where each provider takes requests in OpenAI's form; Anthropic has a form of its own.
@@ -26,9 +24,7 @@ OPTIONAL = ("response_format", "reasoning_effort")
 
 def post(host: str, path: str, headers: dict[str, str], body: str, timeout: float) -> tuple[int, str]:
     """The status and text of an answer. Redirects are not followed: the key is for this host only."""
-    # certifi's CA bundle: Python has no root certificates of its own on Android.
-    tls = ssl.create_default_context(cafile=certifi.where())
-    connection = http.client.HTTPSConnection(host, timeout=timeout, context=tls)
+    connection = http.client.HTTPSConnection(host, timeout=timeout, context=tls.context())
     try:
         connection.request("POST", path, body.encode(), headers)
         response = connection.getresponse()

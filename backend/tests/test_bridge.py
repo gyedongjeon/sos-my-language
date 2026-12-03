@@ -21,7 +21,7 @@ def run(code):
     """Runs Python code in a fresh interpreter, with none of what is not built for Android."""
     missing = (
         "import sys\n"
-        "for name in ('fastapi', 'pydantic', 'pydantic_core', 'litellm', 'starlette', 'trafilatura', 'lxml', 'numpy',"
+        "for name in ('fastapi', 'pydantic', 'pydantic_core', 'litellm', 'certifi', 'starlette', 'trafilatura', 'lxml', 'numpy',"
         " 'faster_whisper', 'kokoro_onnx', 'piper', 'supertonic', 'youtube_transcript_api', 'yt_dlp'):\n"
         "    sys.modules[name] = None\n"
         "import json\n"
