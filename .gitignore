@@ -67,7 +67,12 @@ android/local.properties
 android/captures/
 android/**/.cxx/
 android/**/.externalNativeBuild/
+# Where Android Studio puts signed builds
+android/app/release/
+android/app/debug/
 *.apk
+*.apks
+*.idsig
 *.aab
 *.ap_
 *.dex
@@ -77,5 +82,6 @@ android/**/.externalNativeBuild/
 # Android signing keys; never commit these
 *.jks
 *.keystore
+*.jks.base64
 *.p12
 keystore.properties
