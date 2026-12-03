@@ -18,7 +18,7 @@ cat <<NOTES
    \`\`\`
 3. The first launch after installing or updating downloads Python and the Python packages, so it needs an internet connection and can take a few minutes. Nothing else has to be installed.
 
-Already have the app? It offers new versions by itself at startup (or choose **SOS My Language → Check for Updates…**), so there is no need to download anything here. The \`.zip\` file is what the app uses for that.
+Already have the app? It offers new versions by itself at startup (or choose **SOS My Language → Check for Updates…**), so there is no need to download anything here. The \`.zip\` file is what the app uses for that. The exception is v0.8.0 and earlier: the project has moved, so those versions announce a new one but cannot install it. Download and install the .dmg by hand once.
 
 ## Install (Windows, 64-bit)
 1. Download \`SOS-My-Language-Setup-${tag#v}.exe\` below and run it. It is added to this page a few minutes after the macOS files.
