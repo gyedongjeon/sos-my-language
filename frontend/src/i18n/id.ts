@@ -163,7 +163,7 @@ const id: Record<keyof typeof en, string> = {
   'videos.add': 'Tambah video',
   'videos.getting': 'Mengambil subtitel…',
   'videos.note':
-    'Video diputar dengan pemutar YouTube sendiri dan tidak diunduh. Subtitelnya hanya disimpan di komputer ini.',
+    'Video diputar dengan pemutar YouTube sendiri dan tidak diunduh. Subtitelnya hanya disimpan di perangkat ini.',
   'videos.find': 'Cari kata atau frasa di video-videomu',
   'videos.search': 'Cari',
   'videos.results': 'Hasil pencarian',

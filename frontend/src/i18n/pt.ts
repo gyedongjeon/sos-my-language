@@ -162,7 +162,7 @@ const pt: Record<keyof typeof en, string> = {
   'videos.add': 'Adicionar o vídeo',
   'videos.getting': 'Obtendo as legendas…',
   'videos.note':
-    'O vídeo é reproduzido pelo player do próprio YouTube, sem download. As legendas ficam salvas só neste computador.',
+    'O vídeo é reproduzido pelo player do próprio YouTube, sem download. As legendas ficam salvas só neste dispositivo.',
   'videos.find': 'Procure uma palavra ou expressão nos seus vídeos',
   'videos.search': 'Pesquisar',
   'videos.results': 'Resultados da pesquisa',

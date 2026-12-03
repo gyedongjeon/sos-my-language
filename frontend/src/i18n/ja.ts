@@ -161,7 +161,7 @@ const ja: Record<keyof typeof en, string> = {
   'videos.add': '動画を追加',
   'videos.getting': '字幕を取得中…',
   'videos.note':
-    '動画は YouTube のプレーヤーで再生され、ダウンロードはされません。字幕はこのコンピューターにだけ保存されます。',
+    '動画は YouTube のプレーヤーで再生され、ダウンロードはされません。字幕はこのデバイスにだけ保存されます。',
   'videos.find': '自分の動画から単語や表現を探す',
   'videos.search': '検索',
   'videos.results': '検索結果',

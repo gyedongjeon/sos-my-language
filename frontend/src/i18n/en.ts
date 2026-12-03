@@ -159,7 +159,7 @@ export default {
   'videos.add': 'Add the video',
   'videos.getting': 'Getting the subtitles…',
   'videos.note':
-    "The video is played by YouTube's own player and is not downloaded. Its subtitles are saved on this computer only.",
+    "The video is played by YouTube's own player and is not downloaded. Its subtitles are saved on this device only.",
   'videos.find': 'Find a word or phrase in your videos',
   'videos.search': 'Search',
   'videos.results': 'Search results',

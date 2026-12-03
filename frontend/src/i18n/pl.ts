@@ -165,7 +165,7 @@ const pl: Record<keyof typeof en, string> = {
   'videos.add': 'Dodaj film',
   'videos.getting': 'Pobieranie napisów…',
   'videos.note':
-    'Film jest odtwarzany w odtwarzaczu YouTube i nie jest pobierany. Jego napisy są zapisywane tylko na tym komputerze.',
+    'Film jest odtwarzany w odtwarzaczu YouTube i nie jest pobierany. Jego napisy są zapisywane tylko na tym urządzeniu.',
   'videos.find': 'Znajdź słowo lub wyrażenie w swoich filmach',
   'videos.search': 'Szukaj',
   'videos.results': 'Wyniki wyszukiwania',

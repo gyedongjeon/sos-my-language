@@ -157,7 +157,7 @@ const ko: Record<keyof typeof en, string> = {
   'videos.link': '유튜브 영상 링크',
   'videos.add': '영상 추가',
   'videos.getting': '자막을 가져오는 중…',
-  'videos.note': '영상은 유튜브 플레이어로 재생되며 내려받지 않습니다. 자막은 이 컴퓨터에만 저장됩니다.',
+  'videos.note': '영상은 유튜브 플레이어로 재생되며 내려받지 않습니다. 자막은 이 기기에만 저장됩니다.',
   'videos.find': '내 영상에서 단어나 표현 찾기',
   'videos.search': '검색',
   'videos.results': '검색 결과',

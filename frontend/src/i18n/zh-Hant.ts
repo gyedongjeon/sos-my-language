@@ -157,7 +157,7 @@ const zhHant: Record<keyof typeof en, string> = {
   'videos.link': 'YouTube 影片連結',
   'videos.add': '新增影片',
   'videos.getting': '正在取得字幕…',
-  'videos.note': '影片由 YouTube 自己的播放器播放,不會下載。字幕只會儲存在這台電腦上。',
+  'videos.note': '影片由 YouTube 自己的播放器播放,不會下載。字幕只會儲存在這台裝置上。',
   'videos.find': '在你的影片中找單字或片語',
   'videos.search': '搜尋',
   'videos.results': '搜尋結果',

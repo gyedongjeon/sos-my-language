@@ -7,6 +7,7 @@ import MorseSignal from '../components/MorseSignal.vue'
 import TranscriptExport from '../components/TranscriptExport.vue'
 import { micProblem, useRecorder } from '../composables/useRecorder'
 import { useYouTubePlayer } from '../composables/useYouTubePlayer'
+import { isNative } from '../native'
 import { useLookupStore } from '../stores/lookup'
 import { usePatternsStore } from '../stores/patterns'
 import { useShadowStore } from '../stores/shadow'
@@ -284,7 +285,8 @@ onBeforeUnmount(() => recorder.release())
           <button class="btn btn-ghost btn-sm" :disabled="videos.suggesting" @click="videos.suggest(video.id)">
             {{ t('video.similar') }}
           </button>
-          <button class="btn btn-ghost btn-sm" :aria-expanded="exporting" @click="exporting = !exporting">
+          <!-- The Android app's pages can neither save a file nor print. -->
+          <button v-if="!isNative()" class="btn btn-ghost btn-sm" :aria-expanded="exporting" @click="exporting = !exporting">
             {{ t('video.export') }}
           </button>
         </div>

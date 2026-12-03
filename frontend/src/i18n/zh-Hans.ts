@@ -157,7 +157,7 @@ const zhHans: Record<keyof typeof en, string> = {
   'videos.link': 'YouTube 视频链接',
   'videos.add': '添加视频',
   'videos.getting': '正在获取字幕…',
-  'videos.note': '视频由 YouTube 自己的播放器播放，不会下载。字幕只保存在这台电脑上。',
+  'videos.note': '视频由 YouTube 自己的播放器播放，不会下载。字幕只保存在这台设备上。',
   'videos.find': '在你的视频里查找单词或短语',
   'videos.search': '搜索',
   'videos.results': '搜索结果',

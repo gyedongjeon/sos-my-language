@@ -163,7 +163,7 @@ const it: Record<keyof typeof en, string> = {
   'videos.add': 'Aggiungi il video',
   'videos.getting': 'Recupero dei sottotitoli…',
   'videos.note':
-    'Il video è riprodotto dal player di YouTube e non viene scaricato. I sottotitoli sono salvati solo su questo computer.',
+    'Il video è riprodotto dal player di YouTube e non viene scaricato. I sottotitoli sono salvati solo su questo dispositivo.',
   'videos.find': "Cerca una parola o un'espressione nei tuoi video",
   'videos.search': 'Cerca',
   'videos.results': 'Risultati della ricerca',

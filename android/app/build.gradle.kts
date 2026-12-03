@@ -45,14 +45,23 @@ android {
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("pages").get().asFile)
 }
 
-// The part of the backend that needs only Python itself (see `bridge.py`).
+// The part of the backend the app runs (see `bridge.py`).
 val backend by tasks.registering(Sync::class) {
     from("../../backend") {
         include("app/**/*.py")
         exclude("app/main.py", "app/via_litellm.py", "app/models.py", "app/speech.py", "app/transcribe.py", "app/downloads.py")
-        exclude("app/videos.py", "app/similar_videos.py", "app/translations.py")
     }
     into(layout.buildDirectory.dir("backend"))
+}
+
+// What reads subtitles from YouTube and searches it, and what that needs itself: all Python alone,
+// in the versions the desktop has.
+val lock = rootDir.resolve("../backend/uv.lock").readText()
+val packages = listOf(
+    "youtube-transcript-api", "yt-dlp", "requests", "certifi", "charset-normalizer", "idna", "urllib3", "defusedxml",
+).map { name ->
+    val version = Regex("name = \"$name\"\nversion = \"([^\"]+)\"").find(lock)
+    "$name==" + checkNotNull(version) { "$name is not in uv.lock" }.groupValues[1]
 }
 
 // The built frontend (`npm run build`), under `pages/` in the app's assets.
@@ -71,6 +80,10 @@ chaquopy {
     defaultConfig {
         // That of backend/.python-version.
         version = rootDir.resolve("../backend/.python-version").readText().trim()
+        pip {
+            options("--no-deps")
+            packages.forEach { install(it) }
+        }
     }
     sourceSets["main"].srcDir(layout.buildDirectory.dir("backend").get().asFile)
 }
