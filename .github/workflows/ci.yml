@@ -100,6 +100,37 @@ jobs:
       - name: Type check
         run: npx tsc --noEmit
 
+  android:
+    name: Android (unit tests, lint, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      # Chaquopy compiles the backend with the Python version the app runs it on.
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: backend/.python-version
+      - name: Build the pages
+        run: npm ci --prefix frontend && npm run build --prefix frontend
+      - name: Run the tests, lint, and build
+        working-directory: android
+        run: ./gradlew testDebugUnitTest lintDebug assembleDebug
+      # Kept for a few days so the app can be tried on a phone before a release.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug
+          path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 7
+          compression-level: 0
+
   # The Windows installer cannot be tried by hand on the machines this project is developed on,
   # so this job does what can be done without a screen: the backend's tests, the server started
   # the way the installed app starts it, and the installer itself built.

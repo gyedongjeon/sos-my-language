@@ -39,12 +39,14 @@ While the version is `0.y.z`, the app is still taking shape and anything may cha
 
 ## One Version for the Whole Project
 
-The backend, frontend, and desktop app are released together and always carry the same version.
+The backend, frontend, desktop app, and Android app are released together and always carry the same version.
 It is written in three files, which must match:
 
 - `backend/pyproject.toml` (`version`)
 - `frontend/package.json` (`version`)
 - `desktop/package.json` (`version`) — this one names the built app and its `.dmg`
+
+The Android app takes its version from `frontend/package.json` when it is built.
 
 ## Releasing
 
@@ -70,5 +72,18 @@ Versions are raised at release time, not in every PR.
    attached and generated release notes. Installed apps offer the new version to their users
    once the release is marked as the latest. If the
    check or a test fails, nothing is published; fix it on `main` and release a new version.
+
+5. The Windows installer and the Android app (`.apk`) are added to the release afterwards. The
+   app is signed with the key in the repository's secrets `ANDROID_KEYSTORE_BASE64`,
+   `ANDROID_KEYSTORE_PASSWORD` (of the keystore and the key alike), and `ANDROID_KEY_ALIAS`;
+   without them that job fails and no app is added. A phone only updates an app signed with the
+   same key, so the key must never change and must be kept safe outside the repository. It is
+   made once:
+   ```bash
+   keytool -genkeypair -keystore sos-my-language.jks -alias sos-my-language -keyalg RSA -keysize 4096 -validity 10000
+   base64 < sos-my-language.jks | gh secret set ANDROID_KEYSTORE_BASE64
+   gh secret set ANDROID_KEYSTORE_PASSWORD
+   gh secret set ANDROID_KEY_ALIAS --body sos-my-language
+   ```
 
 Tags are never moved or reused. A mistake in a release is fixed by a new version.

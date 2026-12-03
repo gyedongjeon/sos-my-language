@@ -1,4 +1,4 @@
-# Builds the macOS and Windows installers and publishes a GitHub Release when a version tag is pushed.
+# Builds the macOS and Windows installers and the Android app, and publishes a GitHub Release when a version tag is pushed.
 # See docs/git-workflow/versioning.md for when and how to tag.
 name: Release
 
@@ -101,3 +101,52 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$TAG" desktop/release/*.exe --clobber
 
+  android:
+    name: Build and add the Android app
+    # After the release exists: the app is added to it.
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: backend/.python-version
+
+      - name: Build the pages
+        run: npm ci --prefix frontend && npm run build --prefix frontend
+
+      - name: Build the signed app
+        working-directory: android
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SOS_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          SOS_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then
+            echo "::error::The signing key is missing; see docs/git-workflow/versioning.md" >&2
+            exit 1
+          fi
+          export SOS_ANDROID_KEYSTORE="$RUNNER_TEMP/release.jks"
+          trap 'rm -f "$SOS_ANDROID_KEYSTORE"' EXIT
+          base64 -d <<< "$KEYSTORE" > "$SOS_ANDROID_KEYSTORE"
+          ./gradlew --no-daemon assembleRelease
+          mv app/build/outputs/apk/release/app-release.apk "SOS-My-Language-${TAG#v}.apk"
+
+      - name: Add the app to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" android/*.apk --clobber
