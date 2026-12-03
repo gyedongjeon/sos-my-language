@@ -36,7 +36,7 @@
 계정 가입이나 서버가 없는 1인용 앱입니다.
 
 ## 설치
-**Apple Silicon Mac**과 **64비트 Windows**용 설치 파일을 [최신 릴리스](https://github.com/gyedongjeon/sos-my-language/releases/latest)에서 받을 수 있습니다.
+**Apple Silicon Mac**, **64비트 Windows**, **Android**용 설치 파일을 [최신 릴리스](https://github.com/gyedongjeon/sos-my-language/releases/latest)에서 받을 수 있습니다.
 
 ### macOS
 
@@ -55,6 +55,19 @@
 3. 처음 실행할 때 Python 패키지(Python 자체는 설치 파일에 들어 있습니다), 이어서 음성 모델을 내려받습니다. 앱이 목소리를 듣지 못하면 Windows 개인 정보 설정에서 데스크톱 앱의 마이크 사용을 허용해 주세요.
 
 Windows 앱은 macOS 앱보다 훨씬 덜 써 봤습니다. 자동화된 검사 외에는 Windows 11 가상 머신에서 한 번(설치, 첫 실행, 말하기) 확인한 것이 전부입니다. 문제가 있으면 이슈로 알려 주세요.
+
+### Android
+Android 8.0 이상, 64비트 ARM 휴대폰에서 쓸 수 있습니다. `.apk` 파일이 올라온 첫 릴리스부터 제공됩니다.
+
+1. 휴대폰에서 `.apk` 파일을 내려받아 엽니다.
+2. 브라우저나 파일 관리자의 앱 설치를 허용할지 물으면 허용하고 설치합니다.
+
+컴퓨터 없이 휴대폰에서만 동작하며, 데스크톱 앱과 다음이 다릅니다.
+
+- 휴대폰의 음성 인식과 음성을 쓰므로 음성 모델을 내려받지 않습니다. 가능하면 휴대폰 안에서 인식하지만, 휴대폰이 그 언어를 자체 인식하지 못하면 **음성이 휴대폰에 설정된 서비스(예: Google)로 전송됩니다**. 쓸 수 있는 언어는 휴대폰에 따라 다르고, 명료도와 말하기 속도는 표시되지 않습니다.
+- 영상과 링크로 주제 만들기는 아직 없습니다. 글을 붙여 넣어 주제를 만들 수는 있습니다.
+- AI 모델은 Google Gemini, Anthropic Claude, OpenAI, OpenRouter 중에서 고릅니다.
+- 새 버전을 스스로 확인하지 않으므로 새 `.apk`를 덮어 설치하세요. 데이터는 유지됩니다. 앱을 지우면 데이터도 지워지고 Android 백업에도 포함되지 않습니다.
 
 Intel Mac, Linux용 설치 파일은 아직 없습니다. [소스에서 실행](README.md#run-from-source)할 수 있습니다.
 
