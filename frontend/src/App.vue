@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import BrandMark from './components/BrandMark.vue'
 import LanguagePicker from './components/LanguagePicker.vue'
 import ModelDownloads from './components/ModelDownloads.vue'
+import NavMenu from './components/NavMenu.vue'
 import WordPopover from './components/WordPopover.vue'
 import { t } from './i18n'
 import { isNative, openVoiceSettings } from './native'
@@ -12,7 +13,6 @@ import { useSettingsStore } from './stores/settings'
 
 const settings = useSettingsStore()
 const router = useRouter()
-const LINK = 'hover:bg-neutral-content/10'
 // The chosen theme, or none to let daisyUI follow the system's light or dark mode.
 watchEffect(() => {
   if (settings.theme) document.documentElement.dataset.theme = settings.theme
@@ -68,15 +68,7 @@ onMounted(async () => {
           >
             <option v-for="l in settings.languages ?? []" :key="l.code" :value="l.code">{{ l.native }}</option>
           </select>
-          <ul class="menu menu-horizontal ml-auto gap-1 px-0">
-            <li><RouterLink :class="LINK" to="/" exact-active-class="bg-primary text-primary-content hover:bg-primary">{{ t('nav.conversation') }}</RouterLink></li>
-            <li><RouterLink :class="LINK" to="/patterns" active-class="bg-primary text-primary-content hover:bg-primary">{{ t('nav.patterns') }}</RouterLink></li>
-            <li><RouterLink :class="LINK" to="/videos" active-class="bg-primary text-primary-content hover:bg-primary">{{ t('nav.videos') }}</RouterLink></li>
-            <li><RouterLink :class="LINK" to="/corrections" active-class="bg-primary text-primary-content hover:bg-primary">{{ t('nav.corrections') }}</RouterLink></li>
-            <li><RouterLink :class="LINK" to="/words" active-class="bg-primary text-primary-content hover:bg-primary">{{ t('nav.words') }}</RouterLink></li>
-            <li><RouterLink :class="LINK" to="/history" active-class="bg-primary text-primary-content hover:bg-primary">{{ t('nav.history') }}</RouterLink></li>
-            <li><RouterLink :class="LINK" to="/settings" active-class="bg-primary text-primary-content hover:bg-primary">{{ t('nav.settings') }}</RouterLink></li>
-          </ul>
+          <NavMenu />
         </div>
       </nav>
       <ModelDownloads />
