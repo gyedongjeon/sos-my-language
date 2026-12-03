@@ -46,11 +46,18 @@ function scrolled() {
   if (lookup.tapped) close()
 }
 onMounted(() => {
+  // The back button of the phone, in the Android app.
+  window.sosBack = () => {
+    if (!lookup.tapped) return false
+    close()
+    return true
+  }
   document.addEventListener('pointerdown', away)
   document.addEventListener('keydown', key)
   window.addEventListener('scroll', scrolled, true)
 })
 onBeforeUnmount(() => {
+  delete window.sosBack
   document.removeEventListener('pointerdown', away)
   document.removeEventListener('keydown', key)
   window.removeEventListener('scroll', scrolled, true)

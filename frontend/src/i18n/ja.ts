@@ -51,6 +51,10 @@ const ja: Record<keyof typeof en, string> = {
   'downloads.of': '{name}のダウンロード',
   'downloads.failed': '音声モデルをダウンロードできませんでした',
 
+  'mic.noRecognition':
+    "このスマートフォンの音声認識は{language}で動作しませんでした。接続と、音声認識に{language}が設定されているかを確認してください。",
+  'speech.openSettings': "音声の設定を開く",
+  'speech.noVoice': "このスマートフォンには{language}の音声がありません。テキスト読み上げの設定で追加してください。",
   'mic.notFound': 'マイクが見つかりません。マイクを接続して、もう一度お試しください。',
   'mic.notAllowed':
     'マイクへのアクセスがオフになっています。システムのプライバシー設定でこのアプリに許可してから、もう一度お試しください。',
@@ -250,7 +254,7 @@ const ja: Record<keyof typeof en, string> = {
   'corrections.countIt': '正しく言えた — カウントする',
 
   'history.intro':
-    '会話は、話すたびにこのコンピューターに保存されます。',
+    '会話は、話すたびにこのデバイスに保存されます。',
   'history.none': '会話はまだありません。会話でひと言でも話すと、ここに表示されます。',
   'history.turns': '発話 {n}回',
   'history.corrections': '添削 {n}件',
@@ -279,12 +283,14 @@ const ja: Record<keyof typeof en, string> = {
   'settings.themeDark': 'ダーク',
   'settings.voiceBody':
     '相手が{language}を話すときの声です。どの声もこのコンピューター上で動きます。まだ入っていない声は、初めて選んだときにダウンロードされます。',
+  'settings.voiceDevice':
+    "会話の相手は、このスマートフォンの{language}の音声で話します。あなたの発話は、可能であれば端末内で認識されます。できない場合は、音声が端末に設定された音声認識サービス（Googleなど）に送信されます。",
   'settings.voice': '声',
   'settings.toDownload': ' (ダウンロード {n} MB)',
   'settings.voiceFallback': 'ダウンロードが終わるまで、相手はコンピューターの標準の音声で話します。',
   'settings.ai': 'AIモデル',
   'settings.aiBody':
-    '会話の相手の返事と添削は、AIモデルが書きます。APIキーはご自身で用意してください。キーはこのコンピューターにだけ保存され、選んだプロバイダーにだけ送信されます。',
+    '会話の相手の返事と添削は、AIモデルが書きます。APIキーはご自身で用意してください。キーはこのデバイスにだけ保存され、選んだプロバイダーにだけ送信されます。',
   'settings.current': '現在:',
   'settings.keyEnding': ' · キーの末尾 {hint}',
   'settings.fromEnv': ' · 環境変数 LLM_MODEL の値です。ここで保存すると、こちらが優先されます。',

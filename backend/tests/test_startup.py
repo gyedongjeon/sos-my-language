@@ -23,12 +23,12 @@ def test_the_llm_library_is_loaded_in_the_background_once_the_server_is_up():
 import sys, time
 from fastapi.testclient import TestClient
 from app.main import app
-from app import llm
+from app import via_litellm
 with TestClient(app):
-    print(llm.loaded.wait(60))
+    print(via_litellm.loaded.wait(60))
 """
     assert run(code) == "True"
 
 
 def test_the_llm_library_uses_the_price_list_it_ships_with_instead_of_downloading_one():
-    assert run("import os, app.llm; print(os.environ.get('LITELLM_LOCAL_MODEL_COST_MAP'))") == "True"
+    assert run("import os, app.via_litellm; print(os.environ.get('LITELLM_LOCAL_MODEL_COST_MAP'))") == "True"

@@ -1,8 +1,14 @@
 import { ref } from 'vue'
 import { t } from '../i18n'
+import { heard, isNative, listen, NativeProblem, stopListening } from '../native'
+import { useSettingsStore } from '../stores/settings'
+import type { Spoken } from '../transcribe'
 
 /** Why recording could not start, in words the learner can act on. */
 export function micProblem(failure: unknown): string {
+  if (failure instanceof NativeProblem && failure.status !== 403) {
+    return t('mic.noRecognition', { language: useSettingsStore().learningName })
+  }
   const name = failure instanceof Error ? failure.name : ''
   if (name === 'NotFoundError') return t('mic.notFound')
   if (name === 'NotAllowedError') {
@@ -12,9 +18,35 @@ export function micProblem(failure: unknown): string {
   return name ? t('mic.unavailableNamed', { name }) : t('mic.unavailable')
 }
 
+// Has the phone listen, in the Android app: it writes down what it hears while the learner speaks.
+function useNativeRecorder() {
+  const recording = ref(false)
+
+  async function start() {
+    if (recording.value) return
+    await listen(useSettingsStore().learning?.locale ?? 'en-US')
+    recording.value = true
+  }
+
+  // What was heard is still on its way: the page goes on and shows that it is waiting.
+  async function stop(): Promise<Spoken | null> {
+    if (!recording.value) return null
+    recording.value = false
+    return { heard: heard() }
+  }
+
+  function release() {
+    if (recording.value) stopListening()
+    recording.value = false
+  }
+
+  return { recording, start, stop, release }
+}
+
 // Records the microphone. The stream is opened on the first recording and kept until
 // release(), so later recordings start at once.
 export function useRecorder() {
+  if (isNative()) return useNativeRecorder()
   const recording = ref(false)
   let stream: MediaStream | null = null
   let recorder: MediaRecorder | null = null
@@ -34,7 +66,7 @@ export function useRecorder() {
   }
 
   /** Resolves with the recorded audio, or null when nothing was recorded. */
-  function stop(): Promise<Blob | null> {
+  function stop(): Promise<Spoken | null> {
     return new Promise((resolve) => {
       const current = recorder
       recorder = null

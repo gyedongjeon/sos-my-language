@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { api } from '../api'
 import { t } from '../i18n'
+import { transcribe, type Spoken } from '../transcribe'
 import type { Exercise, PatternStatus } from '../types'
 import { usePatternsStore } from './patterns'
 
@@ -59,16 +60,14 @@ export const useDrillStore = defineStore('drill', {
     },
 
     /** Transcribes a try at the current sentence and has it judged. */
-    async attempt(audio: Blob) {
+    async attempt(audio: Spoken) {
       const shown = this.current
       if (!this.pattern || !shown) return
       const round = this.round
       this.error = ''
       this.phase = 'transcribing'
       try {
-        const form = new FormData()
-        form.append('file', audio, 'speech.webm')
-        const { text } = await api<{ text: string }>('/transcribe', { method: 'POST', body: form })
+        const { text } = await transcribe(audio)
         if (round !== this.round) return
         if (!text) {
           this.error = t('common.noSpeech')

@@ -25,6 +25,10 @@ Already have the app? It offers new versions by itself at startup (or choose **S
 2. The installer is not signed, so Windows shows "Windows protected your PC": choose **More info**, then **Run anyway**.
 3. The first launch downloads Python and the Python packages, as on macOS. A newer version is installed by running its installer; your data is kept.
 
+## Install (Android 8.0 or later, 64-bit ARM)
+1. Download \`SOS-My-Language-${tag#v}.apk\` below on the phone and open it. It is added to this page a few minutes after the macOS files.
+2. Android asks whether to allow installing from your browser or file manager; allow it, then install. A newer version is installed the same way; your data is kept.
+
 Intel Macs and Linux have no installer yet; the app can be run from source there (see the README).
 
 SHA-256 of \`$asset\`: \`$sha256\`

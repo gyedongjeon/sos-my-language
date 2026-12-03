@@ -32,12 +32,12 @@ It brings together [SOS My English](https://github.com/gyedongjeon/sos-my-englis
 - **History**: every conversation is saved as you have it, with its corrections, so you can read it and hear it again.
 - **In your language**: corrections are explained in Korean, Japanese, Chinese, Spanish, and more, while the conversation stays in the language you practise. The pages themselves (menus, buttons, the built-in topics, what each pattern is for) are shown in your language too. Outside English and Korean they were translated by AI and have not been checked by a native speaker.
 - **Topics from what you read**: paste a link to an article or a speech, or its text, and get a topic to discuss it, with a short summary to talk from.
-- **Private by default**: speech-to-text and your partner's voice run locally, and your data stays on your computer. Only the text of the conversation, and a text or page you make a topic from, goes to the LLM provider you choose, with your own API key. Videos are streamed from YouTube; a part of a video's subtitles is sent to estimate its level and to find videos like it, all of them when they have no punctuation, and a sentence you make a pattern from. Turning on a video's translation sends all its subtitles. Opening Settings loads the list of the other SOS apps from sosmy.app, which says nothing about you but, like any request, shows it your IP address.
+- **Private by default**: on the desktop, speech-to-text and your partner's voice run locally (for Android see [below](#android)), and your data stays on your computer. Only the text of the conversation, and a text or page you make a topic from, goes to the LLM provider you choose, with your own API key. Videos are streamed from YouTube; a part of a video's subtitles is sent to estimate its level and to find videos like it, all of them when they have no punctuation, and a sentence you make a pattern from. Turning on a video's translation sends all its subtitles. Opening Settings loads the list of the other SOS apps from sosmy.app, which says nothing about you but, like any request, shows it your IP address.
 
 The app runs locally for a single user; there is no account, server, or deployment.
 
 ## Install
-Installers for **Apple Silicon Macs** and **64-bit Windows** are attached to each
+Installers for **Apple Silicon Macs**, **64-bit Windows**, and **Android** are attached to each
 [release](https://github.com/gyedongjeon/sos-my-language/releases/latest).
 
 ### macOS
@@ -69,6 +69,24 @@ Nothing else has to be installed, because the app ships its own [uv](https://doc
 The Windows app has been tried far less than the macOS one: once, in a Windows 11 virtual
 machine (installing, the first launch, and speaking), beside the automated checks. Please open
 an issue if something does not work.
+
+### Android
+For Android 8.0 or later on a 64-bit ARM phone, from the first release that lists an `.apk` file.
+
+1. Download the `.apk` file on the phone and open it.
+2. Android asks whether to allow installing from your browser or file manager: allow it, then install.
+
+The Android app runs on the phone alone, without a computer, and differs from the desktop app:
+
+- It listens and speaks with the phone's own speech recognition and voices, so no speech models
+  are downloaded. Speech is recognized on the phone where it can be; where the phone has no
+  recognition of its own for the language, **your voice is sent to the service set up on it, such
+  as Google's**. Which languages work depends on the phone. There is no clarity score or pace.
+- Videos, and topics from a link, are not there yet; a topic can be made from pasted text.
+- The AI model is one of Google Gemini, Anthropic Claude, OpenAI, or OpenRouter, as LiteLLM does
+  not run on Android.
+- It does not look for new versions: install a newer `.apk` over it, and your data is kept. Its
+  data is removed with the app and is not part of Android's backups.
 
 On Intel Macs and Linux there is no installer yet; [run it from source](#run-from-source).
 
@@ -413,6 +431,19 @@ pushed; see [docs/git-workflow/versioning.md](docs/git-workflow/versioning.md).
 The packaged app keeps its files in `~/Library/Application Support/SOS My Language/`; see
 [Where files are kept, and uninstalling](#where-files-are-kept-and-uninstalling).
 
+### Android app
+The Android app needs the Android SDK (platform 36), Java 17 or later, and Python of the version in
+`backend/.python-version`. Build the frontend first.
+
+```bash
+npm --prefix frontend run build
+cd android
+./gradlew assembleDebug       # app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest   # unit tests
+```
+
+It is built for 64-bit ARM; add `-Pabi=x86_64` for an emulator on an Intel computer.
+
 ## Tests
 ```bash
 cd backend && uv run pytest     # API and logic, against a temporary data folder
@@ -475,6 +506,7 @@ built-in text that comes from the backend.
 - `backend/` — FastAPI app; `app/languages/` holds what is specific to each language taught. Everything it stores lives in `backend/data/` (git-ignored): the SQLite file `app.db` (topics, conversations, and settings, for every language), the `whisper/` speech-recognition models, and the `tts/` voices and cache.
 - `frontend/` — Vue 3 app; `src/i18n/` holds the texts of the pages in each language they are written in; `/api` requests are proxied to the backend by Vite. Once built (`npm run build`), the backend serves it too, so http://127.0.0.1:8000 alone runs the whole app.
 - `desktop/` — Electron shell that starts the backend and shows the app in a window.
+- `android/` — Android app (Kotlin): a WebView shows the built frontend, and Python in the app (Chaquopy) runs the backend's routes through `backend/app/bridge.py`, without FastAPI and without a port.
 
 Built with FastAPI and SQLite (backend), Vue 3, TypeScript, Vite, Pinia, and Tailwind CSS + daisyUI
 (frontend), and Electron (desktop).

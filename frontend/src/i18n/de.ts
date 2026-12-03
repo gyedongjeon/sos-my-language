@@ -53,6 +53,10 @@ const de: Record<keyof typeof en, string> = {
   'downloads.of': 'Download: {name}',
   'downloads.failed': 'Ein Modell konnte nicht heruntergeladen werden',
 
+  'mic.noRecognition':
+    "Die Spracherkennung dieses Handys hat für {language} nicht funktioniert. Prüfe deine Verbindung und ob {language} in der Spracherkennung eingerichtet ist.",
+  'speech.openSettings': "Spracheinstellungen öffnen",
+  'speech.noVoice': "Dieses Handy hat keine Stimme für {language}. Füge in den Einstellungen für die Sprachausgabe eine hinzu.",
   'mic.notFound': 'Es wurde kein Mikrofon gefunden. Schließ eins an und versuch es noch einmal.',
   'mic.notAllowed':
     'Der Zugriff auf das Mikrofon ist ausgeschaltet. Erlaube ihn für diese App in den Datenschutzeinstellungen deines Systems und versuch es noch einmal.',
@@ -256,7 +260,7 @@ const de: Record<keyof typeof en, string> = {
   'corrections.countIt': 'Ich habe es richtig gesagt – mitzählen',
 
   'history.intro':
-    'Deine Gespräche. Sie werden laufend auf diesem Computer gespeichert.',
+    'Deine Gespräche. Sie werden laufend auf diesem Gerät gespeichert.',
   'history.none': 'Noch keine Gespräche. Sie erscheinen hier, sobald du in einem etwas gesagt hast.',
   'history.turns': '{n} Redebeitrag | {n} Redebeiträge',
   'history.corrections': '{n} Korrektur | {n} Korrekturen',
@@ -286,13 +290,15 @@ const de: Record<keyof typeof en, string> = {
   'settings.themeDark': 'Dunkel',
   'settings.voiceBody':
     'Die Stimme, mit der dein Gesprächspartner auf {language} spricht. Alle Stimmen laufen auf diesem Computer; eine, die noch fehlt, wird heruntergeladen, wenn du sie zum ersten Mal auswählst.',
+  'settings.voiceDevice':
+    "Dein Gesprächspartner spricht mit der Stimme dieses Handys (Sprache: {language}). Was du sagst, wird wenn möglich auf dem Handy selbst erkannt; sonst wird deine Stimme an die eingerichtete Spracherkennung gesendet, zum Beispiel die von Google.",
   'settings.voice': 'Stimme',
   'settings.toDownload': ' ({n} MB Download)',
   'settings.voiceFallback':
     'Bis sie heruntergeladen ist, spricht dein Gesprächspartner mit der Stimme deines Computers.',
   'settings.ai': 'KI-Modell',
   'settings.aiBody':
-    'Die Antworten und Korrekturen deines Gesprächspartners schreibt ein KI-Modell, für das du deinen eigenen API-Schlüssel mitbringst. Der Schlüssel wird nur auf diesem Computer gespeichert und nur an den Anbieter gesendet, den du auswählst.',
+    'Die Antworten und Korrekturen deines Gesprächspartners schreibt ein KI-Modell, für das du deinen eigenen API-Schlüssel mitbringst. Der Schlüssel wird nur auf diesem Gerät gespeichert und nur an den Anbieter gesendet, den du auswählst.',
   'settings.current': 'Aktuell:',
   'settings.keyEnding': ' · Schlüssel endet auf {hint}',
   'settings.fromEnv':

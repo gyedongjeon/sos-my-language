@@ -53,6 +53,10 @@ const es: Record<keyof typeof en, string> = {
   'downloads.of': '{name}: descarga',
   'downloads.failed': 'No se pudo descargar un modelo de voz',
 
+  'mic.noRecognition':
+    "El reconocimiento de voz de este teléfono no funcionó para este idioma: {language}. Comprueba la conexión y que el idioma esté configurado en el reconocimiento de voz.",
+  'speech.openSettings': "Abrir los ajustes de voz",
+  'speech.noVoice': "Este teléfono no tiene voz para este idioma: {language}. Añade una en los ajustes de texto a voz.",
   'mic.notFound': 'No se encontró ningún micrófono. Conecta uno e inténtalo de nuevo.',
   'mic.notAllowed':
     'El acceso al micrófono está desactivado. Permítelo para esta aplicación en la configuración de privacidad del sistema e inténtalo de nuevo.',
@@ -252,7 +256,7 @@ const es: Record<keyof typeof en, string> = {
   'corrections.countIt': 'La dije bien — contarla',
 
   'history.intro':
-    'Tus conversaciones se guardan en este equipo a medida que hablas.',
+    'Tus conversaciones se guardan en este dispositivo a medida que hablas.',
   'history.none': 'Aún no hay conversaciones. Aparecerán aquí en cuanto digas algo en una.',
   'history.turns': '{n} intervención | {n} intervenciones',
   'history.corrections': '{n} corrección | {n} correcciones',
@@ -281,12 +285,14 @@ const es: Record<keyof typeof en, string> = {
   'settings.themeDark': 'Oscuro',
   'settings.voiceBody':
     'La voz con la que tu interlocutor habla en {language}. Todas las voces funcionan en este equipo; la que aún no esté se descarga la primera vez que la eliges.',
+  'settings.voiceDevice':
+    "Tu interlocutor habla con la voz de este teléfono en este idioma: {language}. Lo que dices se reconoce en el propio teléfono cuando es posible; si no, tu voz se envía al reconocimiento de voz configurado en él, como el de Google.",
   'settings.voice': 'Voz',
   'settings.toDownload': ' ({n} MB por descargar)',
   'settings.voiceFallback': 'Hasta que se descargue, tu interlocutor habla con la voz de tu equipo.',
   'settings.ai': 'Modelo de IA',
   'settings.aiBody':
-    'Las respuestas y correcciones de tu interlocutor las escribe un modelo de IA para el que pones tu propia clave de API. La clave se guarda solo en este equipo y se envía únicamente al proveedor que elijas.',
+    'Las respuestas y correcciones de tu interlocutor las escribe un modelo de IA para el que pones tu propia clave de API. La clave se guarda solo en este dispositivo y se envía únicamente al proveedor que elijas.',
   'settings.current': 'Actual:',
   'settings.keyEnding': ' · clave terminada en {hint}',
   'settings.fromEnv': ' · tomado de la variable de entorno LLM_MODEL. Lo que guardes aquí la sustituye.',

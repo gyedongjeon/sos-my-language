@@ -33,6 +33,9 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-markers = ["live: calls a real LLM; needs a provider API key (run with `pytest -m live`)"]
+markers = [
+    "live: calls a real LLM; needs a provider API key (run with `pytest -m live`)",
+    "desktop: needs speech or videos, which run on the desktop only; skipped over the Android bridge",
+]
 # Tests that call a real LLM are left out unless asked for with `-m live`.
 addopts = "-m 'not live'"

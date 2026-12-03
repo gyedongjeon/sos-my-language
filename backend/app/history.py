@@ -4,13 +4,11 @@ import json
 import sqlite3
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Response
-from pydantic import BaseModel, Field
-
 from .conversation import Correction, Message, TutorReply, tutor_reply
 from .db import current_language, get_connection
 from .llm import LLMError
 from .review import Review, write_review
+from .web import APIRouter, BaseModel, Field, HTTPException, Response
 
 router = APIRouter(prefix="/api")
 

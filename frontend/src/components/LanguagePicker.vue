@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { languageName, t } from '../i18n'
+import { isNative } from '../native'
 import { useSettingsStore } from '../stores/settings'
 import BrandMark from './BrandMark.vue'
 
@@ -44,7 +45,7 @@ async function choose(code: string) {
       </li>
     </ul>
 
-    <p class="text-center text-sm text-base-content/60">
+    <p v-if="!isNative()" class="text-center text-sm text-base-content/60">
       {{ t('picker.note') }}
     </p>
   </main>

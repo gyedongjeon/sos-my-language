@@ -51,6 +51,10 @@ const vi: Record<keyof typeof en, string> = {
   'downloads.of': 'Tải về: {name}',
   'downloads.failed': 'Không tải được một mô hình giọng nói',
 
+  'mic.noRecognition':
+    "Nhận dạng giọng nói của điện thoại này không hoạt động với {language}. Hãy kiểm tra kết nối và xem {language} đã được thiết lập trong nhận dạng giọng nói chưa.",
+  'speech.openSettings': "Mở cài đặt giọng nói",
+  'speech.noVoice': "Điện thoại này không có giọng {language}. Hãy thêm trong phần cài đặt chuyển văn bản thành giọng nói.",
   'mic.notFound': 'Không tìm thấy micrô. Hãy kết nối micrô rồi thử lại.',
   'mic.notAllowed':
     'Quyền dùng micrô đang tắt. Hãy cho phép ứng dụng này dùng micrô trong phần cài đặt quyền riêng tư của hệ thống rồi thử lại.',
@@ -250,7 +254,7 @@ const vi: Record<keyof typeof en, string> = {
   'corrections.countIt': 'Tôi nói đúng rồi — tính là đúng',
 
   'history.intro':
-    'Các cuộc trò chuyện của bạn, được lưu trên máy tính này ngay trong lúc bạn nói.',
+    'Các cuộc trò chuyện của bạn, được lưu trên thiết bị này ngay trong lúc bạn nói.',
   'history.none': 'Chưa có cuộc trò chuyện nào. Chúng sẽ xuất hiện ở đây khi bạn đã nói điều gì đó trong một cuộc trò chuyện.',
   'history.turns': '{n} lượt nói',
   'history.corrections': '{n} lỗi đã sửa',
@@ -279,12 +283,14 @@ const vi: Record<keyof typeof en, string> = {
   'settings.themeDark': 'Tối',
   'settings.voiceBody':
     'Giọng mà người đối thoại dùng khi nói {language}. Mọi giọng đều chạy trên máy tính này; giọng nào chưa có sẽ được tải về khi bạn chọn lần đầu.',
+  'settings.voiceDevice':
+    "Người đối thoại nói bằng giọng {language} của điện thoại này. Lời bạn nói được nhận dạng ngay trên điện thoại nếu có thể; nếu không, giọng nói của bạn được gửi tới dịch vụ nhận dạng giọng nói đã thiết lập trên máy, chẳng hạn của Google.",
   'settings.voice': 'Giọng nói',
   'settings.toDownload': ' (cần tải {n} MB)',
   'settings.voiceFallback': 'Cho đến khi tải xong, người đối thoại nói bằng giọng có sẵn của máy tính.',
   'settings.ai': 'Mô hình AI',
   'settings.aiBody':
-    'Câu trả lời và phần sửa lỗi của người đối thoại do một mô hình AI viết, và bạn dùng khóa API của riêng mình cho mô hình đó. Khóa chỉ được lưu trên máy tính này và chỉ được gửi tới nhà cung cấp bạn chọn.',
+    'Câu trả lời và phần sửa lỗi của người đối thoại do một mô hình AI viết, và bạn dùng khóa API của riêng mình cho mô hình đó. Khóa chỉ được lưu trên thiết bị này và chỉ được gửi tới nhà cung cấp bạn chọn.',
   'settings.current': 'Hiện tại:',
   'settings.keyEnding': ' · khóa kết thúc bằng {hint}',
   'settings.fromEnv': ' · lấy từ biến môi trường LLM_MODEL. Nếu bạn lưu ở đây, thiết lập này sẽ được dùng thay.',

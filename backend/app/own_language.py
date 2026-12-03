@@ -5,10 +5,9 @@ written again."""
 
 import re
 
-from pydantic import BaseModel, Field
-
 from .db import current_language
 from .llm import LLMError, complete, parse_json_reply
+from .web import BaseModel, Field
 
 # A letter that only the language has, by the name the learner's language (or the one practised)
 # is saved under. Two languages written with Latin letters cannot be told apart this way.

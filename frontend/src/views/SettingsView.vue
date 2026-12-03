@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { api } from '../api'
 import { useSpeech } from '../composables/useSpeech'
+import { isNative } from '../native'
 import { shareAddress, shareLink, tagged } from '../share'
 import { megabytes, useModelsStore } from '../stores/models'
 import { useOtherAppsStore } from '../stores/otherApps'
@@ -56,7 +57,15 @@ const CREDITS = [
   { name: 'daisyUI', copyright: '© 2020 Pouya Saadeghi', license: 'MIT' },
   { name: 'Tailwind CSS', copyright: '© Tailwind Labs, Inc.', license: 'MIT' },
   { name: 'uv (desktop app)', copyright: '© 2025 Astral Software Inc.', license: 'MIT' },
+  { name: 'Chaquopy (Android app)', copyright: '© Chaquo Ltd and contributors', license: 'MIT' },
+  { name: 'Python (Android app)', copyright: '© 2001 Python Software Foundation', license: 'PSF-2.0' },
+  { name: 'OpenSSL (Android app)', copyright: '© The OpenSSL Project Authors', license: 'Apache-2.0' },
+  { name: 'AndroidX (Android app)', copyright: '© The Android Open Source Project', license: 'Apache-2.0' },
+  { name: 'Kotlin (Android app)', copyright: '© JetBrains s.r.o.', license: 'Apache-2.0' },
 ]
+
+// LiteLLM does not run in the Android app, which asks the named providers itself.
+const offered = PROVIDERS.filter((p) => p.id !== 'other' || !isNative())
 
 const store = useSettingsStore()
 const providerId = ref<(typeof PROVIDERS)[number]['id']>('gemini')
@@ -179,7 +188,7 @@ watch(
 )
 
 onMounted(async () => {
-  void store.loadVoices()
+  if (!isNative()) void store.loadVoices()
   await store.loadLLM()
   if (store.llm) show(store.llm)
 })
@@ -212,7 +221,7 @@ onMounted(async () => {
               {{ l.native === languageName(l.code, l.name) ? l.native : `${l.native} (${languageName(l.code, l.name)})` }}
             </option>
           </select>
-          <span class="text-xs text-base-content/60">
+          <span v-if="!isNative()" class="text-xs text-base-content/60">
             {{ t('settings.practiseNote') }}
           </span>
         </label>
@@ -267,11 +276,11 @@ onMounted(async () => {
         <div>
           <h2 class="card-title">{{ t('models.voice') }}</h2>
           <p class="text-sm text-base-content/70">
-            {{ t('settings.voiceBody', { language: store.learningName }) }}
+            {{ isNative() ? t('settings.voiceDevice', { language: store.learningName }) : t('settings.voiceBody', { language: store.learningName }) }}
           </p>
         </div>
         <div class="flex flex-wrap items-end gap-2">
-          <label class="flex min-w-64 flex-1 flex-col gap-1">
+          <label v-if="!isNative()" class="flex min-w-64 flex-1 flex-col gap-1">
             <span class="text-sm font-medium">{{ t('settings.voice') }}</span>
             <select
               class="select w-full"
@@ -286,7 +295,7 @@ onMounted(async () => {
           </label>
           <button
             class="btn"
-            :disabled="!chosenVoice || !store.learning"
+            :disabled="(!chosenVoice && !isNative()) || !store.learning"
             @click="speech.speaking.value ? speech.stop() : speech.speak(store.learning?.sample ?? '')"
           >
             {{ speech.speaking.value ? t('common.stop') : t('common.hearIt') }}
@@ -320,7 +329,7 @@ onMounted(async () => {
         <label class="flex flex-col gap-1">
           <span class="text-sm font-medium">{{ t('settings.provider') }}</span>
           <select v-model="providerId" class="select w-full" :disabled="busy" @change="onProviderChange">
-            <option v-for="p in PROVIDERS" :key="p.id" :value="p.id">{{ p.label }}</option>
+            <option v-for="p in offered" :key="p.id" :value="p.id">{{ p.label }}</option>
           </select>
         </label>
 

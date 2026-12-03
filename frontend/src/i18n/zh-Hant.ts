@@ -51,6 +51,10 @@ const zhHant: Record<keyof typeof en, string> = {
   'downloads.of': '下載{name}',
   'downloads.failed': '有語音模型無法下載',
 
+  'mic.noRecognition':
+    "這支手機的語音辨識無法用於{language}。請檢查網路連線，以及手機的語音辨識是否已設定{language}。",
+  'speech.openSettings': "開啟語音設定",
+  'speech.noVoice': "這支手機沒有{language}語音。請在文字轉語音設定中新增。",
   'mic.notFound': '找不到麥克風。請接上麥克風後再試一次。',
   'mic.notAllowed': '麥克風存取權已關閉。請在系統的隱私權設定中允許這個 App 使用麥克風,然後再試一次。',
   'mic.notReadable': '無法啟動麥克風。請關閉其他正在使用麥克風的 App,然後再試一次。',
@@ -244,7 +248,7 @@ const zhHant: Record<keyof typeof en, string> = {
   'corrections.countIt': '我說對了 — 算我一次',
 
   'history.intro':
-    '你的對話會邊進行邊儲存在這台電腦上。',
+    '你的對話會邊進行邊儲存在這台裝置上。',
   'history.none': '還沒有對話。只要在對話中開口說過話,就會出現在這裡。',
   'history.turns': '發言 {n} 次',
   'history.corrections': '{n} 則訂正',
@@ -273,12 +277,14 @@ const zhHant: Record<keyof typeof en, string> = {
   'settings.themeDark': '深色',
   'settings.voiceBody':
     '夥伴說{language}時使用的聲音。所有聲音都在這台電腦上執行;還沒下載的聲音會在第一次選用時下載。',
+  'settings.voiceDevice':
+    "對話夥伴用這支手機內建的{language}語音說話。你說的話會盡可能在手機上辨識；否則你的語音會傳送到手機上設定的語音辨識服務（例如 Google）。",
   'settings.voice': '聲音',
   'settings.toDownload': '(需下載 {n} MB)',
   'settings.voiceFallback': '下載完成之前,夥伴會用電腦內建的語音說話。',
   'settings.ai': 'AI 模型',
   'settings.aiBody':
-    '對話夥伴的回覆和訂正是由 AI 模型寫的,你需要自備 API 金鑰。金鑰只會儲存在這台電腦上,而且只會傳送給你選擇的供應商。',
+    '對話夥伴的回覆和訂正是由 AI 模型寫的,你需要自備 API 金鑰。金鑰只會儲存在這台裝置上,而且只會傳送給你選擇的供應商。',
   'settings.current': '目前:',
   'settings.keyEnding': ' · 金鑰結尾為 {hint}',
   'settings.fromEnv': ' · 來自 LLM_MODEL 環境變數。在這裡儲存後,會改用這裡的設定。',

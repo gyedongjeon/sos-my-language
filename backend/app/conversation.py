@@ -3,12 +3,11 @@
 import string
 from typing import Literal
 
-from pydantic import BaseModel, Field
-
 from .db import current_language
 from .llm import complete, format_conversation, parse_json_reply
 from .own_language import in_own_language
 from .settings import feedback_language
+from .web import BaseModel, Field
 
 SPEAKERS = {"tutor": "Tutor", "learner": "Learner"}
 

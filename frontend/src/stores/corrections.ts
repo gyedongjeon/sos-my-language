@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import { transcribe, type Spoken } from '../transcribe'
 import type { RouteLocationRaw } from 'vue-router'
 import { api } from '../api'
 import { t } from '../i18n'
@@ -78,13 +79,11 @@ export const useCorrectionsStore = defineStore('corrections', {
     },
 
     /** Transcribes a try at the better sentence and checks it. */
-    async attempt(id: string, audio: Blob) {
+    async attempt(id: string, audio: Spoken) {
       this.error = ''
       this.checking = id
       try {
-        const form = new FormData()
-        form.append('file', audio, 'speech.webm')
-        const { text } = await api<{ text: string }>('/transcribe', { method: 'POST', body: form })
+        const { text } = await transcribe(audio)
         if (!text) this.error = t('common.noSpeech')
         else await this.check(id, text, text)
       } catch (e) {

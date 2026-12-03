@@ -53,6 +53,10 @@ const pl: Record<keyof typeof en, string> = {
   'downloads.of': 'Pobieranie: {name}',
   'downloads.failed': 'Nie udało się pobrać modelu mowy',
 
+  'mic.noRecognition':
+    "Rozpoznawanie mowy w tym telefonie nie zadziałało dla tego języka: {language}. Sprawdź połączenie i czy język jest ustawiony w rozpoznawaniu mowy.",
+  'speech.openSettings': "Otwórz ustawienia głosu",
+  'speech.noVoice': "Ten telefon nie ma głosu dla tego języka: {language}. Dodaj go w ustawieniach zamiany tekstu na mowę.",
   'mic.notFound': 'Nie znaleziono mikrofonu. Podłącz mikrofon i spróbuj ponownie.',
   'mic.notAllowed':
     'Dostęp do mikrofonu jest wyłączony. Zezwól na niego tej aplikacji w systemowych ustawieniach prywatności i spróbuj ponownie.',
@@ -254,7 +258,7 @@ const pl: Record<keyof typeof en, string> = {
   'corrections.countIt': 'Było dobrze — zalicz',
 
   'history.intro':
-    'Twoje rozmowy, zapisywane na bieżąco na tym komputerze.',
+    'Twoje rozmowy, zapisywane na bieżąco na tym urządzeniu.',
   'history.none': 'Nie ma jeszcze żadnych rozmów. Rozmowa pojawi się tutaj, gdy tylko coś w niej powiesz.',
   'history.turns': 'Wypowiedzi: {n}',
   'history.corrections': 'Poprawki: {n}',
@@ -283,12 +287,14 @@ const pl: Record<keyof typeof en, string> = {
   'settings.themeDark': 'Ciemny',
   'settings.voiceBody':
     'Głos, którym rozmówca mówi w języku: {language}. Wszystkie głosy działają na tym komputerze; głos, którego jeszcze na nim nie ma, zostanie pobrany, gdy wybierzesz go po raz pierwszy.',
+  'settings.voiceDevice':
+    "Rozmówca mówi głosem tego telefonu (język: {language}). To, co mówisz, jest w miarę możliwości rozpoznawane w telefonie; w przeciwnym razie Twój głos jest wysyłany do ustawionej w nim usługi rozpoznawania mowy, np. Google.",
   'settings.voice': 'Głos',
   'settings.toDownload': ' ({n} MB do pobrania)',
   'settings.voiceFallback': 'Do czasu pobrania rozmówca mówi głosem Twojego komputera.',
   'settings.ai': 'Model AI',
   'settings.aiBody':
-    'Odpowiedzi i poprawki rozmówcy pisze model AI, do którego podajesz własny klucz API. Klucz jest przechowywany tylko na tym komputerze i wysyłany wyłącznie do wybranego dostawcy.',
+    'Odpowiedzi i poprawki rozmówcy pisze model AI, do którego podajesz własny klucz API. Klucz jest przechowywany tylko na tym urządzeniu i wysyłany wyłącznie do wybranego dostawcy.',
   'settings.current': 'Obecnie:',
   'settings.keyEnding': ' · klucz kończący się na {hint}',
   'settings.fromEnv': ' · ze zmiennej środowiskowej LLM_MODEL. Ustawienia zapisane tutaj ją zastąpią.',

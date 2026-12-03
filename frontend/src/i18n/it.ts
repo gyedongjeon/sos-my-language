@@ -52,6 +52,10 @@ const it: Record<keyof typeof en, string> = {
   'downloads.of': 'Download: {name}',
   'downloads.failed': 'Non è stato possibile scaricare un modello vocale',
 
+  'mic.noRecognition':
+    "Il riconoscimento vocale di questo telefono non ha funzionato per questa lingua: {language}. Controlla la connessione e che la lingua sia configurata nel riconoscimento vocale.",
+  'speech.openSettings': "Apri le impostazioni vocali",
+  'speech.noVoice': "Questo telefono non ha una voce per questa lingua: {language}. Aggiungine una nelle impostazioni di sintesi vocale.",
   'mic.notFound': 'Nessun microfono trovato. Collegane uno e riprova.',
   'mic.notAllowed':
     "L'accesso al microfono è disattivato. Consentilo a questa app nelle impostazioni sulla privacy del sistema e riprova.",
@@ -252,7 +256,7 @@ const it: Record<keyof typeof en, string> = {
   'corrections.countIt': "L'ho detta bene: contala",
 
   'history.intro':
-    'Le tue conversazioni, salvate su questo computer man mano che le fai.',
+    'Le tue conversazioni, salvate su questo dispositivo man mano che le fai.',
   'history.none': 'Ancora nessuna conversazione. Compaiono qui appena dici qualcosa in una.',
   'history.turns': '{n} battuta | {n} battute',
   'history.corrections': '{n} correzione | {n} correzioni',
@@ -282,12 +286,14 @@ const it: Record<keyof typeof en, string> = {
   'settings.themeDark': 'Scuro',
   'settings.voiceBody':
     'La voce con cui il tuo partner parla in {language}. Tutte le voci funzionano su questo computer; quelle che non ci sono ancora vengono scaricate la prima volta che le scegli.',
+  'settings.voiceDevice':
+    "Il tuo partner parla con la voce di questo telefono (lingua: {language}). Ciò che dici viene riconosciuto sul telefono quando possibile; altrimenti la tua voce viene inviata al riconoscimento vocale configurato, come quello di Google.",
   'settings.voice': 'Voce',
   'settings.toDownload': ' ({n} MB da scaricare)',
   'settings.voiceFallback': 'Finché non è scaricata, il partner parla con la voce del tuo computer.',
   'settings.ai': 'Modello di IA',
   'settings.aiBody':
-    'Le risposte e le correzioni del tuo partner sono scritte da un modello di IA, che usi con la tua chiave API. La chiave è conservata solo su questo computer e viene inviata solo al provider che scegli.',
+    'Le risposte e le correzioni del tuo partner sono scritte da un modello di IA, che usi con la tua chiave API. La chiave è conservata solo su questo dispositivo e viene inviata solo al provider che scegli.',
   'settings.current': 'Attuale:',
   'settings.keyEnding': ' · chiave che termina con {hint}',
   'settings.fromEnv': " · dalla variabile d'ambiente LLM_MODEL. Se salvi qui, vale quello che salvi.",

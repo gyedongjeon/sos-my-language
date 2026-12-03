@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { api } from '../api'
+import { isNative } from '../native'
 import type { ModelStatus } from '../types'
 
 /** How often the page asks for progress while something is downloading. */
@@ -11,7 +12,8 @@ export const percent = (model: ModelStatus): number | null =>
 
 export const megabytes = (bytes: number) => Math.round(bytes / 1_000_000)
 
-// The speech models (several hundred MB) are downloaded once, on the first launch.
+// The speech models (several hundred MB) are downloaded once, on the first launch. The Android app
+// listens and speaks without them.
 export const useModelsStore = defineStore('models', {
   state: () => ({
     models: [] as ModelStatus[],
@@ -25,6 +27,7 @@ export const useModelsStore = defineStore('models', {
   actions: {
     /** Start downloading whatever is missing; called when the app opens and to try again. */
     async start() {
+      if (isNative()) return
       try {
         this.models = await api<ModelStatus[]>('/models/download', { method: 'POST' })
       } catch {
@@ -34,6 +37,7 @@ export const useModelsStore = defineStore('models', {
     },
     /** Look again now: a download may have started without this page asking for it. */
     async check() {
+      if (isNative()) return
       try {
         this.models = await api<ModelStatus[]>('/models')
       } catch {

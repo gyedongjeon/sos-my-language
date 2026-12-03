@@ -4,6 +4,8 @@ import json
 
 import pytest
 
+import trafilatura
+
 from app import conversation, review, topics
 from app.db import SEED_TOPICS
 from app.llm import LLMError
@@ -137,7 +139,7 @@ def web(monkeypatch):
         return fetch_url.pages.get(url)
 
     fetch_url.pages, fetch_url.asked = {"https://news.example/street": PAGE % ARTICLE}, []
-    monkeypatch.setattr(topics.trafilatura, "fetch_url", fetch_url)
+    monkeypatch.setattr(trafilatura, "fetch_url", fetch_url)
     return fetch_url
 
 

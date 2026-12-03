@@ -53,6 +53,10 @@ const pt: Record<keyof typeof en, string> = {
   'downloads.of': 'Download: {name}',
   'downloads.failed': 'Não foi possível fazer o download de um modelo de fala',
 
+  'mic.noRecognition':
+    "O reconhecimento de fala deste celular não funcionou para este idioma: {language}. Verifique a conexão e se o idioma está configurado no reconhecimento de fala.",
+  'speech.openSettings': "Abrir as configurações de voz",
+  'speech.noVoice': "Este celular não tem voz para este idioma: {language}. Adicione uma nas configurações de conversão de texto em voz.",
   'mic.notFound': 'Nenhum microfone foi encontrado. Conecte um e tente de novo.',
   'mic.notAllowed':
     'O acesso ao microfone está desativado. Permita o acesso para este app nas configurações de privacidade do sistema e tente de novo.',
@@ -251,7 +255,7 @@ const pt: Record<keyof typeof en, string> = {
   'corrections.countIt': 'Eu disse certo — contar como acerto',
 
   'history.intro':
-    'Suas conversas, salvas neste computador à medida que acontecem.',
+    'Suas conversas, salvas neste dispositivo à medida que acontecem.',
   'history.none': 'Nenhuma conversa ainda. Elas aparecem aqui assim que você diz algo em uma delas.',
   'history.turns': '{n} fala | {n} falas',
   'history.corrections': '{n} correção | {n} correções',
@@ -281,12 +285,14 @@ const pt: Record<keyof typeof en, string> = {
   'settings.themeDark': 'Escuro',
   'settings.voiceBody':
     'A voz com que seu parceiro fala em {language}. Todas as vozes funcionam neste computador; o download de uma voz que ainda não está aqui é feito na primeira vez que você a escolhe.',
+  'settings.voiceDevice':
+    "Seu parceiro fala com a voz deste celular (idioma: {language}). O que você diz é reconhecido no próprio celular quando possível; caso contrário, sua voz é enviada ao reconhecimento de fala configurado nele, como o do Google.",
   'settings.voice': 'Voz',
   'settings.toDownload': ' (download de {n} MB)',
   'settings.voiceFallback': 'Até o download terminar, seu parceiro fala com a voz do próprio computador.',
   'settings.ai': 'Modelo de IA',
   'settings.aiBody':
-    'As respostas e as correções do seu parceiro de conversa são escritas por um modelo de IA, que você usa com sua própria chave de API. A chave fica guardada só neste computador e é enviada só ao provedor que você escolher.',
+    'As respostas e as correções do seu parceiro de conversa são escritas por um modelo de IA, que você usa com sua própria chave de API. A chave fica guardada só neste dispositivo e é enviada só ao provedor que você escolher.',
   'settings.current': 'Atual:',
   'settings.keyEnding': ' · chave terminada em {hint}',
   'settings.fromEnv': ' · da variável de ambiente LLM_MODEL. O que você salvar aqui passa a valer no lugar dela.',

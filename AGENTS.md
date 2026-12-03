@@ -33,6 +33,7 @@ Follow Kent Beck's Test-Driven Development and Tidy First.
     - Live LLM tests: `cd backend && uv run --env-file .env pytest -m live` sends a few real requests (marked `live`, skipped without a key). Keep them few, and assert the shape of a reply, never its wording. Never print, log, or commit the key.
     - Frontend: `cd frontend && npm test` (Vitest), and `npm run build` for the type check.
     - Desktop: `cd desktop && npm test` (Vitest), and `npx tsc --noEmit` for the type check.
+    - Android: `cd android && ./gradlew testDebugUnitTest lintDebug`, after building the frontend.
     - `.github/workflows/ci.yml` runs all of these when a pull request into `main` is opened and on every later push to it (it can also be started by hand from the Actions tab). Still run the tests locally before pushing.
 
 ## Worklog (MANDATORY for every PR)
@@ -51,6 +52,7 @@ Follow Kent Beck's Test-Driven Development and Tidy First.
     - **Backend**: FastAPI (Python) with SQLite as the database.
     - **Frontend**: Vue 3 + TypeScript + Vite, with Vue Router and Pinia. Styling uses Tailwind CSS with daisyUI as the design system; prefer daisyUI component classes and theme colors over custom CSS.
     - **Desktop**: Electron shell (`desktop/`, TypeScript) that runs the backend, which serves the built frontend.
+    - **Android**: Kotlin app (`android/`) that shows the built frontend in a WebView and runs the backend's routes through `backend/app/bridge.py` (Chaquopy), without a port. Pydantic, LiteLLM, and the speech packages cannot run there: routes import what they need of FastAPI and Pydantic from `web.py` (on Android, `plain.py` stands in; extend it when a route needs more), a new router is added to `bridge.py`, and `test_bridge.py` runs the tests of the requests over it. What only the desktop has is marked `desktop`. Speech is Android's own (`Ear.kt`, `Voice.kt`); videos are not there yet.
 - **Scope**: Runs locally for a single user. Do not add deployment, authentication, or multi-user features unless explicitly requested.
 
 ## Operational Preferences

@@ -53,6 +53,10 @@ const fr: Record<keyof typeof en, string> = {
   'downloads.of': 'Téléchargement : {name}',
   'downloads.failed': 'Un modèle vocal n’a pas pu être téléchargé',
 
+  'mic.noRecognition':
+    "La reconnaissance vocale de ce téléphone n’a pas fonctionné pour cette langue : {language}. Vérifiez votre connexion et que la langue est configurée dans la reconnaissance vocale.",
+  'speech.openSettings': "Ouvrir les réglages de voix",
+  'speech.noVoice': "Ce téléphone n’a pas de voix pour cette langue : {language}. Ajoutez-en une dans les réglages de synthèse vocale.",
   'mic.notFound': 'Aucun micro n’a été détecté. Branchez-en un et réessayez.',
   'mic.notAllowed':
     'L’accès au micro est désactivé. Autorisez-le pour cette application dans les réglages de confidentialité de votre système, puis réessayez.',
@@ -252,7 +256,7 @@ const fr: Record<keyof typeof en, string> = {
   'corrections.countIt': 'Je l’ai bien dite — la compter',
 
   'history.intro':
-    'Vos conversations, enregistrées sur cet ordinateur au fur et à mesure.',
+    'Vos conversations, enregistrées sur cet appareil au fur et à mesure.',
   'history.none': 'Pas encore de conversation. Chacune apparaît ici dès que vous y avez dit quelque chose.',
   'history.turns': '{n} prise de parole | {n} prises de parole',
   'history.corrections': '{n} correction | {n} corrections',
@@ -281,12 +285,14 @@ const fr: Record<keyof typeof en, string> = {
   'settings.themeDark': 'Sombre',
   'settings.voiceBody':
     'La voix avec laquelle votre partenaire parle en {language}. Toutes les voix fonctionnent sur cet ordinateur ; celle qui n’y est pas encore est téléchargée la première fois que vous la choisissez.',
+  'settings.voiceDevice':
+    "Votre partenaire parle avec la voix de ce téléphone (langue : {language}). Ce que vous dites est reconnu sur le téléphone quand c’est possible ; sinon, votre voix est envoyée au service de reconnaissance vocale configuré sur le téléphone, comme celui de Google.",
   'settings.voice': 'Voix',
   'settings.toDownload': ' ({n} MB à télécharger)',
   'settings.voiceFallback': 'En attendant la fin du téléchargement, votre partenaire parle avec la voix de votre ordinateur.',
   'settings.ai': 'Modèle d’IA',
   'settings.aiBody':
-    'Les réponses et les corrections de votre partenaire de conversation sont rédigées par un modèle d’IA, pour lequel vous fournissez votre propre clé API. La clé est stockée uniquement sur cet ordinateur et n’est envoyée qu’au fournisseur que vous choisissez.',
+    'Les réponses et les corrections de votre partenaire de conversation sont rédigées par un modèle d’IA, pour lequel vous fournissez votre propre clé API. La clé est stockée uniquement sur cet appareil et n’est envoyée qu’au fournisseur que vous choisissez.',
   'settings.current': 'Actuel :',
   'settings.keyEnding': ' · clé se terminant par {hint}',
   'settings.fromEnv': ' · défini par la variable d’environnement LLM_MODEL. Un enregistrement ici prend le relais.',

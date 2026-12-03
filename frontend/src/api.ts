@@ -1,8 +1,11 @@
+import { isNative, nativeFetch } from './native'
+
 // Calls the backend and returns the parsed JSON body (undefined for 204 No Content).
 // A failed request throws an Error carrying the backend's `detail` message.
 export async function api<T = void>(path: string, init?: RequestInit & { json?: unknown }): Promise<T> {
   const { json, ...rest } = init ?? {}
-  const res = await fetch(`/api${path}`, {
+  const send = isNative() ? nativeFetch : fetch
+  const res = await send(`/api${path}`, {
     ...rest,
     ...(json !== undefined && {
       headers: { 'Content-Type': 'application/json' },
