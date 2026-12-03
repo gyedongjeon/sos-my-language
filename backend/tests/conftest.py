@@ -79,6 +79,7 @@ def isolated(monkeypatch, request):
     monkeypatch.setattr(urllib.request, "urlopen", _no_network)
     monkeypatch.setattr(trafilatura, "fetch_url", _no_network)
     if PLAIN:
+        yield
         return
     monkeypatch.setattr(speech, "_kokoro", None)
     monkeypatch.setattr(speech, "_piper", {})
@@ -90,6 +91,14 @@ def isolated(monkeypatch, request):
     for download in (speech.model_download, transcribe.model_download):
         monkeypatch.setattr(download, "_thread", None)
         monkeypatch.setattr(download, "error", None)
+    yield
+    # A download a test began must end while the network is still blocked: it would go on for
+    # real, and use the database and the data folder of the tests after it.
+    for download in (speech.model_download, transcribe.model_download):
+        thread = download._thread
+        if thread:
+            thread.join(timeout=10)
+            assert not thread.is_alive(), f"The test left a download running: {download.id}"
 
 
 @pytest.fixture
