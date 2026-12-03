@@ -53,6 +53,7 @@ const ja: Record<keyof typeof en, string> = {
 
   'mic.noRecognition':
     "このスマートフォンの音声認識は{language}で動作しませんでした。接続と、音声認識に{language}が設定されているかを確認してください。",
+  'speech.openSettings': "音声の設定を開く",
   'speech.noVoice': "このスマートフォンには{language}の音声がありません。テキスト読み上げの設定で追加してください。",
   'mic.notFound': 'マイクが見つかりません。マイクを接続して、もう一度お試しください。',
   'mic.notAllowed':

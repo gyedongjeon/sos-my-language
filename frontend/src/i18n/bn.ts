@@ -55,6 +55,7 @@ const bn: Record<keyof typeof en, string> = {
 
   'mic.noRecognition':
     "এই ফোনের স্পিচ রিকগনিশন {language}-এ কাজ করেনি। সংযোগ এবং স্পিচ রিকগনিশনে {language} সেট আছে কি না দেখুন।",
+  'speech.openSettings': "কণ্ঠের সেটিংস খুলুন",
   'speech.noVoice': "এই ফোনে {language} কণ্ঠ নেই। টেক্সট-টু-স্পিচ সেটিংসে যোগ করুন।",
   'mic.notFound': 'কোনো মাইক্রোফোন পাওয়া যায়নি। একটি সংযুক্ত করে আবার চেষ্টা করুন।',
   'mic.notAllowed':

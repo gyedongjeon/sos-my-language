@@ -55,6 +55,7 @@ const fr: Record<keyof typeof en, string> = {
 
   'mic.noRecognition':
     "La reconnaissance vocale de ce téléphone n’a pas fonctionné pour cette langue : {language}. Vérifiez votre connexion et que la langue est configurée dans la reconnaissance vocale.",
+  'speech.openSettings': "Ouvrir les réglages de voix",
   'speech.noVoice': "Ce téléphone n’a pas de voix pour cette langue : {language}. Ajoutez-en une dans les réglages de synthèse vocale.",
   'mic.notFound': 'Aucun micro n’a été détecté. Branchez-en un et réessayez.',
   'mic.notAllowed':

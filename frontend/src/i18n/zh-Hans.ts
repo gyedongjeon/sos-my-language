@@ -53,6 +53,7 @@ const zhHans: Record<keyof typeof en, string> = {
 
   'mic.noRecognition':
     "这部手机的语音识别无法用于{language}。请检查网络连接，以及手机的语音识别是否已设置{language}。",
+  'speech.openSettings': "打开语音设置",
   'speech.noVoice': "这部手机没有{language}语音。请在文字转语音设置中添加。",
   'mic.notFound': '没有找到麦克风。请连接麦克风后重试。',
   'mic.notAllowed': '麦克风权限已关闭。请在系统的隐私设置中允许本应用使用麦克风，然后重试。',

@@ -53,6 +53,7 @@ const vi: Record<keyof typeof en, string> = {
 
   'mic.noRecognition':
     "Nhận dạng giọng nói của điện thoại này không hoạt động với {language}. Hãy kiểm tra kết nối và xem {language} đã được thiết lập trong nhận dạng giọng nói chưa.",
+  'speech.openSettings': "Mở cài đặt giọng nói",
   'speech.noVoice': "Điện thoại này không có giọng {language}. Hãy thêm trong phần cài đặt chuyển văn bản thành giọng nói.",
   'mic.notFound': 'Không tìm thấy micrô. Hãy kết nối micrô rồi thử lại.',
   'mic.notAllowed':

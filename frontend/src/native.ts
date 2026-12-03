@@ -68,6 +68,9 @@ export async function speakNative(text: string, locale: string): Promise<void> {
 
 export const stopSpeakingNative = (): void => void send({ silence: true })
 
+/** Opens the settings of the phone where voices are added. */
+export const openVoiceSettings = (): void => void send({ voices: true })
+
 /** Starts listening to the learner; resolves once the phone does. */
 export async function listen(locale: string): Promise<void> {
   await ask({ listen: { locale } })

@@ -6,7 +6,7 @@ import LanguagePicker from './components/LanguagePicker.vue'
 import ModelDownloads from './components/ModelDownloads.vue'
 import WordPopover from './components/WordPopover.vue'
 import { t } from './i18n'
-import { isNative } from './native'
+import { isNative, openVoiceSettings } from './native'
 import { useModelsStore } from './stores/models'
 import { useSettingsStore } from './stores/settings'
 
@@ -82,7 +82,14 @@ onMounted(async () => {
       </nav>
       <ModelDownloads />
       <div v-if="settings.error" role="alert" class="alert alert-error alert-soft mx-auto mt-4 max-w-3xl">
-        {{ settings.error }}
+        <span>{{ settings.error }}</span>
+        <button
+          v-if="isNative() && settings.error === t('speech.noVoice', { language: settings.learningName })"
+          class="btn btn-sm"
+          @click="openVoiceSettings()"
+        >
+          {{ t('speech.openSettings') }}
+        </button>
       </div>
       <div
         v-if="settings.llm && !settings.llm.model && $route.name !== 'settings'"

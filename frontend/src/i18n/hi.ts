@@ -55,6 +55,7 @@ const hi: Record<keyof typeof en, string> = {
 
   'mic.noRecognition':
     "इस फ़ोन की स्पीच रिकग्निशन {language} के लिए काम नहीं कर पाई। कनेक्शन जाँचें और देखें कि स्पीच रिकग्निशन में {language} सेट है।",
+  'speech.openSettings': "आवाज़ की सेटिंग खोलें",
   'speech.noVoice': "इस फ़ोन में {language} की आवाज़ नहीं है। टेक्स्ट-टू-स्पीच सेटिंग में जोड़ें।",
   'mic.notFound': 'कोई माइक्रोफ़ोन नहीं मिला। माइक्रोफ़ोन जोड़कर फिर कोशिश करें।',
   'mic.notAllowed':

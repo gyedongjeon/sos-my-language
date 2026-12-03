@@ -51,6 +51,7 @@ export default {
 
   'mic.noRecognition':
     "This phone's speech recognition did not work for {language}. Check your connection, and that {language} is set up in the phone's speech recognition.",
+  'speech.openSettings': "Open the voice settings",
   'speech.noVoice': "This phone has no voice for {language}. Add one in its text-to-speech settings.",
   'mic.notFound': 'No microphone was found. Connect one and try again.',
   'mic.notAllowed':

@@ -53,6 +53,7 @@ const zhHant: Record<keyof typeof en, string> = {
 
   'mic.noRecognition':
     "這支手機的語音辨識無法用於{language}。請檢查網路連線，以及手機的語音辨識是否已設定{language}。",
+  'speech.openSettings': "開啟語音設定",
   'speech.noVoice': "這支手機沒有{language}語音。請在文字轉語音設定中新增。",
   'mic.notFound': '找不到麥克風。請接上麥克風後再試一次。',
   'mic.notAllowed': '麥克風存取權已關閉。請在系統的隱私權設定中允許這個 App 使用麥克風,然後再試一次。',

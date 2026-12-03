@@ -6,6 +6,8 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.provider.Settings
+import android.speech.tts.TextToSpeech
 import android.util.Log
 import android.view.ViewGroup.LayoutParams
 import android.webkit.WebResourceRequest
@@ -120,6 +122,10 @@ class MainActivity : ComponentActivity() {
         if (message.has("heard")) {
             return ear.heard { status, text -> answer(status, JSONObject().put("text", text).toString()) }
         }
+        if (message.has("voices")) {
+            openVoices()
+            return answer(204)
+        }
         if (message.has("silence") || message.has("deaf")) {
             if (message.has("silence")) voice.stop() else ear.forget()
             return answer(204)
@@ -135,6 +141,18 @@ class MainActivity : ComponentActivity() {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) return then(true)
         asking += then
         if (asking.size == 1) askForMicrophone.launch(Manifest.permission.RECORD_AUDIO)
+    }
+
+    /** Shows where voices are added, as far as the phone has such a screen. */
+    private fun openVoices() {
+        for (action in listOf("com.android.settings.TTS_SETTINGS", TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA, Settings.ACTION_SETTINGS)) {
+            try {
+                return startActivity(Intent(action))
+            } catch (e: Exception) {
+                // Not there, or not for other apps: the next one.
+                Log.w(TAG, "$action could not be opened", e)
+            }
+        }
     }
 
     private fun goBack() {

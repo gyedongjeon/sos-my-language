@@ -55,6 +55,7 @@ const id: Record<keyof typeof en, string> = {
 
   'mic.noRecognition':
     "Pengenalan ucapan ponsel ini tidak berfungsi untuk {language}. Periksa koneksimu dan apakah {language} sudah diatur di pengenalan ucapan.",
+  'speech.openSettings': "Buka setelan suara",
   'speech.noVoice': "Ponsel ini tidak punya suara untuk {language}. Tambahkan di setelan text-to-speech.",
   'mic.notFound': 'Mikrofon tidak ditemukan. Sambungkan mikrofon, lalu coba lagi.',
   'mic.notAllowed':

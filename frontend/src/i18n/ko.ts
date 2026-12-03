@@ -53,6 +53,7 @@ const ko: Record<keyof typeof en, string> = {
 
   'mic.noRecognition':
     "이 휴대폰의 음성 인식이 {language}에서 작동하지 않았습니다. 인터넷 연결과, 휴대폰의 음성 인식에 {language}가 설정되어 있는지 확인하세요.",
+  'speech.openSettings': "음성 설정 열기",
   'speech.noVoice': "이 휴대폰에는 {language} 음성이 없습니다. 휴대폰의 텍스트 음성 변환 설정에서 추가하세요.",
   'mic.notFound': '마이크를 찾지 못했습니다. 마이크를 연결하고 다시 시도해 주세요.',
   'mic.notAllowed': '마이크 사용이 꺼져 있습니다. 시스템의 개인 정보 설정에서 이 앱의 마이크 사용을 허용한 뒤 다시 시도해 주세요.',

@@ -55,6 +55,7 @@ const tr: Record<keyof typeof en, string> = {
 
   'mic.noRecognition':
     "Bu telefonun konuşma tanıması bu dilde çalışmadı: {language}. Bağlantını ve dilin konuşma tanımada ayarlı olduğunu kontrol et.",
+  'speech.openSettings': "Ses ayarlarını aç",
   'speech.noVoice': "Bu telefonda bu dil için ses yok: {language}. Metin okuma ayarlarından ekle.",
   'mic.notFound': 'Mikrofon bulunamadı. Bir mikrofon bağlayıp tekrar dene.',
   'mic.notAllowed':
