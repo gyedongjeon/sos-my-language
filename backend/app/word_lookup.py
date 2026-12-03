@@ -25,6 +25,11 @@ class LookupRequest(BaseModel):
         return self
 
 
+class WordToSave(LookupRequest):
+    # The sentence of a saved video it is in, when it was found there.
+    line: int | None = None
+
+
 class Explained(BaseModel):
     lemma: str = Field(min_length=1)
     # Its plural or irregular forms, written short ("pl. cortices"), or "".
@@ -153,12 +158,19 @@ class SavedWord(Explained):
     word: str
     sentence: str
     saved_at: str
+    # The sentence of a video it was saved from, and where that is, while the video is still saved.
+    line: int | None = None
+    video: int | None = None
+    video_title: str | None = None
+    position: int | None = None
+    start: float | None = None
 
 
-SAVED = (
-    "id, headword, word, sentence, lemma, forms, pronunciation, phrase, part_of_speech, meaning,"
-    " translation, in_translation, saved_at"
-)
+SAVED = """
+    SELECT w.id, w.headword, w.word, w.sentence, w.lemma, w.forms, w.pronunciation, w.phrase, w.part_of_speech,
+        w.meaning, w.translation, w.in_translation, w.saved_at, w.line, l.video, v.title AS video_title, l.position, l.start
+    FROM saved_words w LEFT JOIN video_lines l ON l.id = w.line LEFT JOIN videos v ON v.id = l.video
+"""
 
 
 @router.get("/words", response_model=list[SavedWord])
@@ -166,30 +178,33 @@ def list_words() -> list[SavedWord]:
     """The words the learner saved in the language being learned, the newest first."""
     with get_connection() as conn:
         rows = conn.execute(
-            f"SELECT {SAVED} FROM saved_words WHERE target = ? ORDER BY saved_at DESC, id DESC",
+            f"{SAVED} WHERE w.target = ? ORDER BY w.saved_at DESC, w.id DESC",
             (current_language().code,),
         ).fetchall()
     return [SavedWord(**row) for row in rows]
 
 
 @router.post("/words", response_model=SavedWord, status_code=201)
-def save_word(body: LookupRequest) -> SavedWord:
+def save_word(body: WordToSave) -> SavedWord:
     """Saves a word with its sentence and what it means there; saved again from the same
-    sentence, it is kept once."""
+    sentence, it is kept once. A sentence of a video that is gone, or is not the one given, is
+    left out."""
     found = explanation(body.word, body.sentence)
     headword = found.phrase or found.lemma
     with get_connection() as conn:
         conn.execute(
             """INSERT INTO saved_words
                    (target, headword, word, sentence, lemma, forms, pronunciation, phrase, part_of_speech, meaning, translation,
-                    in_translation)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    in_translation, line)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                   (SELECT l.id FROM video_lines l JOIN videos v ON v.id = l.video
+                    WHERE l.id = ? AND v.target = ? AND l.text = ?))
                ON CONFLICT (target, word, sentence) DO UPDATE SET
                    headword = excluded.headword, lemma = excluded.lemma, forms = excluded.forms,
                    pronunciation = excluded.pronunciation,
                    phrase = excluded.phrase, part_of_speech = excluded.part_of_speech,
                    meaning = excluded.meaning, translation = excluded.translation,
-                   in_translation = excluded.in_translation""",
+                   in_translation = excluded.in_translation, line = COALESCE(excluded.line, line)""",
             (
                 current_language().code,
                 headword,
@@ -203,10 +218,13 @@ def save_word(body: LookupRequest) -> SavedWord:
                 found.meaning,
                 found.translation,
                 found.in_translation,
+                body.line,
+                current_language().code,
+                body.sentence,
             ),
         )
         row = conn.execute(
-            f"SELECT {SAVED} FROM saved_words WHERE target = ? AND word = ? AND sentence = ?",
+            f"{SAVED} WHERE w.target = ? AND w.word = ? AND w.sentence = ?",
             (current_language().code, body.word, body.sentence),
         ).fetchone()
     return SavedWord(**row)
