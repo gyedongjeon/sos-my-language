@@ -19,9 +19,10 @@ for _name in ("LLM_MODEL", "FEEDBACK_LANGUAGE", "TTS_VOICE"):
 
 import litellm  # noqa: E402
 import pytest  # noqa: E402
+import trafilatura  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
-from app import similar_videos, speech, topics, transcribe, videos  # noqa: E402
+from app import similar_videos, speech, transcribe, videos  # noqa: E402
 from app.db import choose_language, init_db  # noqa: E402
 from app.main import app  # noqa: E402
 from app.paths import DATA_DIR, FRONTEND_DIST  # noqa: E402
@@ -64,7 +65,7 @@ def isolated(monkeypatch, request):
     monkeypatch.setattr(speech, "_piper", {})
     monkeypatch.setattr(speech, "_supertonic", None)
     monkeypatch.setattr(transcribe, "_download", _no_network)
-    monkeypatch.setattr(topics.trafilatura, "fetch_url", _no_network)
+    monkeypatch.setattr(trafilatura, "fetch_url", _no_network)
     monkeypatch.setattr(videos, "_transcript", _no_network)
     monkeypatch.setattr(videos, "_about", _no_network)
     monkeypatch.setattr(similar_videos, "_search", _no_network)
