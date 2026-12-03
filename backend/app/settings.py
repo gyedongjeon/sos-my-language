@@ -3,12 +3,10 @@
 import os
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
-
 from .db import choose_language, get_connection, learning_language
 from .languages import LANGUAGES
 from .llm import LLMError, complete, llm_config
+from .web import APIRouter, BaseModel, Field, HTTPException
 
 router = APIRouter(prefix="/api")
 

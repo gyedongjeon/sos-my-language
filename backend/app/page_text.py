@@ -2,7 +2,7 @@
 
 from urllib.parse import urlsplit
 
-from fastapi import HTTPException
+from .web import HTTPException
 
 # A text shorter than this leaves too little to talk about; a longer one is cut to MAX_SOURCE.
 MIN_SOURCE = 100

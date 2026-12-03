@@ -1,11 +1,10 @@
 """A review of a finished conversation: how it went, and what to practice next."""
 
-from pydantic import BaseModel, Field
-
 from .conversation import SPEAKERS, Correction
 from .db import current_language
 from .llm import complete, parse_json_reply
 from .settings import feedback_language
+from .web import BaseModel, Field
 
 # A review is read at a glance after speaking; each of its lists is cut to this many items.
 MAX_ITEMS = 3

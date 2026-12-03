@@ -6,8 +6,8 @@ import ssl
 import urllib.request
 
 import certifi
-from fastapi import APIRouter, HTTPException, Query
-from pydantic import BaseModel, ValidationError
+
+from .web import APIRouter, BaseModel, HTTPException, Query, ValidationError
 
 router = APIRouter(prefix="/api")
 

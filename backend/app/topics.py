@@ -3,12 +3,10 @@
 import sqlite3
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Response
-from pydantic import BaseModel, Field, StringConstraints, model_validator
-
 from .db import CATEGORIES, current_language, get_connection
 from .llm import LLMError, complete, parse_json_reply
 from .page_text import MAX_SOURCE, MIN_SOURCE, page_text
+from .web import APIRouter, BaseModel, Field, HTTPException, model_validator, Response, StringConstraints
 
 router = APIRouter(prefix="/api")
 

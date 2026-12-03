@@ -2,9 +2,8 @@
 
 import os
 
-from pydantic import BaseModel, ValidationError
-
 from .db import get_connection
+from .web import BaseModel, ValidationError
 
 SETUP_HINT = "Choose a model and enter its API key on the Settings page."
 

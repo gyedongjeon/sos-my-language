@@ -5,9 +5,6 @@ from dataclasses import asdict
 
 import sqlite3
 
-from fastapi import APIRouter, HTTPException, Response
-from pydantic import BaseModel, Field, model_validator
-
 from .conversation import alike
 from .corrections import _words, keep_mistake
 from .db import current_language, get_connection
@@ -15,6 +12,7 @@ from .languages import LEVELS, Pattern
 from .llm import LLMError, complete, parse_json_reply
 from .own_language import in_own_language
 from .settings import feedback_language
+from .web import APIRouter, BaseModel, Field, HTTPException, model_validator, Response
 
 router = APIRouter(prefix="/api")
 

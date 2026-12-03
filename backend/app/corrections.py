@@ -2,11 +2,9 @@
 
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Response
-from pydantic import BaseModel, Field
-
 from .conversation import _spoken, alike
 from .db import current_language, get_connection
+from .web import APIRouter, BaseModel, Field, HTTPException, Response
 
 router = APIRouter(prefix="/api")
 

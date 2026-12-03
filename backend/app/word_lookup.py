@@ -4,13 +4,11 @@ has there, and a word that is part of a phrase (a verb in two parts, an idiom) i
 that phrase. Each explanation is kept, so a word is looked up once in each sentence. A word can
 be saved to the learner's list of words, with its sentence and what it means there."""
 
-from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field, model_validator
-
 from .db import current_language, get_connection
 from .llm import LLMError, complete, parse_json_reply
 from .own_language import in_own_language
 from .settings import feedback_language
+from .web import APIRouter, BaseModel, Field, HTTPException, model_validator
 
 router = APIRouter(prefix="/api")
 
