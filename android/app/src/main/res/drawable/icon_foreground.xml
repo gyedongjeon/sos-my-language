@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The life ring with a speech-bubble tail of desktop/assets/icon.svg; its dashes are drawn as arcs. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="1236" android:viewportHeight="1236">
+    <group android:translateX="106" android:translateY="106">
+        <path android:fillColor="#EC4A12" android:strokeColor="#EC4A12" android:strokeWidth="24" android:strokeLineJoin="round" android:pathData="M291,629L395,733L236,792Z" />
+        <path android:strokeColor="#F45A1F" android:strokeWidth="150" android:pathData="M717,512A205,205 0 1 1 307,512A205,205 0 1 1 717,512" />
+        <path android:strokeColor="#FBF8F3" android:strokeWidth="150" android:pathData="M701.4,433.6A205,205 0 0 1 701.4,590.5M590.4,701.4A205,205 0 0 1 433.5,701.4M322.6,590.4A205,205 0 0 1 322.6,433.5M433.6,322.6A205,205 0 0 1 590.5,322.6" />
+    </group>
+</vector>
