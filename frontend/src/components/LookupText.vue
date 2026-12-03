@@ -18,8 +18,8 @@ function tap(event: MouseEvent, piece: number) {
   // A sentence may be inside something that reacts to a click itself.
   event.stopPropagation()
   if (tapped.value === piece) return lookup.close()
-  const { left, top, bottom } = (event.currentTarget as HTMLElement).getBoundingClientRect()
-  void lookup.lookUp(pieces.value[piece].text, props.text, { left, top, bottom }, piece)
+  const { left, right, top, bottom } = (event.currentTarget as HTMLElement).getBoundingClientRect()
+  void lookup.lookUp(pieces.value[piece].text, props.text, { left, right, top, bottom }, piece)
 }
 
 // A finger held on a word looks it up as well: no click follows a long press.

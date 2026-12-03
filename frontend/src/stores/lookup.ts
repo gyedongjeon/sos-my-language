@@ -6,6 +6,7 @@ import type { SavedWord, WordLookup } from '../types'
 /** Where on the screen the tapped word is, to show its explanation next to it. */
 export interface Place {
   left: number
+  right: number
   top: number
   bottom: number
 }
