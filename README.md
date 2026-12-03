@@ -28,7 +28,7 @@ It brings together [SOS My English](https://github.com/gyedongjeon/sos-my-englis
 - **Study with YouTube videos**: paste a link and listen to the video one sentence at a time or straight through, with repeat, slower speeds, the text hidden or shown, and a translation into your language turned on or off. Save its text as Markdown or PDF, or print it. Say a sentence after the speaker to see which words came through, and search all your videos for a phrase to hear how it is used. Mark an expression in a sentence to turn it into a pattern of your own and practise it. Videos are tagged with a level from A1 to C2 and can be listed level by level, and a video can suggest others like it at a similar level.
 - **Your own topics**: add the situations you need (a job interview, renting a car, a call with a client) next to the built-in ones.
 - **Practise your corrections**: every fix is collected on the Corrections page, where you say the better sentence aloud until it comes out right.
-- **Tap a word, keep it**: tap a word in a correction or in your partner's lines to see what it means in that sentence, explained in your language. Save it, and it is kept on the Words page with its sentence.
+- **Tap a word, keep it**: tap a word in a correction or in your partner's lines to see what it means in that sentence, explained in your language. Save it, and it is kept on the Words page with its sentence; a word saved from a video leads back to its place in it.
 - **History**: every conversation is saved as you have it, with its corrections, so you can read it and hear it again.
 - **In your language**: corrections are explained in Korean, Japanese, Chinese, Spanish, and more, while the conversation stays in the language you practise. The pages themselves (menus, buttons, the built-in topics, what each pattern is for) are shown in your language too. Outside English and Korean they were translated by AI and have not been checked by a native speaker.
 - **Topics from what you read**: paste a link to an article or a speech, or its text, and get a topic to discuss it, with a short summary to talk from.
@@ -315,7 +315,7 @@ search asks the LLM up to seven times and takes about ten seconds.
 - The subtitles are read, and YouTube is searched, the way YouTube's own page does it, not
   through an official interface, so this can stop working when YouTube changes something. A video whose owner does
   not allow embedding cannot be played.
-- Subtitles are kept on this computer (in the Android app, on the phone); deleting a video deletes them, but not its sentences on
+- Subtitles are kept on this computer (in the Android app, on the phone); deleting a video deletes them, but not the words saved from it or its sentences on
   the Corrections page (left without a link to the video) or the log of your tries at saying
   them after it. Besides the parts sent to
   estimate a level, all of them are sent to the LLM when they have no punctuation (below) and when
