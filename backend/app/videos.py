@@ -12,8 +12,6 @@ from dataclasses import dataclass, replace
 from difflib import SequenceMatcher
 from html import unescape
 
-from fastapi import APIRouter, HTTPException, Query, Response
-from pydantic import BaseModel, Field
 from youtube_transcript_api import (
     NoTranscriptFound,
     TranscriptsDisabled,
@@ -26,6 +24,7 @@ from .corrections import Heard, _words
 from .db import current_language, get_connection
 from .languages import LEVELS
 from .llm import LLMError, complete, parse_json_reply
+from .web import APIRouter, BaseModel, Field, HTTPException, Query, Response
 
 router = APIRouter(prefix="/api")
 

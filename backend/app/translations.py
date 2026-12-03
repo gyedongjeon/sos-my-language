@@ -3,13 +3,11 @@ learner asks for them and kept, so each sentence is translated once for each lan
 
 from concurrent.futures import ThreadPoolExecutor
 
-from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
-
 from . import videos
 from .db import current_language, get_connection
 from .llm import LLMError, complete, parse_json_reply
 from .settings import feedback_language
+from .web import APIRouter, BaseModel, Field, HTTPException
 
 router = APIRouter(prefix="/api")
 
