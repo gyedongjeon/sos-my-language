@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { onBack } from '../back'
 import { useSpeech } from '../composables/useSpeech'
 import { t } from '../i18n'
 import { useLookupStore } from '../stores/lookup'
@@ -45,20 +46,20 @@ function resized() {
   width = window.innerWidth
   if (lookup.tapped) close()
 }
+let removeBack = () => {}
 onMounted(() => {
-  // The back button of the phone, in the Android app.
-  window.sosBack = () => {
+  removeBack = onBack(() => {
     if (!lookup.tapped) return false
     close()
     return true
-  }
+  })
   document.addEventListener('pointerdown', away)
   document.addEventListener('keydown', key)
   window.addEventListener('scroll', scrolled, true)
   window.addEventListener('resize', resized)
 })
 onBeforeUnmount(() => {
-  delete window.sosBack
+  removeBack()
   document.removeEventListener('pointerdown', away)
   document.removeEventListener('keydown', key)
   window.removeEventListener('scroll', scrolled, true)
