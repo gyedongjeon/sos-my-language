@@ -12,14 +12,6 @@ from dataclasses import dataclass, replace
 from difflib import SequenceMatcher
 from html import unescape
 
-from youtube_transcript_api import (
-    NoTranscriptFound,
-    TranscriptsDisabled,
-    VideoUnavailable,
-    YouTubeTranscriptApi,
-    YouTubeTranscriptApiException,
-)
-
 from .corrections import Heard, _words
 from .db import current_language, get_connection
 from .languages import LEVELS
@@ -428,6 +420,15 @@ def _line_ends(kept: list[tuple[Snippet, str]]) -> list[float]:
 def _transcript(video_id: str) -> tuple[list[Snippet], str, bool]:
     """A video's subtitles in the language being practised: the lines, their language code, and
     whether they were made automatically. Subtitles written by a person are preferred."""
+    # Imported here: it is slow to import on a phone and only needed for a new video.
+    from youtube_transcript_api import (
+        NoTranscriptFound,
+        TranscriptsDisabled,
+        VideoUnavailable,
+        YouTubeTranscriptApi,
+        YouTubeTranscriptApiException,
+    )
+
     language = current_language()
     try:
         track = YouTubeTranscriptApi().list(video_id).find_transcript(language.subtitles)

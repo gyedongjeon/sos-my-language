@@ -44,8 +44,10 @@ if PLAIN:
 else:
     from fastapi.testclient import TestClient  # noqa: E402
 
-    from app import similar_videos, speech, transcribe, videos  # noqa: E402
+    from app import speech, transcribe  # noqa: E402
     from app.main import app  # noqa: E402
+
+from app import similar_videos, videos  # noqa: E402
 
 
 def _no_network(*args, **kwargs):
@@ -84,6 +86,9 @@ def isolated(monkeypatch, request):
         monkeypatch.setattr(litellm, "completion", _no_network)
     monkeypatch.setattr(urllib.request, "urlopen", _no_network)
     monkeypatch.setattr(trafilatura, "fetch_url", _no_network)
+    monkeypatch.setattr(videos, "_transcript", _no_network)
+    monkeypatch.setattr(videos, "_about", _no_network)
+    monkeypatch.setattr(similar_videos, "_search", _no_network)
     if PLAIN:
         yield
         return
@@ -91,9 +96,6 @@ def isolated(monkeypatch, request):
     monkeypatch.setattr(speech, "_piper", {})
     monkeypatch.setattr(speech, "_supertonic", None)
     monkeypatch.setattr(transcribe, "_download", _no_network)
-    monkeypatch.setattr(videos, "_transcript", _no_network)
-    monkeypatch.setattr(videos, "_about", _no_network)
-    monkeypatch.setattr(similar_videos, "_search", _no_network)
     for download in (speech.model_download, transcribe.model_download):
         monkeypatch.setattr(download, "_thread", None)
         monkeypatch.setattr(download, "error", None)

@@ -9,11 +9,10 @@ from pathlib import Path
 
 BACKEND = Path(__file__).parent.parent
 PLAIN = {**os.environ, "SOS_MY_LANGUAGE_PLAIN": "1"}
-# What only the desktop has: pages and speech over HTTP, videos, and LiteLLM.
+# What only the desktop has: pages and speech over HTTP, and LiteLLM.
 DESKTOP_ONLY = {
-    "test_app", "test_bridge", "test_downloads", "test_isolation", "test_live_llm", "test_plain", "test_punctuation", "test_python_version",
-    "test_shadowing", "test_shadowing_mistakes", "test_similar_videos", "test_speech", "test_startup", "test_transcribe",
-    "test_video_levels", "test_video_translations", "test_videos", "test_voice_choice",
+    "test_app", "test_bridge", "test_downloads", "test_isolation", "test_live_llm", "test_plain", "test_python_version",
+    "test_speech", "test_startup", "test_transcribe", "test_voice_choice",
 }  # fmt: skip
 
 
@@ -21,8 +20,8 @@ def run(code):
     """Runs Python code in a fresh interpreter, with none of what is not built for Android."""
     missing = (
         "import sys\n"
-        "for name in ('fastapi', 'pydantic', 'pydantic_core', 'litellm', 'certifi', 'starlette', 'trafilatura', 'lxml', 'numpy',"
-        " 'faster_whisper', 'kokoro_onnx', 'piper', 'supertonic', 'youtube_transcript_api', 'yt_dlp'):\n"
+        "for name in ('fastapi', 'pydantic', 'pydantic_core', 'litellm', 'starlette', 'trafilatura', 'lxml', 'numpy',"
+        " 'faster_whisper', 'kokoro_onnx', 'piper', 'supertonic'):\n"
         "    sys.modules[name] = None\n"
         "import json\n"
         "from app import bridge, db\n"
@@ -50,8 +49,17 @@ def test_the_requests_are_answered_as_over_http():
 
 
 def test_an_address_the_app_does_not_have_is_not_found():
-    asked = "print(json.dumps([ask('GET', '/api/nothing')[0], ask('DELETE', '/api/topics')[0], ask('GET', '/api/videos')[0]]))"
+    asked = "print(json.dumps([ask('GET', '/api/nothing')[0], ask('DELETE', '/api/topics')[0], ask('GET', '/api/voices')[0]]))"
     assert run(asked) == [404, 404, 404]
+
+
+def test_the_videos_are_there():
+    assert run("print(json.dumps(ask('GET', '/api/videos')))") == [200, []]
+
+
+def test_the_app_starts_before_what_reads_and_searches_youtube_is_loaded():
+    loaded = "print(json.dumps([name for name in ('youtube_transcript_api', 'yt_dlp', 'requests') if name in sys.modules]))"
+    assert run(loaded) == []
 
 
 def test_a_request_that_cannot_be_read_is_refused():
