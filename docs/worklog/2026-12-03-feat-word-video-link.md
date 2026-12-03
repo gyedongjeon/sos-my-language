@@ -23,5 +23,5 @@ When a word is saved from a video, make it possible to go back to that video. On
 - The built pages in a headless Chrome at 411×836 and 1100×800, with the backend on a temporary data folder and without YouTube: a word saved in a video, its link on the Words page, the video opened with the sentence in sight just below it, and back to the Words page.
 - One run of that check was started on the development data (`backend/data`) by mistake. It held no words, videos, or conversations; the new column was added and the language for explanations was set to English.
 - On a phone (Android 13), updated from the version before: its 4 saved words were all there and each was linked to its video. The requester tried the links and confirmed them.
-- The larger buttons in a headless Chrome with touch and without.
-- Not checked: the larger buttons on a phone, and the database of an installed desktop app being changed.
+- The larger buttons in a headless Chrome with touch and without; the requester tried them on the phone and confirmed them.
+- Not checked: the database of an installed desktop app being changed.
