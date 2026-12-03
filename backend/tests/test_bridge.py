@@ -11,7 +11,7 @@ BACKEND = Path(__file__).parent.parent
 PLAIN = {**os.environ, "SOS_MY_LANGUAGE_PLAIN": "1"}
 # What only the desktop has: pages and speech over HTTP, videos, and LiteLLM.
 DESKTOP_ONLY = {
-    "test_app", "test_bridge", "test_downloads", "test_live_llm", "test_plain", "test_punctuation", "test_python_version",
+    "test_app", "test_bridge", "test_downloads", "test_isolation", "test_live_llm", "test_plain", "test_punctuation", "test_python_version",
     "test_shadowing", "test_shadowing_mistakes", "test_similar_videos", "test_speech", "test_startup", "test_transcribe",
     "test_video_levels", "test_video_translations", "test_videos", "test_voice_choice",
 }  # fmt: skip
