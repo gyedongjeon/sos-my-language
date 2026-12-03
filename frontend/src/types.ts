@@ -299,6 +299,12 @@ export interface SavedWord {
   translation: string
   in_translation: string
   saved_at: string
+  // The sentence of a video it was saved from, and where that is, while the video is still saved.
+  line: number | null
+  video: number | null
+  video_title: string | null
+  position: number | null
+  start: number | null
 }
 
 /** Another app of the SOS series, as the site describes it. */

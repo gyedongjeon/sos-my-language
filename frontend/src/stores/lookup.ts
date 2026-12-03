@@ -17,6 +17,8 @@ export interface Tapped {
   at: Place
   // Which of the sentence's words it is, where the same word is in it twice.
   piece?: number
+  // The sentence of a saved video it is in, when it is in one.
+  line?: number
 }
 
 // The word the learner tapped last and its explanation. One is shown at a time.
@@ -32,9 +34,9 @@ export const useLookupStore = defineStore('lookup', () => {
   // Bumped on every tap and on close, so an answer to an earlier tap is not shown.
   let request = 0
 
-  async function lookUp(word: string, sentence: string, at: Place, piece?: number) {
+  async function lookUp(word: string, sentence: string, at: Place, piece?: number, line?: number) {
     const mine = ++request
-    tapped.value = { word, sentence, at, piece }
+    tapped.value = { word, sentence, at, piece, line }
     found.value = null
     error.value = ''
     saveError.value = ''
@@ -58,7 +60,7 @@ export const useLookupStore = defineStore('lookup', () => {
     saveError.value = ''
     try {
       if (word.saved === null) {
-        const saved = await api<SavedWord>('/words', { method: 'POST', json: { word: at.word, sentence: at.sentence } })
+        const saved = await api<SavedWord>('/words', { method: 'POST', json: { word: at.word, sentence: at.sentence, line: at.line } })
         word.saved = saved.id
       } else {
         await api(`/words/${word.saved}`, { method: 'DELETE' })

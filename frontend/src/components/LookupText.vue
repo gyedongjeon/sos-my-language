@@ -6,8 +6,9 @@ import { useLookupStore } from '../stores/lookup'
 import { findWord, splitWords } from '../words'
 
 // A sentence in the language being learned whose words the learner can tap to see what they mean.
-// `mark` is a word of it shown in the accent color: the one saved from it.
-const props = defineProps<{ text: string; mark?: string }>()
+// `mark` is a word of it shown in the accent color: the one saved from it. `line` is the id of the
+// sentence when it is one of a saved video, which a word saved from it leads back to.
+const props = defineProps<{ text: string; mark?: string; line?: number }>()
 const lookup = useLookupStore()
 const pieces = computed(() => splitWords(props.text))
 const marked = computed(() => (props.mark ? findWord(pieces.value, props.mark) : -1))
@@ -19,7 +20,7 @@ function tap(event: MouseEvent, piece: number) {
   event.stopPropagation()
   if (tapped.value === piece) return lookup.close()
   const { left, right, top, bottom } = (event.currentTarget as HTMLElement).getBoundingClientRect()
-  void lookup.lookUp(pieces.value[piece].text, props.text, { left, right, top, bottom }, piece)
+  void lookup.lookUp(pieces.value[piece].text, props.text, { left, right, top, bottom }, piece, props.line)
 }
 
 // A finger held on a word looks it up as well: no click follows a long press.

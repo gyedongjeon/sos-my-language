@@ -89,7 +89,7 @@ watch(() => route.fullPath, close)
       </p>
       <div v-else-if="lookup.error" role="alert" class="explained alert alert-error alert-soft p-2">
         {{ lookup.error }}
-        <button class="btn btn-xs" @click="lookup.lookUp(lookup.tapped.word, lookup.tapped.sentence, lookup.tapped.at, lookup.tapped.piece)">
+        <button class="btn btn-xs" @click="lookup.lookUp(lookup.tapped.word, lookup.tapped.sentence, lookup.tapped.at, lookup.tapped.piece, lookup.tapped.line)">
           {{ t('common.tryAgain') }}
         </button>
       </div>

@@ -469,7 +469,7 @@ onBeforeUnmount(() => recorder.release())
               {{ clock(line.start) }}
             </button>
             <span class="flex flex-col">
-              <LookupText v-if="showText" :text="line.text" />
+              <LookupText v-if="showText" :text="line.text" :line="line.id" />
               <span v-else class="italic text-base-content/40">{{ t('video.sentenceN', { n: i + 1 }) }}</span>
               <span
                 v-if="videos.showTranslation && videos.translatedFor === video.id && videos.translations[line.id]"
