@@ -3,7 +3,7 @@
 The Android app opens no port, which any other app of the phone could reach: its pages hand their
 requests to the app, which calls `handle`. The routes are those of the desktop, on `plain.py`.
 What needs packages that are not built for Android is left out: the app hears and speaks with
-Android itself, and videos are not there yet.
+Android itself.
 """
 
 import json
@@ -15,7 +15,20 @@ from urllib.parse import parse_qs, unquote, urlsplit
 # Before the routes are imported (`web.py`).
 os.environ["SOS_MY_LANGUAGE_PLAIN"] = "1"
 
-from . import corrections, history, llm, other_apps, patterns, providers, settings, topics, word_lookup  # noqa: E402
+from . import (  # noqa: E402
+    corrections,
+    history,
+    llm,
+    other_apps,
+    patterns,
+    providers,
+    settings,
+    similar_videos,
+    topics,
+    translations,
+    videos,
+    word_lookup,
+)
 from .plain import APIRouter, HTTPException, ValidationError  # noqa: E402
 
 JSON = {"Content-Type": "application/json"}
@@ -39,7 +52,10 @@ ROUTES = [
         other_apps.router,
         patterns.router,
         settings.router,
+        similar_videos.router,
         topics.router,
+        translations.router,
+        videos.router,
         word_lookup.router,
     )
     for route in router.routes

@@ -36,6 +36,7 @@ const vi: Record<keyof typeof en, string> = {
   'nav.words': 'Từ vựng',
   'nav.history': 'Lịch sử',
   'nav.settings': 'Cài đặt',
+  'nav.menu': 'Menu',
   'nav.practise': 'Ngôn ngữ luyện tập',
   'app.needModel': 'Hãy thêm mô hình AI và khóa API để người đối thoại có thể trả lời và sửa {language} cho bạn.',
   'app.openSettings': 'Mở Cài đặt',
@@ -161,7 +162,7 @@ const vi: Record<keyof typeof en, string> = {
   'videos.add': 'Thêm video',
   'videos.getting': 'Đang lấy phụ đề…',
   'videos.note':
-    'Video được phát bằng trình phát của chính YouTube và không được tải về. Phụ đề chỉ được lưu trên máy tính này.',
+    'Video được phát bằng trình phát của chính YouTube và không được tải về. Phụ đề chỉ được lưu trên thiết bị này.',
   'videos.find': 'Tìm một từ hoặc cụm từ trong các video của bạn',
   'videos.search': 'Tìm kiếm',
   'videos.results': 'Kết quả tìm kiếm',

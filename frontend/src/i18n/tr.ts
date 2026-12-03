@@ -37,6 +37,7 @@ const tr: Record<keyof typeof en, string> = {
   'nav.words': 'Kelimeler',
   'nav.history': 'Geçmiş',
   'nav.settings': 'Ayarlar',
+  'nav.menu': 'Menü',
   'nav.practise': 'Pratik yapılacak dil',
   'app.needModel':
     'Sohbet partnerinin yanıt verebilmesi ve {language} konuşurken yaptığın hataları düzeltebilmesi için bir yapay zekâ modeli ve API anahtarı ekle.',
@@ -163,7 +164,7 @@ const tr: Record<keyof typeof en, string> = {
   'videos.add': 'Videoyu ekle',
   'videos.getting': 'Altyazılar alınıyor…',
   'videos.note':
-    'Video YouTube’un kendi oynatıcısıyla oynatılır ve indirilmez. Altyazıları yalnızca bu bilgisayara kaydedilir.',
+    'Video YouTube’un kendi oynatıcısıyla oynatılır ve indirilmez. Altyazıları yalnızca bu cihaza kaydedilir.',
   'videos.find': 'Videolarında bir kelime ya da ifade ara',
   'videos.search': 'Ara',
   'videos.results': 'Arama sonuçları',

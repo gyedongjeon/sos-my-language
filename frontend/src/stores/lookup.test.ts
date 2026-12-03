@@ -16,7 +16,7 @@ const CORTEX: WordLookup = {
   saved: null,
 }
 const SENTENCE = 'It involves all four lobes of the cortex.'
-const AT = { left: 10, top: 20, bottom: 40 }
+const AT = { left: 10, right: 60, top: 20, bottom: 40 }
 
 beforeEach(() => setActivePinia(createPinia()))
 afterEach(() => vi.unstubAllGlobals())

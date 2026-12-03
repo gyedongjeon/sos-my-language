@@ -38,6 +38,7 @@ const hi: Record<keyof typeof en, string> = {
   'nav.words': 'शब्द',
   'nav.history': 'इतिहास',
   'nav.settings': 'सेटिंग्स',
+  'nav.menu': 'मेन्यू',
   'nav.practise': 'अभ्यास की भाषा',
   'app.needModel': 'AI मॉडल और API key जोड़ें, ताकि आपका पार्टनर जवाब दे सके और आपकी {language} सुधार सके।',
   'app.openSettings': 'सेटिंग्स खोलें',
@@ -163,7 +164,7 @@ const hi: Record<keyof typeof en, string> = {
   'videos.add': 'वीडियो जोड़ें',
   'videos.getting': 'सबटाइटल लाए जा रहे हैं…',
   'videos.note':
-    'वीडियो YouTube के अपने प्लेयर में चलता है और डाउनलोड नहीं होता। उसके सबटाइटल सिर्फ़ इसी कंप्यूटर पर सेव होते हैं।',
+    'वीडियो YouTube के अपने प्लेयर में चलता है और डाउनलोड नहीं होता। उसके सबटाइटल सिर्फ़ इसी डिवाइस पर सेव होते हैं।',
   'videos.find': 'अपने वीडियो में कोई शब्द या वाक्यांश खोजें',
   'videos.search': 'खोजें',
   'videos.results': 'खोज के नतीजे',

@@ -38,6 +38,7 @@ const ru: Record<keyof typeof en, string> = {
   'nav.words': 'Слова',
   'nav.history': 'История',
   'nav.settings': 'Настройки',
+  'nav.menu': 'Меню',
   'nav.practise': 'Язык для практики',
   'app.needModel': 'Добавьте модель ИИ и API-ключ, чтобы собеседник мог отвечать и исправлять ваш {language}.',
   'app.openSettings': 'Открыть настройки',
@@ -163,7 +164,7 @@ const ru: Record<keyof typeof en, string> = {
   'videos.add': 'Добавить видео',
   'videos.getting': 'Получаем субтитры…',
   'videos.note':
-    'Видео воспроизводится в плеере самого YouTube и не скачивается. Его субтитры сохраняются только на этом компьютере.',
+    'Видео воспроизводится в плеере самого YouTube и не скачивается. Его субтитры сохраняются только на этом устройстве.',
   'videos.find': 'Найти слово или фразу в своих видео',
   'videos.search': 'Найти',
   'videos.results': 'Результаты поиска',

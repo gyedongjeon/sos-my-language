@@ -28,6 +28,12 @@ import trafilatura  # noqa: E402
 from app.db import choose_language, init_db  # noqa: E402
 from app.paths import DATA_DIR, FRONTEND_DIST  # noqa: E402
 
+# Every test empties these. They are others when the app was imported before the lines above,
+# for example by a pytest plugin: a developer's own data would be removed.
+for _folder in (DATA_DIR, FRONTEND_DIST):
+    if not _folder.is_relative_to(_ROOT):
+        pytest.exit(f"{_folder} is not a folder of the tests; was the app imported before conftest.py?", returncode=1)
+
 # Whether the tests run over the bridge, as on Android (started by `test_bridge.py`).
 PLAIN = bool(os.environ.get("SOS_MY_LANGUAGE_PLAIN"))
 if PLAIN:
@@ -38,8 +44,10 @@ if PLAIN:
 else:
     from fastapi.testclient import TestClient  # noqa: E402
 
-    from app import similar_videos, speech, transcribe, videos  # noqa: E402
+    from app import speech, transcribe  # noqa: E402
     from app.main import app  # noqa: E402
+
+from app import similar_videos, videos  # noqa: E402
 
 
 def _no_network(*args, **kwargs):
@@ -78,6 +86,9 @@ def isolated(monkeypatch, request):
         monkeypatch.setattr(litellm, "completion", _no_network)
     monkeypatch.setattr(urllib.request, "urlopen", _no_network)
     monkeypatch.setattr(trafilatura, "fetch_url", _no_network)
+    monkeypatch.setattr(videos, "_transcript", _no_network)
+    monkeypatch.setattr(videos, "_about", _no_network)
+    monkeypatch.setattr(similar_videos, "_search", _no_network)
     if PLAIN:
         yield
         return
@@ -85,9 +96,6 @@ def isolated(monkeypatch, request):
     monkeypatch.setattr(speech, "_piper", {})
     monkeypatch.setattr(speech, "_supertonic", None)
     monkeypatch.setattr(transcribe, "_download", _no_network)
-    monkeypatch.setattr(videos, "_transcript", _no_network)
-    monkeypatch.setattr(videos, "_about", _no_network)
-    monkeypatch.setattr(similar_videos, "_search", _no_network)
     for download in (speech.model_download, transcribe.model_download):
         monkeypatch.setattr(download, "_thread", None)
         monkeypatch.setattr(download, "error", None)

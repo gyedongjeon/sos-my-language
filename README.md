@@ -82,7 +82,8 @@ The Android app runs on the phone alone, without a computer, and differs from th
   are downloaded. Speech is recognized on the phone where it can be; where the phone has no
   recognition of its own for the language, **your voice is sent to the service set up on it, such
   as Google's**. Which languages work depends on the phone. There is no clarity score or pace.
-- Videos, and topics from a link, are not there yet; a topic can be made from pasted text.
+- A topic cannot be made from a link yet, only from pasted text, and the sentences of a video cannot be
+  saved to a file or printed.
 - The AI model is one of Google Gemini, Anthropic Claude, OpenAI, or OpenRouter, as LiteLLM does
   not run on Android.
 - It does not look for new versions: install a newer `.apk` over it, and your data is kept. Its
@@ -314,7 +315,7 @@ search asks the LLM up to seven times and takes about ten seconds.
 - The subtitles are read, and YouTube is searched, the way YouTube's own page does it, not
   through an official interface, so this can stop working when YouTube changes something. A video whose owner does
   not allow embedding cannot be played.
-- Subtitles are kept on this computer; deleting a video deletes them, but not its sentences on
+- Subtitles are kept on this computer (in the Android app, on the phone); deleting a video deletes them, but not its sentences on
   the Corrections page (left without a link to the video) or the log of your tries at saying
   them after it. Besides the parts sent to
   estimate a level, all of them are sent to the LLM when they have no punctuation (below) and when
@@ -506,7 +507,7 @@ built-in text that comes from the backend.
 - `backend/` — FastAPI app; `app/languages/` holds what is specific to each language taught. Everything it stores lives in `backend/data/` (git-ignored): the SQLite file `app.db` (topics, conversations, and settings, for every language), the `whisper/` speech-recognition models, and the `tts/` voices and cache.
 - `frontend/` — Vue 3 app; `src/i18n/` holds the texts of the pages in each language they are written in; `/api` requests are proxied to the backend by Vite. Once built (`npm run build`), the backend serves it too, so http://127.0.0.1:8000 alone runs the whole app.
 - `desktop/` — Electron shell that starts the backend and shows the app in a window.
-- `android/` — Android app (Kotlin): a WebView shows the built frontend, and Python in the app (Chaquopy) runs the backend's routes through `backend/app/bridge.py`, without FastAPI and without a port.
+- `android/` — Android app (Kotlin): a WebView shows the built frontend, and Python in the app (Chaquopy) runs the backend's routes through `backend/app/bridge.py`, without FastAPI and without a port. The packages it adds are installed from PyPI by the build, in the versions of `backend/uv.lock`.
 
 Built with FastAPI and SQLite (backend), Vue 3, TypeScript, Vite, Pinia, and Tailwind CSS + daisyUI
 (frontend), and Electron (desktop).

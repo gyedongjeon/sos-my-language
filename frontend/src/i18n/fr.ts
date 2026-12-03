@@ -37,6 +37,7 @@ const fr: Record<keyof typeof en, string> = {
   'nav.words': 'Mots',
   'nav.history': 'Historique',
   'nav.settings': 'Paramètres',
+  'nav.menu': 'Menu',
   'nav.practise': 'Langue à pratiquer',
   'app.needModel':
     'Ajoutez un modèle d’IA et une clé API pour que votre partenaire de conversation puisse vous répondre et corriger ce que vous dites en {language}.',
@@ -163,7 +164,7 @@ const fr: Record<keyof typeof en, string> = {
   'videos.add': 'Ajouter la vidéo',
   'videos.getting': 'Récupération des sous-titres…',
   'videos.note':
-    'La vidéo est lue par le lecteur de YouTube et n’est pas téléchargée. Ses sous-titres sont enregistrés sur cet ordinateur uniquement.',
+    'La vidéo est lue par le lecteur de YouTube et n’est pas téléchargée. Ses sous-titres sont enregistrés sur cet appareil uniquement.',
   'videos.find': 'Chercher un mot ou une expression dans vos vidéos',
   'videos.search': 'Rechercher',
   'videos.results': 'Résultats de la recherche',

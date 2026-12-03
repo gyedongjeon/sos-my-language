@@ -9,9 +9,6 @@ from app.llm import LLMError
 from app.languages.english import ENGLISH
 from app.videos import Snippet
 
-# Made from the sentences of videos.
-pytestmark = pytest.mark.desktop
-
 SENTENCE = "This is the closest I've ever gotten to a college graduation."
 WRITTEN = {"pattern": "the closest I've ever + past participle + to …", "use": "Saying how near you came to something"}
 

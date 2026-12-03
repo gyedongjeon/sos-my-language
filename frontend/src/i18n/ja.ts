@@ -36,6 +36,7 @@ const ja: Record<keyof typeof en, string> = {
   'nav.words': '単語帳',
   'nav.history': '履歴',
   'nav.settings': '設定',
+  'nav.menu': 'メニュー',
   'nav.practise': '練習する言語',
   'app.needModel': 'AIモデルとAPIキーを追加すると、会話の相手が返事をして、{language}を直してくれます。',
   'app.openSettings': '設定を開く',
@@ -161,7 +162,7 @@ const ja: Record<keyof typeof en, string> = {
   'videos.add': '動画を追加',
   'videos.getting': '字幕を取得中…',
   'videos.note':
-    '動画は YouTube のプレーヤーで再生され、ダウンロードはされません。字幕はこのコンピューターにだけ保存されます。',
+    '動画は YouTube のプレーヤーで再生され、ダウンロードはされません。字幕はこのデバイスにだけ保存されます。',
   'videos.find': '自分の動画から単語や表現を探す',
   'videos.search': '検索',
   'videos.results': '検索結果',

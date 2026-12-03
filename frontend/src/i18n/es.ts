@@ -37,6 +37,7 @@ const es: Record<keyof typeof en, string> = {
   'nav.words': 'Palabras',
   'nav.history': 'Historial',
   'nav.settings': 'Configuración',
+  'nav.menu': 'Menú',
   'nav.practise': 'Idioma que practicas',
   'app.needModel':
     'Añade un modelo de IA y una clave de API para que tu interlocutor pueda responderte y corregir lo que dices en {language}.',
@@ -163,7 +164,7 @@ const es: Record<keyof typeof en, string> = {
   'videos.add': 'Añadir el video',
   'videos.getting': 'Obteniendo los subtítulos…',
   'videos.note':
-    'El video se reproduce con el reproductor de YouTube y no se descarga. Sus subtítulos se guardan solo en este equipo.',
+    'El video se reproduce con el reproductor de YouTube y no se descarga. Sus subtítulos se guardan solo en este dispositivo.',
   'videos.find': 'Busca una palabra o expresión en tus videos',
   'videos.search': 'Buscar',
   'videos.results': 'Resultados de la búsqueda',

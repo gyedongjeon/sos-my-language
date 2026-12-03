@@ -37,6 +37,7 @@ const th: Record<keyof typeof en, string> = {
   'nav.words': 'คำศัพท์',
   'nav.history': 'ประวัติ',
   'nav.settings': 'การตั้งค่า',
+  'nav.menu': 'เมนู',
   'nav.practise': 'ภาษาที่จะฝึก',
   'app.needModel': 'เพิ่มโมเดล AI และคีย์ API เพื่อให้คู่สนทนาตอบและช่วยแก้{language}ของคุณได้',
   'app.openSettings': 'เปิดการตั้งค่า',
@@ -161,7 +162,7 @@ const th: Record<keyof typeof en, string> = {
   'videos.add': 'เพิ่มวิดีโอ',
   'videos.getting': 'กำลังดึงคำบรรยาย…',
   'videos.note':
-    'วิดีโอเล่นผ่านโปรแกรมเล่นของ YouTube เองและไม่ถูกดาวน์โหลด ส่วนคำบรรยายจะบันทึกไว้ในคอมพิวเตอร์เครื่องนี้เท่านั้น',
+    'วิดีโอเล่นผ่านโปรแกรมเล่นของ YouTube เองและไม่ถูกดาวน์โหลด ส่วนคำบรรยายจะบันทึกไว้ในอุปกรณ์เครื่องนี้เท่านั้น',
   'videos.find': 'ค้นหาคำหรือวลีในวิดีโอของคุณ',
   'videos.search': 'ค้นหา',
   'videos.results': 'ผลการค้นหา',

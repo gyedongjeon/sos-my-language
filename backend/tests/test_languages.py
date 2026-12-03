@@ -8,6 +8,7 @@ from collections import Counter
 
 import numpy as np
 import pytest
+import youtube_transcript_api
 
 from app import conversation, patterns, speech, topics, transcribe, videos
 from app.db import SEED_TOPICS, choose_language, current_language, get_connection, init_db
@@ -222,7 +223,6 @@ def youtube(monkeypatch):
 URL = "https://www.youtube.com/watch?v=UF8uR6Z6KLc"
 
 
-@pytest.mark.desktop
 def test_a_video_belongs_to_the_language_it_was_saved_for(client, youtube, german):
     saved = client.post("/api/videos", json={"url": URL}).json()
     assert [video["id"] for video in client.get("/api/videos").json()] == [saved["id"]]
@@ -243,15 +243,15 @@ videos_transcript = videos._transcript
 def test_a_video_without_subtitles_in_the_language_practised_says_so(german):
     class NoTracks:
         def list(self, video_id):
-            raise videos.NoTranscriptFound(video_id, ["de"], [])
+            raise youtube_transcript_api.NoTranscriptFound(video_id, ["de"], [])
 
-    videos.YouTubeTranscriptApi, kept = NoTracks, videos.YouTubeTranscriptApi
+    youtube_transcript_api.YouTubeTranscriptApi, kept = NoTracks, youtube_transcript_api.YouTubeTranscriptApi
     try:
         with pytest.raises(videos.NoSubtitles, match="no German subtitles"):
             # conftest replaces `_transcript` for every test; this is the function itself.
             videos_transcript("UF8uR6Z6KLc")
     finally:
-        videos.YouTubeTranscriptApi = kept
+        youtube_transcript_api.YouTubeTranscriptApi = kept
 
 
 def test_the_search_of_saved_sentences_ignores_the_case_of_umlauts(client, youtube, german):
@@ -513,7 +513,6 @@ def test_a_pattern_answer_said_with_other_spaces_is_right_without_asking_the_mod
     assert response.status_code == 200 and response.json()["correct"] is True
 
 
-@pytest.mark.desktop
 def test_a_korean_video_sentence_is_shadowed_whatever_the_spaces(client, korean, monkeypatch):
     monkeypatch.setattr(videos, "_transcript", lambda video_id: ([Snippet(0.0, 3.0, "지금 몇 시예요? 저는 학생이에요.")], "ko", False))
     monkeypatch.setattr(videos, "_about", lambda video_id: ("A talk", "A channel"))

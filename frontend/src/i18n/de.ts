@@ -36,6 +36,7 @@ const de: Record<keyof typeof en, string> = {
   'nav.words': 'Wörter',
   'nav.history': 'Verlauf',
   'nav.settings': 'Einstellungen',
+  'nav.menu': 'Menü',
   'nav.practise': 'Sprache, die du übst',
   'app.needModel':
     'Füge ein KI-Modell und einen API-Schlüssel hinzu, damit dein Gesprächspartner antworten und verbessern kann, was du auf {language} sagst.',
@@ -165,7 +166,7 @@ const de: Record<keyof typeof en, string> = {
   'videos.add': 'Video hinzufügen',
   'videos.getting': 'Untertitel werden geladen…',
   'videos.note':
-    'Das Video läuft im Player von YouTube und wird nicht heruntergeladen. Die Untertitel werden nur auf diesem Computer gespeichert.',
+    'Das Video läuft im Player von YouTube und wird nicht heruntergeladen. Die Untertitel werden nur auf diesem Gerät gespeichert.',
   'videos.find': 'Wort oder Ausdruck in deinen Videos suchen',
   'videos.search': 'Suchen',
   'videos.results': 'Suchergebnisse',

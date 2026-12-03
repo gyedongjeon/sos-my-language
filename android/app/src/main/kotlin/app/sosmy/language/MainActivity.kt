@@ -54,6 +54,8 @@ class MainActivity : ComponentActivity() {
         web = WebView(this)
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
+        // A sentence of a video is played by the pages' own buttons, outside of YouTube's player.
+        web.settings.mediaPlaybackRequiresUserGesture = false
         web.settings.allowFileAccess = false
         web.settings.allowContentAccess = false
         web.webViewClient = Client()
@@ -87,10 +89,16 @@ class MainActivity : ComponentActivity() {
         web.loadUrl("${Pages.ORIGIN}/")
     }
 
+    override fun onStart() {
+        super.onStart()
+        web.onResume()
+    }
+
     override fun onStop() {
-        // Nothing is heard or said while the app is not on the screen.
+        // Nothing is heard, said, or played while the app is not on the screen.
         ear.forget()
         voice.stop()
+        web.onPause()
         super.onStop()
     }
 

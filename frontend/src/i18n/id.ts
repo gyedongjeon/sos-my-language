@@ -37,6 +37,7 @@ const id: Record<keyof typeof en, string> = {
   'nav.words': 'Kata',
   'nav.history': 'Riwayat',
   'nav.settings': 'Pengaturan',
+  'nav.menu': 'Menu',
   'nav.practise': 'Bahasa yang dilatih',
   'app.needModel':
     'Tambahkan model AI dan kunci API supaya lawan bicaramu bisa membalas dan mengoreksi kalimatmu dalam {language}.',
@@ -163,7 +164,7 @@ const id: Record<keyof typeof en, string> = {
   'videos.add': 'Tambah video',
   'videos.getting': 'Mengambil subtitel…',
   'videos.note':
-    'Video diputar dengan pemutar YouTube sendiri dan tidak diunduh. Subtitelnya hanya disimpan di komputer ini.',
+    'Video diputar dengan pemutar YouTube sendiri dan tidak diunduh. Subtitelnya hanya disimpan di perangkat ini.',
   'videos.find': 'Cari kata atau frasa di video-videomu',
   'videos.search': 'Cari',
   'videos.results': 'Hasil pencarian',

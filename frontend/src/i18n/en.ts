@@ -34,6 +34,7 @@ export default {
   'nav.words': 'Words',
   'nav.history': 'History',
   'nav.settings': 'Settings',
+  'nav.menu': 'Menu',
   'nav.practise': 'Language to practise',
   'app.needModel': 'Add an AI model and API key so your conversation partner can reply and correct your {language}.',
   'app.openSettings': 'Open Settings',
@@ -159,7 +160,7 @@ export default {
   'videos.add': 'Add the video',
   'videos.getting': 'Getting the subtitles…',
   'videos.note':
-    "The video is played by YouTube's own player and is not downloaded. Its subtitles are saved on this computer only.",
+    "The video is played by YouTube's own player and is not downloaded. Its subtitles are saved on this device only.",
   'videos.find': 'Find a word or phrase in your videos',
   'videos.search': 'Search',
   'videos.results': 'Search results',
