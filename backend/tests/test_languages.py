@@ -71,6 +71,7 @@ def test_no_language_is_chosen_on_the_first_start(client):
     assert all(language["locale"] and language["sample"] for language in listed)
 
 
+@pytest.mark.desktop
 def test_nothing_is_downloaded_before_a_language_is_chosen(client, monkeypatch):
     choose_language(None)
     started = []
@@ -221,6 +222,7 @@ def youtube(monkeypatch):
 URL = "https://www.youtube.com/watch?v=UF8uR6Z6KLc"
 
 
+@pytest.mark.desktop
 def test_a_video_belongs_to_the_language_it_was_saved_for(client, youtube, german):
     saved = client.post("/api/videos", json={"url": URL}).json()
     assert [video["id"] for video in client.get("/api/videos").json()] == [saved["id"]]
@@ -398,6 +400,7 @@ def piper(monkeypatch):
     return FakePiperVoice
 
 
+@pytest.mark.desktop
 def test_german_lines_are_read_by_a_german_voice(client, piper, german):
     put_voice("de_DE-thorsten-high")
     response = client.post("/api/speech", json={"text": "Wie war dein Wochenende?"})
@@ -405,6 +408,7 @@ def test_german_lines_are_read_by_a_german_voice(client, piper, german):
     assert piper.calls == ["de_DE-thorsten-high: Wie war dein Wochenende?"]
 
 
+@pytest.mark.desktop
 def test_each_language_lists_its_own_voices_and_says_which_are_downloaded(client, german):
     put_voice("de_DE-kerstin-low")
     listed = client.get("/api/voices").json()
@@ -414,6 +418,7 @@ def test_each_language_lists_its_own_voices_and_says_which_are_downloaded(client
     assert all(voice["size"] > 0 for voice in listed)
 
 
+@pytest.mark.desktop
 def test_a_voice_is_chosen_for_one_language_only(client, piper):
     client.put("/api/voice", json={"voice": "bm_george"})
     choose(client, "de")
@@ -426,6 +431,7 @@ def test_a_voice_is_chosen_for_one_language_only(client, piper):
     assert speech.current_voice() == "bm_george"
 
 
+@pytest.mark.desktop
 def test_choosing_a_voice_starts_its_download_with_its_size(client, german, monkeypatch):
     fetched = []
     monkeypatch.setattr(speech, "_download_models", lambda: fetched.append(speech.current_voice()))
@@ -451,6 +457,7 @@ def test_a_piper_voice_is_downloaded_from_its_folder_of_the_collection(german, m
     assert sorted(path.name for path in speech.TTS_DIR.iterdir()) == ["de_DE-thorsten-high.onnx", "de_DE-thorsten-high.onnx.json"]
 
 
+@pytest.mark.desktop
 def test_the_voice_of_one_language_is_there_while_that_of_another_is_missing(client, german):
     for name in speech.KOKORO_FILES:
         speech.TTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -506,6 +513,7 @@ def test_a_pattern_answer_said_with_other_spaces_is_right_without_asking_the_mod
     assert response.status_code == 200 and response.json()["correct"] is True
 
 
+@pytest.mark.desktop
 def test_a_korean_video_sentence_is_shadowed_whatever_the_spaces(client, korean, monkeypatch):
     monkeypatch.setattr(videos, "_transcript", lambda video_id: ([Snippet(0.0, 3.0, "지금 몇 시예요? 저는 학생이에요.")], "ko", False))
     monkeypatch.setattr(videos, "_about", lambda video_id: ("A talk", "A channel"))
@@ -543,6 +551,7 @@ def supertonic(monkeypatch):
     return FakeSupertonic
 
 
+@pytest.mark.desktop
 def test_korean_lines_are_read_by_a_supertonic_voice(client, supertonic, korean):
     put_voice("F1")
     response = client.post("/api/speech", json={"text": "주말 잘 보냈어요?"})
@@ -597,6 +606,7 @@ def test_a_russian_abbreviation_does_not_end_a_sentence(russian):
     assert [line.text for line in sentences(said)] == ["Мы обсудили всё, т.е. планы и бюджет.", "Ул. Ленина рядом.", "Спасибо."]
 
 
+@pytest.mark.desktop
 def test_russian_lines_are_read_by_a_russian_piper_voice(client, piper, russian):
     put_voice("ru_RU-irina-medium")
     response = client.post("/api/speech", json={"text": "Как прошли выходные?"})
@@ -655,6 +665,7 @@ def test_a_spanish_abbreviation_does_not_end_a_sentence(spanish):
     ]
 
 
+@pytest.mark.desktop
 def test_spanish_lines_are_read_by_a_spanish_piper_voice(client, piper, spanish):
     put_voice("es_MX-claude-high")
     response = client.post("/api/speech", json={"text": "¿Qué tal el fin de semana?"})

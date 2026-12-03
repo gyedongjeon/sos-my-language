@@ -3,6 +3,7 @@
 import os
 from typing import Literal
 
+from . import llm
 from .db import choose_language, get_connection, learning_language
 from .languages import LANGUAGES
 from .llm import LLMError, complete, llm_config
@@ -125,9 +126,12 @@ def get_llm_settings() -> LLMSettings:
 
 @router.put("/settings/llm", response_model=LLMSettings)
 def save_llm_settings(body: LLMSettingsUpdate) -> LLMSettings:
+    provider = body.model.split("/")[0]
+    if llm.providers is not None and provider not in llm.providers:
+        raise HTTPException(status_code=422, detail=f"The provider {provider} cannot be used on this device.")
     key = body.api_key.strip()
     previous = _get("llm_model") or ""
-    same_provider = previous.split("/")[0] == body.model.split("/")[0]
+    same_provider = previous.split("/")[0] == provider
     # A saved key belongs to one provider, so it is kept only while the provider stays the same.
     if not key and not (same_provider and _get("llm_api_key")):
         raise HTTPException(status_code=422, detail="Enter the API key for this provider.")

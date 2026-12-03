@@ -3,7 +3,10 @@
 import os
 import shutil
 import tempfile
+import urllib.request
+from json import dumps
 from pathlib import Path
+from urllib.parse import urlencode
 
 # The app reads these when it is imported, so they are set before any `app` import.
 _ROOT = Path(tempfile.mkdtemp(prefix="sos-my-language-tests-"))
@@ -17,15 +20,26 @@ LIVE_MODEL = os.environ.get("LLM_MODEL", "").strip() or "gemini/gemini-3.1-flash
 for _name in ("LLM_MODEL", "FEEDBACK_LANGUAGE", "TTS_VOICE"):
     os.environ.pop(_name, None)
 
+import httpx  # noqa: E402
 import litellm  # noqa: E402
 import pytest  # noqa: E402
 import trafilatura  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
 
-from app import similar_videos, speech, transcribe, videos  # noqa: E402
 from app.db import choose_language, init_db  # noqa: E402
-from app.main import app  # noqa: E402
 from app.paths import DATA_DIR, FRONTEND_DIST  # noqa: E402
+
+# Whether the tests run over the bridge, as on Android (started by `test_bridge.py`).
+PLAIN = bool(os.environ.get("SOS_MY_LANGUAGE_PLAIN"))
+if PLAIN:
+    from app import bridge, llm, via_litellm  # noqa: E402
+
+    # The tests of the model's answers are the same; only what carries them differs.
+    llm.send, llm.providers = via_litellm.send, None
+else:
+    from fastapi.testclient import TestClient  # noqa: E402
+
+    from app import similar_videos, speech, transcribe, videos  # noqa: E402
+    from app.main import app  # noqa: E402
 
 
 def _no_network(*args, **kwargs):
@@ -45,6 +59,8 @@ KEY_VARIABLES = {
 def isolated(monkeypatch, request):
     """A fresh database and data folder, with English chosen as the language to practise, and
     with the LLM and downloads blocked unless mocked."""
+    if PLAIN and request.node.get_closest_marker("desktop"):
+        pytest.skip("Only the desktop app has this.")
     # Not ignoring errors: a file that cannot be removed (on Windows, one that is still open)
     # would quietly carry one test's data into the next.
     if DATA_DIR.exists():
@@ -60,12 +76,14 @@ def isolated(monkeypatch, request):
         monkeypatch.setenv("LLM_MODEL", LIVE_MODEL)
     else:
         monkeypatch.setattr(litellm, "completion", _no_network)
-    monkeypatch.setattr(speech.urllib.request, "urlopen", _no_network)
+    monkeypatch.setattr(urllib.request, "urlopen", _no_network)
+    monkeypatch.setattr(trafilatura, "fetch_url", _no_network)
+    if PLAIN:
+        return
     monkeypatch.setattr(speech, "_kokoro", None)
     monkeypatch.setattr(speech, "_piper", {})
     monkeypatch.setattr(speech, "_supertonic", None)
     monkeypatch.setattr(transcribe, "_download", _no_network)
-    monkeypatch.setattr(trafilatura, "fetch_url", _no_network)
     monkeypatch.setattr(videos, "_transcript", _no_network)
     monkeypatch.setattr(videos, "_about", _no_network)
     monkeypatch.setattr(similar_videos, "_search", _no_network)
@@ -98,7 +116,31 @@ def spanish():
     choose_language("es")
 
 
+class BridgeClient:
+    """Makes the requests of the tests over the bridge, as the Android app does."""
+
+    def request(self, method, path, json=None, params=None):
+        address = path + ("?" + urlencode(params) if params else "")
+        answer = bridge.handle(method, address, None if json is None else dumps(json))
+        return httpx.Response(answer.status, content=answer.body, headers=answer.headers)
+
+    def get(self, path, **kwargs):
+        return self.request("GET", path, **kwargs)
+
+    def post(self, path, **kwargs):
+        return self.request("POST", path, **kwargs)
+
+    def put(self, path, **kwargs):
+        return self.request("PUT", path, **kwargs)
+
+    def delete(self, path, **kwargs):
+        return self.request("DELETE", path, **kwargs)
+
+
 @pytest.fixture
 def client():
+    if PLAIN:
+        yield BridgeClient()
+        return
     with TestClient(app) as test_client:
         yield test_client

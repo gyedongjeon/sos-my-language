@@ -17,6 +17,8 @@ def _no_transport(*args, **params):
 
 # How a request is sent to a provider; set by what the app runs on (`main.py`).
 send = _no_transport
+# The providers that can be asked, where not every one can (`bridge.py`); None for any.
+providers: tuple[str, ...] | None = None
 
 
 def llm_config() -> tuple[str, str | None]:
