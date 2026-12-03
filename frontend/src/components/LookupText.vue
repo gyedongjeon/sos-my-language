@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { t } from '../i18n'
+import { isLongPress } from '../press'
 import { useLookupStore } from '../stores/lookup'
 import { findWord, splitWords } from '../words'
 
@@ -20,6 +21,13 @@ function tap(event: MouseEvent, piece: number) {
   const { left, top, bottom } = (event.currentTarget as HTMLElement).getBoundingClientRect()
   void lookup.lookUp(pieces.value[piece].text, props.text, { left, top, bottom }, piece)
 }
+
+// A finger held on a word looks it up as well: no click follows a long press.
+function hold(event: MouseEvent, piece: number) {
+  if (!isLongPress(event)) return
+  event.preventDefault()
+  tap(event, piece)
+}
 </script>
 
 <template>
@@ -29,11 +37,12 @@ function tap(event: MouseEvent, piece: number) {
         v-if="piece.word"
         type="button"
         data-lookup
-        class="cursor-pointer rounded-sm decoration-current/30 decoration-dotted underline-offset-4 hover:bg-primary/15 hover:underline"
+        class="cursor-pointer pointer-coarse:select-none rounded-sm decoration-current/30 decoration-dotted underline-offset-4 hover:bg-primary/15 hover:underline"
         :class="[tapped === i ? 'bg-primary/20' : '', marked === i ? 'font-semibold text-primary' : '']"
         :aria-label="t('lookup.word', { word: piece.text })"
         :aria-expanded="tapped === i"
         @click="tap($event, i)"
+        @contextmenu="hold($event, i)"
         >{{ piece.text }}</button
       ><template v-else>{{ piece.text }}</template></template
     ></span
