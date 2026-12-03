@@ -71,6 +71,7 @@ def model_validator(mode: str):
 _TRUE = {"1", "on", "t", "true", "y", "yes"}
 _FALSE = {"0", "off", "f", "false", "n", "no"}
 _INT = re.compile(r"[+-]?\d+(\.0+)?")
+_FLOAT = re.compile(r"[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?")
 
 
 def _string(value):
@@ -89,6 +90,12 @@ def _integer(value):
     raise ValidationError("a whole number is expected")
 
 
+def _number(value):
+    if isinstance(value, (int, float)) or (isinstance(value, str) and _FLOAT.fullmatch(value.strip())):
+        return float(value)
+    raise ValidationError("a number is expected")
+
+
 def _boolean(value):
     if isinstance(value, (bool, int, float)) and value in (0, 1):
         return bool(value)
@@ -97,8 +104,8 @@ def _boolean(value):
     raise ValidationError("true or false is expected")
 
 
-_SIMPLE = {str: _string, int: _integer, bool: _boolean}
-_JSON_TYPES = {str: "string", int: "integer", bool: "boolean"}
+_SIMPLE = {str: _string, int: _integer, float: _number, bool: _boolean}
+_JSON_TYPES = {str: "string", int: "integer", float: "number", bool: "boolean"}
 
 
 def _constrain(value, constraints: Constraints):

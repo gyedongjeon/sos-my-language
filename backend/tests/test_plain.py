@@ -33,6 +33,7 @@ def models(of):
         words: list[str] = []
         short: Annotated[Typed, of.StringConstraints(max_length=3)] | None = None
         maybe: int | None = None
+        seconds: float = 0.5
 
     class AtLeastOne(of.BaseModel):
         items: list[Inner] = of.Field(min_length=1)
@@ -74,6 +75,7 @@ CASES = [
         *({"text": "abc", "items": value} for value in ([], [{"text": "t"}], [{"text": ""}], {}, None, "t")),
         *({"text": "abc", "words": value} for value in (["a"], [1], "a", None)),
         *({"text": "abc", "short": value} for value in (" ab ", "  ", "abcd", " abc  ", None, 1)),
+        *({"text": "abc", "seconds": value} for value in (0, 2, -1.5, "1.5", " 2 ", "1e3", "x", "", True, None, [])),
         *({"text": "abc", "maybe": value} for value in (None, 1, "1", "x")),
     ]
 ] + [
