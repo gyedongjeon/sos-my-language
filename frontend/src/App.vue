@@ -55,13 +55,13 @@ onMounted(async () => {
     <LanguagePicker v-if="settings.languages && !settings.learning" />
     <template v-else-if="settings.learning">
       <nav class="navbar bg-neutral text-neutral-content">
-        <div class="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-2 px-2">
-          <RouterLink class="flex items-center gap-2 px-2 font-display text-xl" to="/">
+        <div class="mx-auto flex w-full max-w-5xl items-center gap-2 px-2">
+          <RouterLink class="flex shrink-0 items-center gap-2 px-2 font-display text-xl whitespace-nowrap max-sm:text-lg" to="/">
             <BrandMark class="size-7" />
-            <span><span class="font-extrabold text-primary">SOS</span> <span class="font-medium">My Language</span></span>
+            <span><span class="font-extrabold text-primary">SOS</span> <span class="font-medium max-[26rem]:sr-only">My Language</span></span>
           </RouterLink>
           <select
-            class="select select-sm w-auto border-neutral-content/30 bg-neutral text-neutral-content"
+            class="select select-sm w-auto min-w-0 shrink border-neutral-content/30 bg-neutral text-neutral-content"
             :aria-label="t('nav.practise')"
             :value="settings.learning.code"
             @change="switchLanguage(($event.target as HTMLSelectElement).value)"

@@ -38,6 +38,7 @@ const hi: Record<keyof typeof en, string> = {
   'nav.words': 'शब्द',
   'nav.history': 'इतिहास',
   'nav.settings': 'सेटिंग्स',
+  'nav.menu': 'मेन्यू',
   'nav.practise': 'अभ्यास की भाषा',
   'app.needModel': 'AI मॉडल और API key जोड़ें, ताकि आपका पार्टनर जवाब दे सके और आपकी {language} सुधार सके।',
   'app.openSettings': 'सेटिंग्स खोलें',

@@ -37,6 +37,7 @@ const pl: Record<keyof typeof en, string> = {
   'nav.words': 'Słówka',
   'nav.history': 'Historia',
   'nav.settings': 'Ustawienia',
+  'nav.menu': 'Menu',
   'nav.practise': 'Ćwiczony język',
   'app.needModel':
     'Dodaj model AI i klucz API, żeby rozmówca mógł Ci odpowiadać i poprawiać Twoje wypowiedzi w języku: {language}.',

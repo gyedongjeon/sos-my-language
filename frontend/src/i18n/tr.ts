@@ -37,6 +37,7 @@ const tr: Record<keyof typeof en, string> = {
   'nav.words': 'Kelimeler',
   'nav.history': 'Geçmiş',
   'nav.settings': 'Ayarlar',
+  'nav.menu': 'Menü',
   'nav.practise': 'Pratik yapılacak dil',
   'app.needModel':
     'Sohbet partnerinin yanıt verebilmesi ve {language} konuşurken yaptığın hataları düzeltebilmesi için bir yapay zekâ modeli ve API anahtarı ekle.',

@@ -34,6 +34,7 @@ export default {
   'nav.words': 'Words',
   'nav.history': 'History',
   'nav.settings': 'Settings',
+  'nav.menu': 'Menu',
   'nav.practise': 'Language to practise',
   'app.needModel': 'Add an AI model and API key so your conversation partner can reply and correct your {language}.',
   'app.openSettings': 'Open Settings',

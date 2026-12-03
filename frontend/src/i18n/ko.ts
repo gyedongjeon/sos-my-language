@@ -36,6 +36,7 @@ const ko: Record<keyof typeof en, string> = {
   'nav.words': '단어장',
   'nav.history': '기록',
   'nav.settings': '설정',
+  'nav.menu': '메뉴',
   'nav.practise': '연습할 언어',
   'app.needModel': 'AI 모델과 API 키를 추가해야 대화 상대가 답하고 내 {language}를 고쳐 줄 수 있습니다.',
   'app.openSettings': '설정 열기',

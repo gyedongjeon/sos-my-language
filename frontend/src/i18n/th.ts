@@ -37,6 +37,7 @@ const th: Record<keyof typeof en, string> = {
   'nav.words': 'คำศัพท์',
   'nav.history': 'ประวัติ',
   'nav.settings': 'การตั้งค่า',
+  'nav.menu': 'เมนู',
   'nav.practise': 'ภาษาที่จะฝึก',
   'app.needModel': 'เพิ่มโมเดล AI และคีย์ API เพื่อให้คู่สนทนาตอบและช่วยแก้{language}ของคุณได้',
   'app.openSettings': 'เปิดการตั้งค่า',

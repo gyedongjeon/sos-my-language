@@ -36,6 +36,7 @@ const it: Record<keyof typeof en, string> = {
   'nav.words': 'Parole',
   'nav.history': 'Cronologia',
   'nav.settings': 'Impostazioni',
+  'nav.menu': 'Menu',
   'nav.practise': 'Lingua da praticare',
   'app.needModel':
     'Aggiungi un modello di IA e una chiave API, così il tuo partner potrà risponderti e correggere i tuoi errori in {language}.',

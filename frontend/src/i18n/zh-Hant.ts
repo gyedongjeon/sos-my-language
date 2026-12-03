@@ -36,6 +36,7 @@ const zhHant: Record<keyof typeof en, string> = {
   'nav.words': '生詞本',
   'nav.history': '紀錄',
   'nav.settings': '設定',
+  'nav.menu': '選單',
   'nav.practise': '練習的語言',
   'app.needModel': '請加入 AI 模型和 API 金鑰,對話夥伴才能回應你,並訂正你的{language}。',
   'app.openSettings': '開啟設定',

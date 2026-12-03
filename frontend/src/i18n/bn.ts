@@ -37,6 +37,7 @@ const bn: Record<keyof typeof en, string> = {
   'nav.words': 'শব্দ',
   'nav.history': 'ইতিহাস',
   'nav.settings': 'সেটিংস',
+  'nav.menu': 'মেনু',
   'nav.practise': 'অনুশীলনের ভাষা',
   'app.needModel':
     'একটি AI মডেল ও API কী যোগ করুন, তাহলেই আপনার কথা বলার সঙ্গী উত্তর দিতে আর আপনার {language} ভাষার ভুল শুধরে দিতে পারবেন।',

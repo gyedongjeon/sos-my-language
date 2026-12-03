@@ -37,6 +37,7 @@ const id: Record<keyof typeof en, string> = {
   'nav.words': 'Kata',
   'nav.history': 'Riwayat',
   'nav.settings': 'Pengaturan',
+  'nav.menu': 'Menu',
   'nav.practise': 'Bahasa yang dilatih',
   'app.needModel':
     'Tambahkan model AI dan kunci API supaya lawan bicaramu bisa membalas dan mengoreksi kalimatmu dalam {language}.',

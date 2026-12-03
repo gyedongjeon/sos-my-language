@@ -36,6 +36,7 @@ const ja: Record<keyof typeof en, string> = {
   'nav.words': '単語帳',
   'nav.history': '履歴',
   'nav.settings': '設定',
+  'nav.menu': 'メニュー',
   'nav.practise': '練習する言語',
   'app.needModel': 'AIモデルとAPIキーを追加すると、会話の相手が返事をして、{language}を直してくれます。',
   'app.openSettings': '設定を開く',

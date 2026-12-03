@@ -36,6 +36,7 @@ const vi: Record<keyof typeof en, string> = {
   'nav.words': 'Từ vựng',
   'nav.history': 'Lịch sử',
   'nav.settings': 'Cài đặt',
+  'nav.menu': 'Menu',
   'nav.practise': 'Ngôn ngữ luyện tập',
   'app.needModel': 'Hãy thêm mô hình AI và khóa API để người đối thoại có thể trả lời và sửa {language} cho bạn.',
   'app.openSettings': 'Mở Cài đặt',

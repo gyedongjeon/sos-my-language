@@ -36,6 +36,7 @@ const zhHans: Record<keyof typeof en, string> = {
   'nav.words': '生词本',
   'nav.history': '历史记录',
   'nav.settings': '设置',
+  'nav.menu': '菜单',
   'nav.practise': '练习的语言',
   'app.needModel': '请先添加 AI 模型和 API 密钥，这样对话伙伴才能回应你，并纠正你的{language}。',
   'app.openSettings': '打开设置',

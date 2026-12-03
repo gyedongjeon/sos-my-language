@@ -36,6 +36,7 @@ const de: Record<keyof typeof en, string> = {
   'nav.words': 'Wörter',
   'nav.history': 'Verlauf',
   'nav.settings': 'Einstellungen',
+  'nav.menu': 'Menü',
   'nav.practise': 'Sprache, die du übst',
   'app.needModel':
     'Füge ein KI-Modell und einen API-Schlüssel hinzu, damit dein Gesprächspartner antworten und verbessern kann, was du auf {language} sagst.',

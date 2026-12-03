@@ -38,6 +38,7 @@ const ru: Record<keyof typeof en, string> = {
   'nav.words': 'Слова',
   'nav.history': 'История',
   'nav.settings': 'Настройки',
+  'nav.menu': 'Меню',
   'nav.practise': 'Язык для практики',
   'app.needModel': 'Добавьте модель ИИ и API-ключ, чтобы собеседник мог отвечать и исправлять ваш {language}.',
   'app.openSettings': 'Открыть настройки',

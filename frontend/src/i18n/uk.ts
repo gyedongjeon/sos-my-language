@@ -38,6 +38,7 @@ const uk: Record<keyof typeof en, string> = {
   'nav.words': 'Слова',
   'nav.history': 'Історія',
   'nav.settings': 'Налаштування',
+  'nav.menu': 'Меню',
   'nav.practise': 'Мова для практики',
   'app.needModel':
     'Додайте модель ШІ та ключ API, щоб співрозмовник міг відповідати вам і виправляти ваші помилки. Мова розмови — {language}.',
